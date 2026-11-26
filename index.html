@@ -613,8 +613,9 @@ function thumbHTML(o){
 }
 function photoPath(o){return o.img||`fotos/${o.id}.jpg`}
 function buyLink(o){
-  if(o.url&&/^https:\/\//.test(o.url))return{href:o.url,label:`Comprar en ${o.shop||'tienda'}`};
-  if(SHOP_SEARCH[o.shop]&&o.q)return{href:SHOP_SEARCH[o.shop](o.q),label:`Buscar en ${o.shop}`};
+  // Solo enlace directo al producto (el que se pone en el panel). Sin enlace, no hay botón.
+  const u=String(o.url||'').trim();
+  if(/^https:\/\//.test(u))return{href:u,label:`Comprar en ${o.shop||'tienda'}`};
   return null;
 }
 
