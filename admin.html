@@ -60,7 +60,7 @@ button{cursor:pointer;border:0;background:none}
 .hint{color:var(--muted);font-size:12.5px;margin:4px 0 0}
 .add{width:100%;border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:16px;color:var(--pink);font-weight:700;margin-top:12px}
 .photo{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.photo .ph{width:86px;height:106px;border-radius:12px;background:#efe8e4 center/cover no-repeat;flex:none;display:grid;place-items:center;color:#7a6b70;font-size:11px;text-align:center}
+.photo .ph{width:86px;height:129px;border-radius:12px;background:#f2f0ee center/cover no-repeat;flex:none;display:grid;place-items:center;color:#7a6b70;font-size:11px;text-align:center}
 .photo .ph-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(17,14,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:10}
 .bar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -253,6 +253,8 @@ function renderMakeup(v){
 function renderFashion(v){
   v.append(chips(catalog.episodes.map(e=>[e.id,`EP. ${e.num} · ${e.title.join(' ')}`]),epSel,id=>{epSel=id;render()}));
   v.append(chips(PIECES,piece,k=>{piece=k;render()}));
+  const eq=document.createElement('button');eq.className='btn btn-line';eq.style.marginBottom='14px';
+  eq.textContent='Igualar el fondo de las fotos de este episodio';eq.onclick=()=>equalizeEpisode(eq);v.append(eq);
   const list=document.createElement('div');list.className='list';
   const items=catalog.fashion[epSel][piece];
   items.forEach((o,i)=>{
@@ -289,14 +291,61 @@ function renderFashion(v){
     setDirty();render();window.scrollTo(0,document.body.scrollHeight)}));
 }
 
+/* Igualar el fondo: cambia el fondo gris o blanco de la foto por un mismo tono claro.
+   Rellena desde los bordes solo los píxeles parecidos al fondo, así la prenda no se toca. */
+const BG_TARGET=[242,240,238];
+function normalizeBackground(ctx,w,h){
+  const img=ctx.getImageData(0,0,w,h),d=img.data,N=w*h;
+  const step=Math.max(1,Math.floor((w+h)/300)),rs=[],gs=[],bs=[];
+  const take=i=>{rs.push(d[i*4]);gs.push(d[i*4+1]);bs.push(d[i*4+2])};
+  for(let x=0;x<w;x+=step){take(x);take((h-1)*w+x)}
+  for(let y=0;y<h;y+=step){take(y*w);take(y*w+w-1)}
+  const med=a=>a.sort((p,q)=>p-q)[a.length>>1];
+  const bg=[med(rs),med(gs),med(bs)];
+  if((bg[0]+bg[1]+bg[2])/3<185)return false; // fondo oscuro o de color: no se toca
+  const TOL=20,SOFT=38,seen=new Uint8Array(N),q=new Int32Array(N);let qh=0,qt=0;
+  const dist=i=>Math.max(Math.abs(d[i*4]-bg[0]),Math.abs(d[i*4+1]-bg[1]),Math.abs(d[i*4+2]-bg[2]));
+  const paint=(i,t)=>{for(let c=0;c<3;c++)d[i*4+c]=Math.round(BG_TARGET[c]*(1-t)+d[i*4+c]*t)};
+  const visit=i=>{if(seen[i])return;seen[i]=1;const s=dist(i);
+    if(s<=TOL){paint(i,0);q[qt++]=i}else if(s<SOFT){paint(i,(s-TOL)/(SOFT-TOL))}};
+  for(let x=0;x<w;x++){visit(x);visit((h-1)*w+x)}
+  for(let y=0;y<h;y++){visit(y*w);visit(y*w+w-1)}
+  while(qh<qt){const i=q[qh++],x=i%w;
+    if(x>0)visit(i-1);if(x<w-1)visit(i+1);if(i>=w)visit(i-w);if(i<N-w)visit(i+w)}
+  ctx.putImageData(img,0,0);return true;
+}
+async function imageToCanvas(src,max=1200){
+  const img=new Image();img.crossOrigin='anonymous';img.src=src;await img.decode();
+  const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
+  const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return{c,x};
+}
+
+async function equalizeEpisode(btn){
+  const all=PIECES.flatMap(([k])=>catalog.fashion[epSel][k]).filter(o=>o.img||o._preview);
+  if(!all.length){toast('Este episodio aún no tiene fotos subidas');return}
+  btn.disabled=true;let done=0,fail=0;
+  for(const o of all){
+    btn.textContent=`Igualando fotos… ${done+fail+1} de ${all.length}`;
+    try{
+      const{c,x}=await imageToCanvas(o._preview||o.img);
+      normalizeBackground(x,c.width,c.height);
+      const data=c.toDataURL('image/jpeg',.9);
+      await api('photo',{path:`fotos/${o.id}.jpg`,data});
+      o.img=`fotos/${o.id}.jpg?v=${Date.now()}`;o._preview=data;done++;
+    }catch(ex){fail++}
+  }
+  setDirty();render();
+  toast(fail?`Igualadas ${done} fotos; ${fail} no se pudieron procesar.`:`Igualadas ${done} fotos. Pulsa «Publicar cambios» para verlas en la app.`,!!fail);
+}
+
 $('#photo-file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';const o=photoTarget;if(!f||!o)return;
   try{
-    const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
-    const sc=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
-    c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    const data=c.toDataURL('image/jpeg',.88);
+    const url=URL.createObjectURL(f);const{c,x}=await imageToCanvas(url);URL.revokeObjectURL(url);
+    normalizeBackground(x,c.width,c.height);
+    const data=c.toDataURL('image/jpeg',.9);
     if(!/^[a-z0-9-]+$/.test(o.id))o.id=newId(`f${epSel}-`,o.name);
     toast('Subiendo foto…');
     await api('photo',{path:`fotos/${o.id}.jpg`,data});

@@ -209,7 +209,8 @@ a{color:inherit;text-decoration:none}
 .fa-opt.on{border-color:var(--pink)}
 .thumb{position:relative;overflow:hidden;display:grid;place-items:center;border-radius:10px;background:linear-gradient(160deg,#f6f0ec,#e3d8d3);flex:none}
 .thumb svg{width:auto;height:86%;display:block}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#f2f0ee;opacity:0}
+.thumb.photo{background:#f2f0ee}
 .thumb.photo img{opacity:1}
 .thumb.photo svg{visibility:hidden}
 .thumb.add{background:#120e10;border:1px dashed rgba(255,255,255,.25);color:var(--pink)}
@@ -217,14 +218,14 @@ a{color:inherit;text-decoration:none}
 .fa-opts{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .fa-opts::-webkit-scrollbar{display:none}
 .fa-opt{flex:0 0 calc((100% - 16px)/3)}
-.fa-opt .thumb{height:96px}
+.fa-opt .thumb{height:auto;aspect-ratio:2/3;width:100%}
 .fa-change{color:var(--pink)!important;font-weight:600}
 .fa-opt[role="button"]{cursor:pointer}
 .fa-price{font-size:13.5px;font-weight:700;color:var(--text)}
 .fa-buy{margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--pink);text-decoration:none;line-height:1.25}
 .fa-buy:hover{text-decoration:underline}
-.fa-sum-item .thumb{width:48px;height:56px}
-.saved .dots .thumb{width:30px;height:36px;border-radius:7px}
+.fa-sum-item .thumb{width:48px;height:72px}
+.saved .dots .thumb{width:30px;height:45px;border-radius:7px}
 .fa-opt b{font-size:13px;line-height:1.25}
 .fa-opt small{color:var(--muted);font-size:11.5px}
 .fa-opt .tag2{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(20,16,18,.85);color:var(--pink)}
