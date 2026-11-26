@@ -428,13 +428,13 @@
           "color": "Dorado",
           "hex": "#c9a24a",
           "shop": "Zara",
-          "url": "",
-          "price": null,
+          "url": "https://www.zara.com/es/es/sandalia-tacon-metalizada-p11306810.html",
+          "price": 35.95,
           "q": "sandalias tacon doradas",
           "fit": "Horma estrecha",
-          "desc": "gold metallic strappy high-heel sandals",
+          "desc": "Sandalia de tacón metalizada. Tiras en la parte delantera y cierre mediante pulsera con hebilla en el tobillo. Tacón medio tipo cuña. Acabado en punta redonda.",
           "icon": "heels",
-          "img": "",
+          "img": "fotos/f1-sandalia-oro.jpg?v=1795713260584",
           "episode": true
         },
         {
