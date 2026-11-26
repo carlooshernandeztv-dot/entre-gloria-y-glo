@@ -219,6 +219,10 @@ a{color:inherit;text-decoration:none}
 .fa-opt{flex:0 0 calc((100% - 16px)/3)}
 .fa-opt .thumb{height:96px}
 .fa-change{color:var(--pink)!important;font-weight:600}
+.fa-opt[role="button"]{cursor:pointer}
+.fa-price{font-size:13.5px;font-weight:700;color:var(--text)}
+.fa-buy{margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--pink);text-decoration:none;line-height:1.25}
+.fa-buy:hover{text-decoration:underline}
 .fa-sum-item .thumb{width:48px;height:56px}
 .saved .dots .thumb{width:30px;height:36px;border-radius:7px}
 .fa-opt b{font-size:13px;line-height:1.25}
@@ -1280,12 +1284,17 @@ function renderFashion(){
       ?`<button class="fa-opt ${cOn?'on':''}" data-piece="${p.key}" data-opt="${c.id}"><span class="tag2">Tu prenda</span>${thumbHTML(c)}<b>Tu prenda</b><small class="fa-change" data-change="${p.key}">Cambiar foto</small></button>`
       :`<button class="fa-opt fa-add" data-change="${p.key}"><span class="thumb add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span><b>Sube tu prenda</b><small>Foto o captura de la tienda</small></button>`;
     return`<div class="fa-group"><div class="fa-group-h">${p.label}</div><div class="fa-opts">${FASHION[ep.id][p.key].map(o=>
-    `<button class="fa-opt ${fa.picks[p.key]===o.id?'on':''}" data-piece="${p.key}" data-opt="${o.id}">${o.episode?'<span class="tag2">Del episodio</span>':''}${thumbHTML(o)}<b>${esc(o.name)}</b><small>${esc(o.color)} · ${esc(o.shop)}</small></button>`).join('')}${add}</div></div>`}).join('');
+    {const l=buyLink(o),pr=o.price!=null&&o.price!==''?eur(+o.price):'';
+     return`<div class="fa-opt ${fa.picks[p.key]===o.id?'on':''}" role="button" tabindex="0" data-piece="${p.key}" data-opt="${o.id}">${o.episode?'<span class="tag2">Del episodio</span>':''}${thumbHTML(o)}<b>${esc(o.name)}</b><small>${esc(o.color||'')}</small>${pr?`<span class="fa-price">${pr}</span>`:''}${l?`<a class="fa-buy" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`:''}</div>`}).join('')}${add}</div></div>`}).join('');
   if(fa.photo){$('#fa-photo').src=fa.photo;$('#fa-photo').hidden=false;$('.fa-silhouette').setAttribute('hidden','');$('#fa-upload-t').textContent='Cambiar foto'}
   renderSizes();
   if(fa.result)showFaResult();else faState('intro');
 }
+$('#fa-pieces').onkeydown=e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.fa-opt[role="button"]')){e.preventDefault();e.target.click()}
+};
 $('#fa-pieces').onclick=e=>{
+  if(e.target.closest('a.fa-buy'))return; // abre la tienda sin cambiar la selección
   const ch=e.target.closest('[data-change]');
   if(ch){fa.uploadPiece=ch.dataset.change;$('#fa-garment-file').click();return}
   const b=e.target.closest('[data-opt]');if(!b)return;const k=b.dataset.piece;fa.picks[k]=b.dataset.opt;
