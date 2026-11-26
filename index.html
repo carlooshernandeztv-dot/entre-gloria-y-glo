@@ -207,7 +207,20 @@ a{color:inherit;text-decoration:none}
 .fa-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .fa-opt{text-align:left;background:#120e10;border:2px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
 .fa-opt.on{border-color:var(--pink)}
-.fa-opt .sw2{height:54px;border-radius:10px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.25)}
+.thumb{position:relative;overflow:hidden;display:grid;place-items:center;border-radius:10px;background:linear-gradient(160deg,#f6f0ec,#e3d8d3);flex:none}
+.thumb svg{width:auto;height:86%;display:block}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0}
+.thumb.photo img{opacity:1}
+.thumb.photo svg{visibility:hidden}
+.thumb.add{background:#120e10;border:1px dashed rgba(255,255,255,.25);color:var(--pink)}
+.thumb.add svg{height:40%}
+.fa-opts{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fa-opts::-webkit-scrollbar{display:none}
+.fa-opt{flex:0 0 calc((100% - 16px)/3)}
+.fa-opt .thumb{height:96px}
+.fa-change{color:var(--pink)!important;font-weight:600}
+.fa-sum-item .thumb{width:48px;height:56px}
+.saved .dots .thumb{width:30px;height:36px;border-radius:7px}
 .fa-opt b{font-size:13px;line-height:1.25}
 .fa-opt small{color:var(--muted);font-size:11.5px}
 .fa-opt .tag2{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(20,16,18,.85);color:var(--pink)}
@@ -252,7 +265,7 @@ a{color:inherit;text-decoration:none}
 .empty{text-align:center;color:var(--muted);padding:60px 20px;border:1px dashed var(--line);border-radius:24px}
 .empty b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
 
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--cream);color:#151012;font-weight:600;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 40px);text-align:center;font-size:14px;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--cream);color:#151012;font-weight:600;padding:12px 18px;border-radius:22px;max-height:30vh;overflow:hidden;line-height:1.35;opacity:0;transition:.25s;z-index:50;max-width:calc(100% - 40px);text-align:center;font-size:14px;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
@@ -437,6 +450,7 @@ a{color:inherit;text-decoration:none}
 </nav>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="fa-file" accept="image/*" hidden>
+<input type="file" id="fa-garment-file" accept="image/*" hidden>
 <div class="toast" id="toast" role="status"></div>
 <div class="code-modal" id="code-modal" hidden>
   <form class="code-box" id="code-form" autocomplete="off">
@@ -578,14 +592,69 @@ const FASHION = {
       {id:'f4-cinturon',     name:'Cinturón hebilla dorada', color:'Negro', hex:'#1a1a1a', shop:'Zara',  q:'cinturon negro hebilla dorada', desc:'a thin black leather belt with a gold buckle'},
       {id:'f4-collar',       name:'Collar de cadena', color:'Dorado', hex:'#c9a24a', shop:'H&M',   q:'collar cadena dorada gruesa', desc:'a chunky gold chain necklace'}]},
 };
-const fashionOpt=(ep,piece,id)=>{const l=FASHION[ep][piece];return l.find(o=>o.id===id)||l[0]};
+/* Fotos reales: si existe fotos/<id>.jpg se usa como miniatura y como referencia para la IA.
+   Si no, se muestra el dibujo. 'custom-<pieza>' = prenda subida por la usuaria. */
+const fashionOpt=(ep,piece,id)=>{
+  const l=FASHION[ep][piece];
+  if(id&&id.startsWith('custom-')&&typeof fa!=='undefined'&&fa.custom[piece])return fa.custom[piece];
+  return l.find(o=>o.id===id)||l[0];
+};
+function thumbHTML(o){
+  if(o.custom)return`<span class="thumb photo"><img src="${o.img}" alt=""></span>`;
+  return`<span class="thumb">${garmentSVG(o)}<img src="fotos/${o.id}.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('photo')" onerror="this.remove()"></span>`;
+}
+
+/* Miniaturas: dibujo de la forma de cada prenda, pintado con su color */
+const GARMENT_ICON={
+  'f1-vestido-rojo':'gown','f1-midi-burdeos':'slip','f1-mono-negro':'jumpsuit','f1-sandalia-oro':'heels','f1-salon-negro':'heels','f1-sandalia-roja':'heels',
+  'f1-clutch-oro':'clutch','f1-bolso-raso':'bag','f1-pendientes':'earrings',
+  'f2-crochet':'mini','f2-denim':'set','f2-floral':'sleeves','f2-cowboy':'cowboy','f2-plataforma':'sneaker','f2-sandalia-plana':'flat',
+  'f2-flecos':'fringe','f2-sombrero':'hat','f2-gafas':'glasses',
+  'f3-plisado':'sleeves','f3-salvia':'asym','f3-traje-lila':'suit','f3-slingback':'heels','f3-sandalia-media':'heels','f3-mules':'heels',
+  'f3-tocado':'flowers','f3-clutch-perlas':'clutch','f3-pamela':'strawhat',
+  'f4-traje-burdeos':'suit','f4-blazer-gris':'blazerjeans','f4-punto':'knit','f4-mocasin':'flat','f4-botin':'ankle','f4-bailarina':'flat',
+  'f4-shopper':'tote','f4-cinturon':'belt','f4-collar':'necklace',
+};
+function garmentSVG(o){
+  const c=o.hex, s='stroke="rgba(40,20,28,.35)" stroke-width="1.2" stroke-linejoin="round"', f=`fill="${c}" ${s}`;
+  const P=d=>`<path d="${d}" ${f}/>`;
+  const shapes={
+    gown:P('M25 6h2l2 12h6l2-12h2l-1 14q5 20 12 40H13q7-20 12-40z'),
+    slip:P('M25 8h2l1 10h8l1-10h2l-1 14 7 30H19l7-30z'),
+    jumpsuit:P('M28 6h8l3 16 2 8 7 30H36l-4-26-4 26H16l7-30 2-8z'),
+    mini:P('M22 10l6-2q4 4 8 0l6 2 6 10-5 3-3-5 2 24H22l2-24-3 5-5-3z'),
+    set:P('M24 10h16l1 16H23z')+P('M22 30h20l4 18H18z'),
+    sleeves:P('M24 8q8 4 16 0l8 22-4 1-4-13 4 38H20l4-38-4 13-4-1z'),
+    asym:P('M26 8h4l10 12 4 34H20l4-34z'),
+    knit:P('M25 8q7 3 14 0l7 22-4 1-4-13 2 40H24l2-40-4 13-4-1z'),
+    suit:P('M22 6h20l4 24-6 2-8-10-8 10-6-2z')+P('M24 32h16l2 28h-8l-2-20-2 20h-8z'),
+    blazerjeans:P('M24 32h16l2 28h-8l-2-20-2 20h-8z').replace(c,'#5b7fa6')+P('M21 6h22l5 26-7 2-9-12-9 12-7-2z'),
+    heels:P('M8 46q0-6 8-6l14 2q12-12 22-14l2 2v22h-4V42q-6 4-14 10H10z'),
+    cowboy:P('M20 8h16v26q8 4 18 6 4 2 2 10H20l-2-4z'),
+    ankle:P('M22 22h14v14q10 2 18 6v8H22z'),
+    sneaker:P('M8 40q6-10 18-8l8-6 16 10q8 4 6 10H8z')+`<rect x="7" y="46" width="50" height="5" rx="2" fill="#f6f4f0" ${s}/>`,
+    flat:P('M6 46q0-8 8-10l8-2q6 5 16 4l12 2q8 2 8 8v2H6z')+`<path d="M22 34q6 5 16 4" fill="none" stroke="rgba(40,20,28,.55)" stroke-width="1.6"/><rect x="5" y="48" width="54" height="3" rx="1.5" fill="rgba(40,20,28,.45)"/>`,
+    clutch:`<rect x="12" y="24" width="40" height="22" rx="3" ${f}/><path d="M12 30h40" ${s} fill="none"/>`,
+    bag:`<path d="M24 26q0-12 8-12t8 12" fill="none" ${s} stroke-width="2.4"/>`+P('M16 26h32l-3 26H19z'),
+    tote:`<path d="M22 24q0-14 10-14t10 14" fill="none" ${s} stroke-width="2.4"/>`+P('M12 24h40l-4 30H16z'),
+    fringe:`<path d="M14 8l18 20 18-20" fill="none" ${s} stroke-width="1.8"/>`+P('M18 26h28v16H18z')+[20,25,30,35,40,44].map(x=>`<path d="M${x} 42v12" stroke="${c}" stroke-width="2"/>`).join(''),
+    earrings:[22,42].map(x=>`<circle cx="${x}" cy="14" r="3" ${f}/><path d="M${x} 17v14" ${s}/><path d="M${x} 30l-5 12 5 10 5-10z" ${f}/>`).join(''),
+    hat:`<ellipse cx="32" cy="42" rx="26" ry="7" ${f}/>`+P('M20 40q0-18 12-18t12 18z'),
+    strawhat:`<ellipse cx="32" cy="40" rx="28" ry="10" ${f}/>`+P('M22 38q0-14 10-14t10 14z')+`<path d="M22 36q10 3 20 0" stroke="#d9a3a6" stroke-width="3" fill="none"/>`,
+    glasses:`<ellipse cx="20" cy="34" rx="10" ry="8" ${f}/><ellipse cx="44" cy="34" rx="10" ry="8" ${f}/><path d="M30 32q2-3 4 0" fill="none" ${s} stroke-width="2"/>`,
+    flowers:[[24,30],[32,24],[40,30],[28,38],[37,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" ${f}/>`).join('')+`<circle cx="32" cy="32" r="3" fill="#f3ece8"/>`,
+    belt:`<rect x="4" y="28" width="56" height="8" rx="2" ${f}/><rect x="26" y="25" width="12" height="14" rx="2" fill="none" stroke="#c9a24a" stroke-width="2.4"/>`,
+    necklace:Array.from({length:9},(_,i)=>{const a=Math.PI*(0.15+0.7*i/8);return`<circle cx="${32-24*Math.cos(a)}" cy="${12+28*Math.sin(a)}" r="3.6" fill="none" stroke="${c}" stroke-width="2.6"/>`}).join(''),
+  };
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${shapes[GARMENT_ICON[o.id]]||P('M16 16h32v32H16z')}</svg>`;
+}
 
 /* ===================== utilidades ===================== */
 const $ = s => document.querySelector(s);
 const eur = n => new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
 const shade = (cat,id) => SHADES[cat].find(s=>s.id===id) || SHADES[cat][0];
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),msg.length>60?5500:2600)}
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function rgba(h,a){const[r,g,b]=hexRgb(h);return`rgba(${r},${g},${b},${a})`}
 function rgbToLab(r,g,b){
@@ -1107,7 +1176,15 @@ $('#ai-go').onclick=()=>createAiPhoto();
 $('#ai-again').onclick=()=>aiState('consent');
 
 /* ===================== MODA ===================== */
-const fa={photo:null,picks:{},sizes:{},ai:{},fit:'regular',result:null,ep:null};
+const fa={photo:null,picks:{},sizes:{},ai:{},fit:'regular',result:null,ep:null,custom:{},uploadPiece:null};
+async function fileToDataURL(file,max){
+  const url=URL.createObjectURL(file),img=new Image();img.src=url;
+  try{await img.decode()}finally{URL.revokeObjectURL(url)}
+  const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.88);
+}
 /* Código de acceso: lo pide la versión publicada (Vercel) antes de usar la IA */
 function getCode(){try{return localStorage.getItem('egyg.code')||''}catch(e){return''}}
 function askCode(wrong){
@@ -1132,7 +1209,16 @@ async function gemini(kind,body){
       const v=await askCode(had);if(!v)throw new Error('Necesitas el código de acceso para usar la IA');
       continue;
     }
-    if(!res.ok)throw new Error(err.code==='no_key'?'Falta configurar la clave de Gemini en el servidor':`Gemini: ${err.message||res.status}`);
+    if(res.status===429){
+      throw new Error(/limit: 0|free tier/i.test(err.message||'')
+        ?'Tu cuenta de Gemini (plan gratuito) no permite esta función. Activa la facturación en Google AI Studio.'
+        :'Demasiadas peticiones seguidas. Espera un minuto y vuelve a intentarlo.');
+    }
+    if(!res.ok){
+      if(err.code==='no_key')throw new Error('Falta configurar la clave de Gemini en el servidor');
+      const m=String(err.message||res.status).split(/[.\n]/)[0].slice(0,140);
+      throw new Error(`Gemini no ha podido hacerlo: ${m}`);
+    }
     return json?.candidates?.[0]?.content?.parts||[];
   }
   throw new Error('Código de acceso incorrecto');
@@ -1159,18 +1245,40 @@ function renderFashion(){
   defaultSizes();
   $('#fa-eyebrow').textContent=`Moda · EP. ${ep.num}`;
   $('#fa-lead').textContent=`Pruébate el outfit del ${ep.title.join(' ')} (${ep.occasion.toLowerCase()}) o una de las opciones parecidas.`;
-  $('#fa-pieces').innerHTML=PIECES.map(p=>`<div class="fa-group"><div class="fa-group-h">${p.label}</div><div class="fa-opts">${FASHION[ep.id][p.key].map(o=>
-    `<button class="fa-opt ${fa.picks[p.key]===o.id?'on':''}" data-piece="${p.key}" data-opt="${o.id}">${o.episode?'<span class="tag2">Del episodio</span>':''}<span class="sw2" style="background:${o.hex}"></span><b>${esc(o.name)}</b><small>${esc(o.color)} · ${esc(o.shop)}</small></button>`).join('')}</div></div>`).join('');
+  $('#fa-pieces').innerHTML=PIECES.map(p=>{
+    const c=fa.custom[p.key], cOn=c&&fa.picks[p.key]===c.id;
+    const add=c
+      ?`<button class="fa-opt ${cOn?'on':''}" data-piece="${p.key}" data-opt="${c.id}"><span class="tag2">Tu prenda</span>${thumbHTML(c)}<b>Tu prenda</b><small class="fa-change" data-change="${p.key}">Cambiar foto</small></button>`
+      :`<button class="fa-opt fa-add" data-change="${p.key}"><span class="thumb add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span><b>Sube tu prenda</b><small>Foto o captura de la tienda</small></button>`;
+    return`<div class="fa-group"><div class="fa-group-h">${p.label}</div><div class="fa-opts">${FASHION[ep.id][p.key].map(o=>
+    `<button class="fa-opt ${fa.picks[p.key]===o.id?'on':''}" data-piece="${p.key}" data-opt="${o.id}">${o.episode?'<span class="tag2">Del episodio</span>':''}${thumbHTML(o)}<b>${esc(o.name)}</b><small>${esc(o.color)} · ${esc(o.shop)}</small></button>`).join('')}${add}</div></div>`}).join('');
   if(fa.photo){$('#fa-photo').src=fa.photo;$('#fa-photo').hidden=false;$('.fa-silhouette').setAttribute('hidden','');$('#fa-upload-t').textContent='Cambiar foto'}
   renderSizes();
   if(fa.result)showFaResult();else faState('intro');
 }
 $('#fa-pieces').onclick=e=>{
+  const ch=e.target.closest('[data-change]');
+  if(ch){fa.uploadPiece=ch.dataset.change;$('#fa-garment-file').click();return}
   const b=e.target.closest('[data-opt]');if(!b)return;const k=b.dataset.piece;fa.picks[k]=b.dataset.opt;
   b.parentElement.querySelectorAll('.fa-opt').forEach(x=>x.classList.toggle('on',x===b));
   delete fa.ai[k];delete fa.sizes[k];defaultSizes();renderSizes();
   if(fa.result){fa.result=null;faState('intro')}
 };
+$('#fa-garment-file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';const k=fa.uploadPiece;if(!f||!k)return;
+  let img;try{img=await fileToDataURL(f,900)}catch(_){toast('No hemos podido abrir esa imagen.');return}
+  const label=PIECES.find(p=>p.key===k).label.toLowerCase();
+  fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',
+    desc:`the exact ${k==='prenda'?'garment':k==='calzado'?'shoes':'accessory'} shown in its reference photo`};
+  fa.picks[k]=fa.custom[k].id;delete fa.ai[k];delete fa.sizes[k];
+  if(fa.result){fa.result=null;faState('intro')}
+  renderFashion();toast(`Foto de ${label} añadida. La IA la usará tal cual.`);
+};
+async function refImage(o){
+  if(o.custom)return o.img;
+  try{const r=await fetch(`fotos/${o.id}.jpg`);if(!r.ok)return null;const b=await r.blob();if(!b.type.startsWith('image/'))return null;return await fileToDataURL(b,900)}
+  catch(_){return null}
+}
 function renderSizes(){
   const ep=state.ep.id;
   $('#fa-sizes').innerHTML=PIECES.filter(p=>p.sized).map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]),ai=fa.ai[p.key];
@@ -1221,17 +1329,27 @@ $('#fa-again').onclick=()=>{fa.result=null;faState('intro');$('#fa-pieces').scro
 $('#fa-go').onclick=async()=>{
   faState('loading');
   const ep=state.ep.id,o=k=>fashionOpt(ep,k,fa.picks[k]),sz=k=>fa.sizes[k]?` (size ${fa.sizes[k]}, ${fa.fit} fit)`:'';
+  // Fotos de referencia de cada prenda (reales o subidas): la IA debe copiarlas idénticas
+  const refs=[],line={};
+  for(const p of PIECES){
+    const opt=o(p.key),img=await refImage(opt);
+    const what=p.key==='prenda'?'Main garment':p.key==='calzado'?'Shoes':'Accessory';
+    if(img){refs.push(img);line[p.key]=`- ${what}: reproduce EXACTLY the item shown in Image ${refs.length+1} (same color, print, fabric, texture, cut, length, neckline and details)${opt.custom?'':`; it is ${opt.desc}`}${p.key==='complemento'?'':sz(p.key)}.`}
+    else line[p.key]=`- ${what}: ${opt.desc}${p.key==='complemento'?'':sz(p.key)}.`;
+  }
   let makeup='';
   if($('#fa-makeup').checked){const s=k=>shade(k,state.ep.look[k]);
     makeup=`\n- Makeup, natural and subtle: ${s('labial').hex} ${FINISH_EN[s('labial').finish]||''} lipstick, ${s('sombras').hex} eyeshadow and soft ${s('colorete').hex} blush.`}
   const prompt=`You are a fashion virtual try-on photographer for a fashion and beauty video podcast.
-The image is a full-body photo of a real person. Create a photorealistic full-body photo of THE SAME person wearing this outfit:
-- Main garment: ${o('prenda').desc}${sz('prenda')}.
-- Shoes: ${o('calzado').desc}${sz('calzado')}.
-- Accessory: ${o('complemento').desc}.${makeup}
+Image 1 is a full-body photo of a real person.${refs.length?` Images 2 to ${refs.length+1} are product reference photos of the clothing items; ignore any model, mannequin or background in them, take only the item.`:''}
+Create a photorealistic full-body photo of THE SAME person from Image 1 wearing this outfit:
+${line.prenda}
+${line.calzado}
+${line.complemento}${makeup}
 Strict rules: keep exactly the same person, face, identity, skin tone, hair, body shape and proportions, pose and background as the original photo. Do not slim, reshape or retouch the body. The garments must fit naturally with realistic fabric drape, folds and shadows that match the scene lighting. Show the whole body from head to feet. No text, logos or watermarks. Return a single photo.`;
   try{
-    const parts=await gemini('image',{contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:fa.photo.split(',')[1]}},{text:prompt}]}],
+    const parts=await gemini('image',{contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:fa.photo.split(',')[1]}},
+      ...refs.map(r=>({inline_data:{mime_type:'image/jpeg',data:r.split(',')[1]}})),{text:prompt}]}],
       generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'3:4',imageSize:'1K'}}});
     const ip=parts.find(p=>p.inlineData||p.inline_data);
     if(!ip)throw new Error('Gemini no devolvió ninguna imagen. Prueba con otra foto de cuerpo entero y con buena luz.');
@@ -1244,12 +1362,14 @@ function showFaResult(){
   const ep=state.ep.id;
   $('#fa-img').src=fa.result;$('#fa-dl').href=fa.result;
   $('#fa-summary').innerHTML=PIECES.map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]);
-    return`<div class="fa-sum-item"><i style="background:${o.hex}"></i><div><b>${esc(o.name)}</b><small>${esc(o.color)}${p.sized&&fa.sizes[p.key]?` · Talla ${esc(fa.sizes[p.key])}`:''}</small></div><a href="${SHOP_SEARCH[o.shop](o.q)}" target="_blank" rel="noopener">Buscar en ${esc(o.shop)}</a></div>`}).join('');
+    return`<div class="fa-sum-item">${thumbHTML(o)}<div><b>${esc(o.name)}</b><small>${esc(o.color)}${p.sized&&fa.sizes[p.key]?` · Talla ${esc(fa.sizes[p.key])}`:''}</small></div>${o.custom?'':`<a href="${SHOP_SEARCH[o.shop](o.q)}" target="_blank" rel="noopener">Buscar en ${esc(o.shop)}</a>`}</div>`}).join('');
   faState('result');
 }
-$('#fa-save').onclick=()=>{
+$('#fa-save').onclick=async()=>{
   const looks=store.get();
-  looks.unshift({id:Date.now(),kind:'moda',ep:state.ep.id,picks:{...fa.picks},sizes:{...fa.sizes},photo:fa.result,date:new Date().toISOString()});
+  const customs={};
+  for(const p of PIECES){const id=fa.picks[p.key];if(id&&id.startsWith('custom-')&&fa.custom[p.key])customs[p.key]=await shrink(fa.custom[p.key].img,400)}
+  looks.unshift({id:Date.now(),kind:'moda',ep:state.ep.id,picks:{...fa.picks},sizes:{...fa.sizes},customs,photo:fa.result,date:new Date().toISOString()});
   toast(store.set(looks.slice(0,24))?'Outfit guardado en Mis looks':'No hay espacio para guardarlo; descárgalo');
 };
 
@@ -1259,12 +1379,15 @@ function renderSaved(){
   if(!looks.length){box.innerHTML=`<div class="empty"><b>Aún no tienes looks</b>Pruébate el look del episodio y guárdalo para tenerlo siempre a mano.<br><br><button class="btn-cream" data-go="try">Ir al probador</button></div>`;return}
   box.innerHTML=`<div class="saved-grid">${looks.map(l=>{const ep=EPISODES.find(e=>e.id===l.ep)||EPISODES[0];
     const moda=l.kind==='moda';
-    const dots=moda?PIECES.map(p=>`<i style="background:${fashionOpt(l.ep,p.key,l.picks[p.key]).hex}"></i>`).join(''):CATS.map(c=>`<i style="background:${shade(c.key,l.sel[c.key]).hex}"></i>`).join('');
+    const dots=moda?PIECES.map(p=>{const id=l.picks[p.key],ci=l.customs&&l.customs[p.key];
+      return thumbHTML(id&&id.startsWith('custom-')&&ci?{custom:true,img:ci}:FASHION[l.ep][p.key].find(o=>o.id===id)||FASHION[l.ep][p.key][0])}).join(''):CATS.map(c=>`<i style="background:${shade(c.key,l.sel[c.key]).hex}"></i>`).join('');
     return`<button class="saved" data-open="${l.id}">${l.photo?`<span class="ai-badge">${moda?'Outfit IA':'Foto IA'}</span>`:''}<img src="${l.photo||l.thumb}" alt=""><b>${moda?'Outfit · ':''}${esc(ep.title.join(' '))}</b><span class="dots">${dots}</span><small>${new Date(l.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`;
 }
 $('#sv-list').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const l=store.get().find(x=>String(x.id)===b.dataset.open);if(!l)return;
   if(l.kind==='moda'){state.ep=EPISODES.find(e=>e.id===l.ep)||state.ep;state.sel={...state.ep.look};renderHome();
-    fa.ep=l.ep;fa.picks={...l.picks};fa.sizes={...l.sizes};fa.ai={};fa.result=l.photo;go('fashion');}
+    fa.ep=l.ep;fa.picks={...l.picks};fa.sizes={...l.sizes};fa.ai={};fa.result=l.photo;
+    Object.entries(l.customs||{}).forEach(([k,img])=>{fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',desc:'the exact item shown in its reference photo'}});
+    go('fashion');}
   else{state.view=l;go('look')}};
 
 renderHome();
