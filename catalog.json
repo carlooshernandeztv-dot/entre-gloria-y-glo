@@ -1,109 +1,948 @@
 {
   "version": 1,
-  "settings": {"sponsor": "[MARCA PATROCINADORA]", "cartUrl": ""},
+  "settings": {
+    "sponsor": "[MARCA PATROCINADORA]",
+    "cartUrl": ""
+  },
   "shades": {
     "labial": [
-      {"id":"rojo-premiere","name":"Rojo premiere","finish":"Mate","hex":"#b3122f","tone":"cool","brand":"MAC","product":"Retro Matte Lipstick","ref":"Ruby Woo","price":25.45,"shop":"Lookfantastic","url":"https://www.lookfantastic.es/p/mac-retro-matte-lipstick-ruby-woo/13154405/"},
-      {"id":"nude-rosado","name":"Nude rosado","finish":"Mate","hex":"#c48478","tone":"neutral","brand":"Charlotte Tilbury","product":"Matte Revolution","ref":"Pillow Talk","price":38,"shop":"Charlotte Tilbury","url":"https://www.charlottetilbury.com/es/product/matte-revolution-lipstick-pillow-talk-eid"},
-      {"id":"nude-natural","name":"Nude natural","finish":"Satinado","hex":"#b47762","tone":"warm","brand":"L'Oréal Paris","product":"Color Riche","ref":"235 Nude","price":null,"shop":"Druni","url":"https://www.druni.es/color-riche-loreal-paris-barra-labios"},
-      {"id":"coral","name":"Coral","finish":"Brillo","hex":"#e2664a","tone":"warm","brand":"Dior","product":"Addict Lip Maximizer","ref":"004 Coral","price":45,"shop":"Sephora","url":"https://www.sephora.es/p/dior-addict-lip-maximizer---brillo-de-labios-repulpante-e-hidratante-P1000209363.html"},
-      {"id":"rosa-chicle","name":"Rosa chicle","finish":"Brillo","hex":"#d9879a","tone":"cool","brand":"Fenty Beauty","product":"Gloss Bomb Universal Lip Luminizer","ref":"Fu$$y","price":25,"shop":"Sephora","url":"https://www.sephora.es/p/gloss-bomb-universal-lip-luminizer-P3079028.html"},
-      {"id":"burdeos","name":"Burdeos","finish":"Mate","hex":"#6b1426","tone":"cool","brand":"Maybelline New York","product":"SuperStay Matte Ink","ref":"340 Exhilarator","price":12.95,"shop":"Druni","url":"https://www.druni.es/superstay-matte-ink-maybelline-labial-liquido-intenso"}
+      {
+        "id": "rojo-premiere",
+        "name": "Rojo premiere",
+        "finish": "Mate",
+        "hex": "#b3122f",
+        "tone": "cool",
+        "brand": "MAC",
+        "product": "Retro Matte Lipstick",
+        "ref": "Ruby Woo",
+        "price": 25.45,
+        "shop": "Lookfantastic",
+        "url": "https://www.lookfantastic.es/p/mac-retro-matte-lipstick-ruby-woo/13154405/"
+      },
+      {
+        "id": "nude-rosado",
+        "name": "Nude rosado",
+        "finish": "Mate",
+        "hex": "#c48478",
+        "tone": "neutral",
+        "brand": "Charlotte Tilbury",
+        "product": "Matte Revolution",
+        "ref": "Pillow Talk",
+        "price": 38,
+        "shop": "Charlotte Tilbury",
+        "url": "https://www.charlottetilbury.com/es/product/matte-revolution-lipstick-pillow-talk-eid"
+      },
+      {
+        "id": "nude-natural",
+        "name": "Nude natural",
+        "finish": "Satinado",
+        "hex": "#b47762",
+        "tone": "warm",
+        "brand": "L'Oréal Paris",
+        "product": "Color Riche",
+        "ref": "235 Nude",
+        "price": null,
+        "shop": "Druni",
+        "url": "https://www.druni.es/color-riche-loreal-paris-barra-labios"
+      },
+      {
+        "id": "coral",
+        "name": "Coral",
+        "finish": "Brillo",
+        "hex": "#e2664a",
+        "tone": "warm",
+        "brand": "Dior",
+        "product": "Addict Lip Maximizer",
+        "ref": "004 Coral",
+        "price": 45,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/dior-addict-lip-maximizer---brillo-de-labios-repulpante-e-hidratante-P1000209363.html"
+      },
+      {
+        "id": "rosa-chicle",
+        "name": "Rosa chicle",
+        "finish": "Brillo",
+        "hex": "#d9879a",
+        "tone": "cool",
+        "brand": "Fenty Beauty",
+        "product": "Gloss Bomb Universal Lip Luminizer",
+        "ref": "Fu$$y",
+        "price": 25,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/gloss-bomb-universal-lip-luminizer-P3079028.html"
+      },
+      {
+        "id": "burdeos",
+        "name": "Burdeos",
+        "finish": "Mate",
+        "hex": "#6b1426",
+        "tone": "cool",
+        "brand": "Maybelline New York",
+        "product": "SuperStay Matte Ink",
+        "ref": "340 Exhilarator",
+        "price": 12.95,
+        "shop": "Druni",
+        "url": "https://www.druni.es/superstay-matte-ink-maybelline-labial-liquido-intenso"
+      }
     ],
     "sombras": [
-      {"id":"ahumado-topo","name":"Ahumado topo","finish":"Satinado","hex":"#6e5a63","tone":"neutral","brand":"MAC","product":"Eye Shadow","ref":"Satin Taupe","price":19.95,"shop":"Zalando","url":"https://www.zalando.es/mac-eye-shadow-sombra-de-ojos-m3t31f007-i11.html"},
-      {"id":"champan","name":"Champán","finish":"Metalizado","hex":"#d2b096","tone":"warm","brand":"Charlotte Tilbury","product":"Eyes to Mesmerise","ref":"Champagne","price":38,"shop":"Charlotte Tilbury","url":"https://www.charlottetilbury.com/es/product/eyes-to-mesmerise-champagne"},
-      {"id":"rosa-dorado","name":"Rosa dorado","finish":"Metalizado","hex":"#c08479","tone":"neutral","brand":"Charlotte Tilbury","product":"Eyes to Mesmerise","ref":"Pillow Talk","price":38,"shop":"Charlotte Tilbury","url":"https://www.charlottetilbury.com/es/product/eyes-to-mesmerise-pillow-talk"},
-      {"id":"ciruela","name":"Ciruela","finish":"Mate","hex":"#5b2e48","tone":"cool","brand":"Sephora Collection","product":"Colorful Sombra de ojos","ref":"15 Eggplant","price":14,"shop":"Sephora","url":"https://www.sephora.es/p/colorful---sombra-de-ojos-375980.html"}
+      {
+        "id": "ahumado-topo",
+        "name": "Ahumado topo",
+        "finish": "Satinado",
+        "hex": "#6e5a63",
+        "tone": "neutral",
+        "brand": "MAC",
+        "product": "Eye Shadow",
+        "ref": "Satin Taupe",
+        "price": 19.95,
+        "shop": "Zalando",
+        "url": "https://www.zalando.es/mac-eye-shadow-sombra-de-ojos-m3t31f007-i11.html"
+      },
+      {
+        "id": "champan",
+        "name": "Champán",
+        "finish": "Metalizado",
+        "hex": "#d2b096",
+        "tone": "warm",
+        "brand": "Charlotte Tilbury",
+        "product": "Eyes to Mesmerise",
+        "ref": "Champagne",
+        "price": 38,
+        "shop": "Charlotte Tilbury",
+        "url": "https://www.charlottetilbury.com/es/product/eyes-to-mesmerise-champagne"
+      },
+      {
+        "id": "rosa-dorado",
+        "name": "Rosa dorado",
+        "finish": "Metalizado",
+        "hex": "#c08479",
+        "tone": "neutral",
+        "brand": "Charlotte Tilbury",
+        "product": "Eyes to Mesmerise",
+        "ref": "Pillow Talk",
+        "price": 38,
+        "shop": "Charlotte Tilbury",
+        "url": "https://www.charlottetilbury.com/es/product/eyes-to-mesmerise-pillow-talk"
+      },
+      {
+        "id": "ciruela",
+        "name": "Ciruela",
+        "finish": "Mate",
+        "hex": "#5b2e48",
+        "tone": "cool",
+        "brand": "Sephora Collection",
+        "product": "Colorful Sombra de ojos",
+        "ref": "15 Eggplant",
+        "price": 14,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/colorful---sombra-de-ojos-375980.html"
+      }
     ],
     "colorete": [
-      {"id":"rosa-suave","name":"Rosa suave","finish":"Satinado","hex":"#cf8a8f","tone":"cool","brand":"Rare Beauty","product":"Soft Pinch Liquid Blush","ref":"Hope","price":29,"shop":"Sephora","url":"https://www.sephora.es/p/soft-pinch---colorete-liquido-tono-hope-P10053951.html"},
-      {"id":"melocoton","name":"Melocotón","finish":"Luminoso","hex":"#e39a86","tone":"warm","brand":"NARS","product":"Blush (formato viaje)","ref":"Orgasm","price":23,"shop":"Sephora","url":"https://www.sephora.es/p/orgasm-blush---colorete-en-formato-de-viaje-P10013554.html"},
-      {"id":"rosa-pastel","name":"Rosa pastel","finish":"Luminoso","hex":"#e7a3b2","tone":"cool","brand":"Benefit","product":"WANDERful World Blush","ref":"Dandelion","price":24,"shop":"Sephora","url":"https://www.sephora.es/p/dandelion-wanderful-world-blush-colorete---rosa-pastel-luminoso-P10025840.html"},
-      {"id":"rosa-intenso","name":"Rosa intenso","finish":"Luminoso","hex":"#b8687a","tone":"neutral","brand":"Charlotte Tilbury","product":"Cheek to Chic","ref":"Pillow Talk Intense","price":48,"shop":"Charlotte Tilbury","url":"https://www.charlottetilbury.com/es/product/cheek-to-chic-pillow-talk-intense"}
+      {
+        "id": "rosa-suave",
+        "name": "Rosa suave",
+        "finish": "Satinado",
+        "hex": "#cf8a8f",
+        "tone": "cool",
+        "brand": "Rare Beauty",
+        "product": "Soft Pinch Liquid Blush",
+        "ref": "Hope",
+        "price": 29,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/soft-pinch---colorete-liquido-tono-hope-P10053951.html"
+      },
+      {
+        "id": "melocoton",
+        "name": "Melocotón",
+        "finish": "Luminoso",
+        "hex": "#e39a86",
+        "tone": "warm",
+        "brand": "NARS",
+        "product": "Blush (formato viaje)",
+        "ref": "Orgasm",
+        "price": 23,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/orgasm-blush---colorete-en-formato-de-viaje-P10013554.html"
+      },
+      {
+        "id": "rosa-pastel",
+        "name": "Rosa pastel",
+        "finish": "Luminoso",
+        "hex": "#e7a3b2",
+        "tone": "cool",
+        "brand": "Benefit",
+        "product": "WANDERful World Blush",
+        "ref": "Dandelion",
+        "price": 24,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/dandelion-wanderful-world-blush-colorete---rosa-pastel-luminoso-P10025840.html"
+      },
+      {
+        "id": "rosa-intenso",
+        "name": "Rosa intenso",
+        "finish": "Luminoso",
+        "hex": "#b8687a",
+        "tone": "neutral",
+        "brand": "Charlotte Tilbury",
+        "product": "Cheek to Chic",
+        "ref": "Pillow Talk Intense",
+        "price": 48,
+        "shop": "Charlotte Tilbury",
+        "url": "https://www.charlottetilbury.com/es/product/cheek-to-chic-pillow-talk-intense"
+      }
     ],
     "base": [
-      {"id":"base-1","name":"Muy claro","finish":"Luminosa","hex":"#f1d3bf","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"},
-      {"id":"base-2","name":"Claro","finish":"Luminosa","hex":"#e5bf9f","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"},
-      {"id":"base-3","name":"Medio","finish":"Luminosa","hex":"#d6aa88","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"},
-      {"id":"base-4","name":"Medio-oscuro","finish":"Luminosa","hex":"#c19070","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"},
-      {"id":"base-5","name":"Oscuro","finish":"Luminosa","hex":"#a6744e","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"},
-      {"id":"base-6","name":"Muy oscuro","finish":"Luminosa","hex":"#7c5337","tone":"neutral","brand":"Armani Beauty","product":"Luminous Silk","ref":"Elige tu tono en tienda","price":62,"shop":"Sephora","url":"https://www.sephora.es/p/luminous-silk---base-798188.html"}
+      {
+        "id": "base-1",
+        "name": "Muy claro",
+        "finish": "Luminosa",
+        "hex": "#f1d3bf",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      },
+      {
+        "id": "base-2",
+        "name": "Claro",
+        "finish": "Luminosa",
+        "hex": "#e5bf9f",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      },
+      {
+        "id": "base-3",
+        "name": "Medio",
+        "finish": "Luminosa",
+        "hex": "#d6aa88",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      },
+      {
+        "id": "base-4",
+        "name": "Medio-oscuro",
+        "finish": "Luminosa",
+        "hex": "#c19070",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      },
+      {
+        "id": "base-5",
+        "name": "Oscuro",
+        "finish": "Luminosa",
+        "hex": "#a6744e",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      },
+      {
+        "id": "base-6",
+        "name": "Muy oscuro",
+        "finish": "Luminosa",
+        "hex": "#7c5337",
+        "tone": "neutral",
+        "brand": "Armani Beauty",
+        "product": "Luminous Silk",
+        "ref": "Elige tu tono en tienda",
+        "price": 62,
+        "shop": "Sephora",
+        "url": "https://www.sephora.es/p/luminous-silk---base-798188.html"
+      }
     ]
   },
   "episodes": [
-    {"id":1,"num":"01","minute":"12:40","title":["Look","premiere"],"guest":"Con [INVITADO/A]","videoUrl":"","isNew":true,"occasion":"Alfombra roja","grad":["#e0567a","#8a2648","#3a1424"],"look":{"labial":"rojo-premiere","sombras":"ahumado-topo","colorete":"rosa-suave","base":"base-3"}},
-    {"id":2,"num":"02","minute":"08:15","title":["Look","festival"],"guest":"Con [INVITADO/A]","videoUrl":"","isNew":false,"occasion":"Concierto al aire libre","grad":["#f0915c","#a8462c","#3d1a12"],"look":{"labial":"coral","sombras":"champan","colorete":"melocoton","base":"base-3"}},
-    {"id":3,"num":"03","minute":"21:05","title":["Look","boda"],"guest":"Con [INVITADO/A]","videoUrl":"","isNew":false,"occasion":"Invitada de boda","grad":["#e7a4b4","#9a5466","#2f1820"],"look":{"labial":"nude-rosado","sombras":"rosa-dorado","colorete":"rosa-pastel","base":"base-2"}},
-    {"id":4,"num":"04","minute":"15:30","title":["Look","afterwork"],"guest":"Con [INVITADO/A]","videoUrl":"","isNew":false,"occasion":"De la oficina a cenar","grad":["#b07aa8","#5b2e48","#22131c"],"look":{"labial":"burdeos","sombras":"ciruela","colorete":"rosa-intenso","base":"base-4"}}
+    {
+      "id": 1,
+      "num": "01",
+      "minute": "12:40",
+      "title": [
+        "Look",
+        "premiere"
+      ],
+      "guest": "Con [INVITADO/A]",
+      "videoUrl": "",
+      "isNew": true,
+      "occasion": "Alfombra roja",
+      "grad": [
+        "#e0567a",
+        "#8a2648",
+        "#3a1424"
+      ],
+      "look": {
+        "labial": "rojo-premiere",
+        "sombras": "ahumado-topo",
+        "colorete": "rosa-suave",
+        "base": "base-3"
+      }
+    },
+    {
+      "id": 2,
+      "num": "02",
+      "minute": "08:15",
+      "title": [
+        "Look",
+        "festival"
+      ],
+      "guest": "Con [INVITADO/A]",
+      "videoUrl": "",
+      "isNew": false,
+      "occasion": "Concierto al aire libre",
+      "grad": [
+        "#f0915c",
+        "#a8462c",
+        "#3d1a12"
+      ],
+      "look": {
+        "labial": "coral",
+        "sombras": "champan",
+        "colorete": "melocoton",
+        "base": "base-3"
+      }
+    },
+    {
+      "id": 3,
+      "num": "03",
+      "minute": "21:05",
+      "title": [
+        "Look",
+        "boda"
+      ],
+      "guest": "Con [INVITADO/A]",
+      "videoUrl": "",
+      "isNew": false,
+      "occasion": "Invitada de boda",
+      "grad": [
+        "#e7a4b4",
+        "#9a5466",
+        "#2f1820"
+      ],
+      "look": {
+        "labial": "nude-rosado",
+        "sombras": "rosa-dorado",
+        "colorete": "rosa-pastel",
+        "base": "base-2"
+      }
+    },
+    {
+      "id": 4,
+      "num": "04",
+      "minute": "15:30",
+      "title": [
+        "Look",
+        "afterwork"
+      ],
+      "guest": "Con [INVITADO/A]",
+      "videoUrl": "",
+      "isNew": false,
+      "occasion": "De la oficina a cenar",
+      "grad": [
+        "#b07aa8",
+        "#5b2e48",
+        "#22131c"
+      ],
+      "look": {
+        "labial": "burdeos",
+        "sombras": "ciruela",
+        "colorete": "rosa-intenso",
+        "base": "base-4"
+      }
+    }
   ],
   "fashion": {
     "1": {
       "prenda": [
-        {"id":"f1-vestido-rojo","name":"Vestido largo satinado","color":"Rojo","hex":"#a3122a","shop":"Zara","url":"","price":null,"q":"vestido largo satinado rojo","fit":"Corte ajustado al cuerpo","desc":"a floor-length red satin slip gown with thin straps and a soft cowl neckline","icon":"gown","img":"","episode":true},
-        {"id":"f1-midi-burdeos","name":"Vestido midi de raso","color":"Burdeos","hex":"#6b1426","shop":"Mango","url":"","price":null,"q":"vestido midi satinado burdeos","fit":"Corte regular","desc":"a burgundy satin midi slip dress with thin straps","icon":"slip","img":"","episode":false},
-        {"id":"f1-mono-negro","name":"Mono palazzo","color":"Negro","hex":"#1b1719","shop":"H&M","url":"","price":null,"q":"mono palazzo negro fiesta","fit":"Holgado, suele venir grande","desc":"a black wide-leg palazzo jumpsuit with a halter neckline","icon":"jumpsuit","img":"","episode":false}
+        {
+          "id": "f1-vestido-rojo",
+          "name": "Vestido largo satinado",
+          "color": "Rojo",
+          "hex": "#813b39",
+          "shop": "Zara",
+          "url": "https://www.zara.com/es/es/vestido-largo-satinado-zw-collection-p03920155.html",
+          "price": 59.95,
+          "q": "vestido largo satinado rojo",
+          "fit": "Corte ajustado al cuerpo",
+          "desc": "Vestido con cuello redondo y manga asimétrica. Detalle de fajín en mismo tejido. Bajo acabado en línea evasé. Cierre lateral con cremallera oculta en costura y con botones forrados en hombro.",
+          "icon": "gown",
+          "img": "fotos/f1-vestido-rojo.jpg?v=1795712216603",
+          "episode": true
+        },
+        {
+          "id": "f1-midi-burdeos",
+          "name": "Vestido midi de raso",
+          "color": "Burdeos",
+          "hex": "#6b1426",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "vestido midi satinado burdeos",
+          "fit": "Corte regular",
+          "desc": "a burgundy satin midi slip dress with thin straps",
+          "icon": "slip",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f1-mono-negro",
+          "name": "Mono palazzo",
+          "color": "Negro",
+          "hex": "#1b1719",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "mono palazzo negro fiesta",
+          "fit": "Holgado, suele venir grande",
+          "desc": "a black wide-leg palazzo jumpsuit with a halter neckline",
+          "icon": "jumpsuit",
+          "img": "",
+          "episode": false
+        }
       ],
       "calzado": [
-        {"id":"f1-sandalia-oro","name":"Sandalias de tacón","color":"Dorado","hex":"#c9a24a","shop":"Zara","url":"","price":null,"q":"sandalias tacon doradas","fit":"Horma estrecha","desc":"gold metallic strappy high-heel sandals","icon":"heels","img":"","episode":true},
-        {"id":"f1-salon-negro","name":"Salones de punta","color":"Negro","hex":"#1a1a1a","shop":"Mango","url":"","price":null,"q":"zapatos salon negros punta","fit":"Talla normal","desc":"black pointed-toe stiletto pumps","icon":"heels","img":"","episode":false},
-        {"id":"f1-sandalia-roja","name":"Sandalias de tiras","color":"Rojo","hex":"#b3122f","shop":"H&M","url":"","price":null,"q":"sandalias rojas tacon","fit":"Talla normal","desc":"red strappy block-heel sandals","icon":"heels","img":"","episode":false}
+        {
+          "id": "f1-sandalia-oro",
+          "name": "Sandalias de tacón",
+          "color": "Dorado",
+          "hex": "#c9a24a",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "sandalias tacon doradas",
+          "fit": "Horma estrecha",
+          "desc": "gold metallic strappy high-heel sandals",
+          "icon": "heels",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f1-salon-negro",
+          "name": "Salones de punta",
+          "color": "Negro",
+          "hex": "#1a1a1a",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "zapatos salon negros punta",
+          "fit": "Talla normal",
+          "desc": "black pointed-toe stiletto pumps",
+          "icon": "heels",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f1-sandalia-roja",
+          "name": "Sandalias de tiras",
+          "color": "Rojo",
+          "hex": "#b3122f",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "sandalias rojas tacon",
+          "fit": "Talla normal",
+          "desc": "red strappy block-heel sandals",
+          "icon": "heels",
+          "img": "",
+          "episode": false
+        }
       ],
       "complemento": [
-        {"id":"f1-clutch-oro","name":"Clutch rígido","color":"Dorado","hex":"#c9a24a","shop":"Mango","url":"","price":null,"q":"clutch dorado fiesta","fit":"","desc":"a small gold metallic box clutch held in one hand","icon":"clutch","img":"","episode":true},
-        {"id":"f1-bolso-raso","name":"Bolso de raso","color":"Negro","hex":"#2a2427","shop":"Zara","url":"","price":null,"q":"bolso fiesta raso negro","fit":"","desc":"a small black satin evening bag","icon":"bag","img":"","episode":false},
-        {"id":"f1-pendientes","name":"Pendientes largos","color":"Plata","hex":"#cfd0d8","shop":"H&M","url":"","price":null,"q":"pendientes largos brillantes","fit":"","desc":"long sparkly statement drop earrings","icon":"earrings","img":"","episode":false}
+        {
+          "id": "f1-clutch-oro",
+          "name": "Clutch rígido",
+          "color": "Dorado",
+          "hex": "#c9a24a",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "clutch dorado fiesta",
+          "fit": "",
+          "desc": "a small gold metallic box clutch held in one hand",
+          "icon": "clutch",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f1-bolso-raso",
+          "name": "Bolso de raso",
+          "color": "Negro",
+          "hex": "#2a2427",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "bolso fiesta raso negro",
+          "fit": "",
+          "desc": "a small black satin evening bag",
+          "icon": "bag",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f1-pendientes",
+          "name": "Pendientes largos",
+          "color": "Plata",
+          "hex": "#cfd0d8",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "pendientes largos brillantes",
+          "fit": "",
+          "desc": "long sparkly statement drop earrings",
+          "icon": "earrings",
+          "img": "",
+          "episode": false
+        }
       ]
     },
     "2": {
       "prenda": [
-        {"id":"f2-crochet","name":"Vestido corto de crochet","color":"Crudo","hex":"#e9dfcc","shop":"H&M","url":"","price":null,"q":"vestido crochet crudo","fit":"Elástico, talla normal","desc":"a short off-white crochet mini dress","icon":"mini","img":"","episode":true},
-        {"id":"f2-denim","name":"Conjunto top y falda denim","color":"Azul claro","hex":"#8fb0cf","shop":"Zara","url":"","price":null,"q":"conjunto denim top falda","fit":"Ajustado, suele venir pequeño","desc":"a light blue denim corset top with a matching denim mini skirt","icon":"set","img":"","episode":false},
-        {"id":"f2-floral","name":"Vestido midi floral","color":"Naranja","hex":"#e07b4a","shop":"Mango","url":"","price":null,"q":"vestido midi estampado floral naranja","fit":"Holgado","desc":"a flowy orange floral print midi dress with puff sleeves","icon":"sleeves","img":"","episode":false}
+        {
+          "id": "f2-crochet",
+          "name": "Vestido corto de crochet",
+          "color": "Crudo",
+          "hex": "#e9dfcc",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "vestido crochet crudo",
+          "fit": "Elástico, talla normal",
+          "desc": "a short off-white crochet mini dress",
+          "icon": "mini",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f2-denim",
+          "name": "Conjunto top y falda denim",
+          "color": "Azul claro",
+          "hex": "#8fb0cf",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "conjunto denim top falda",
+          "fit": "Ajustado, suele venir pequeño",
+          "desc": "a light blue denim corset top with a matching denim mini skirt",
+          "icon": "set",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f2-floral",
+          "name": "Vestido midi floral",
+          "color": "Naranja",
+          "hex": "#e07b4a",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "vestido midi estampado floral naranja",
+          "fit": "Holgado",
+          "desc": "a flowy orange floral print midi dress with puff sleeves",
+          "icon": "sleeves",
+          "img": "",
+          "episode": false
+        }
       ],
       "calzado": [
-        {"id":"f2-cowboy","name":"Botas cowboy","color":"Camel","hex":"#a8744a","shop":"Zara","url":"","price":null,"q":"botas cowboy camel","fit":"Suelen venir pequeñas","desc":"camel suede western cowboy boots","icon":"cowboy","img":"","episode":true},
-        {"id":"f2-plataforma","name":"Zapatillas plataforma","color":"Blanco","hex":"#efeeea","shop":"H&M","url":"","price":null,"q":"zapatillas plataforma blancas","fit":"Talla normal","desc":"white chunky platform sneakers","icon":"sneaker","img":"","episode":false},
-        {"id":"f2-sandalia-plana","name":"Sandalias planas","color":"Marrón","hex":"#7a4e2e","shop":"Mango","url":"","price":null,"q":"sandalias planas piel marron","fit":"Talla normal","desc":"brown leather flat sandals","icon":"flat","img":"","episode":false}
+        {
+          "id": "f2-cowboy",
+          "name": "Botas cowboy",
+          "color": "Camel",
+          "hex": "#a8744a",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "botas cowboy camel",
+          "fit": "Suelen venir pequeñas",
+          "desc": "camel suede western cowboy boots",
+          "icon": "cowboy",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f2-plataforma",
+          "name": "Zapatillas plataforma",
+          "color": "Blanco",
+          "hex": "#efeeea",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "zapatillas plataforma blancas",
+          "fit": "Talla normal",
+          "desc": "white chunky platform sneakers",
+          "icon": "sneaker",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f2-sandalia-plana",
+          "name": "Sandalias planas",
+          "color": "Marrón",
+          "hex": "#7a4e2e",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "sandalias planas piel marron",
+          "fit": "Talla normal",
+          "desc": "brown leather flat sandals",
+          "icon": "flat",
+          "img": "",
+          "episode": false
+        }
       ],
       "complemento": [
-        {"id":"f2-flecos","name":"Bolso con flecos","color":"Tostado","hex":"#b07a4f","shop":"Mango","url":"","price":null,"q":"bolso flecos ante","fit":"","desc":"a tan suede crossbody bag with fringe","icon":"fringe","img":"","episode":true},
-        {"id":"f2-sombrero","name":"Sombrero cowboy","color":"Blanco","hex":"#f1ece4","shop":"Zara","url":"","price":null,"q":"sombrero cowboy blanco","fit":"","desc":"a white western cowboy hat","icon":"hat","img":"","episode":false},
-        {"id":"f2-gafas","name":"Gafas ovaladas","color":"Ámbar","hex":"#b9772f","shop":"H&M","url":"","price":null,"q":"gafas de sol ovaladas","fit":"","desc":"small oval amber-tinted sunglasses","icon":"glasses","img":"","episode":false}
+        {
+          "id": "f2-flecos",
+          "name": "Bolso con flecos",
+          "color": "Tostado",
+          "hex": "#b07a4f",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "bolso flecos ante",
+          "fit": "",
+          "desc": "a tan suede crossbody bag with fringe",
+          "icon": "fringe",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f2-sombrero",
+          "name": "Sombrero cowboy",
+          "color": "Blanco",
+          "hex": "#f1ece4",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "sombrero cowboy blanco",
+          "fit": "",
+          "desc": "a white western cowboy hat",
+          "icon": "hat",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f2-gafas",
+          "name": "Gafas ovaladas",
+          "color": "Ámbar",
+          "hex": "#b9772f",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "gafas de sol ovaladas",
+          "fit": "",
+          "desc": "small oval amber-tinted sunglasses",
+          "icon": "glasses",
+          "img": "",
+          "episode": false
+        }
       ]
     },
     "3": {
       "prenda": [
-        {"id":"f3-plisado","name":"Vestido midi plisado","color":"Rosa empolvado","hex":"#d9a3a6","shop":"Mango","url":"","price":null,"q":"vestido midi plisado rosa","fit":"Corte regular","desc":"a dusty pink pleated midi dress with long sleeves","icon":"sleeves","img":"","episode":true},
-        {"id":"f3-salvia","name":"Vestido asimétrico satinado","color":"Verde salvia","hex":"#9fae8f","shop":"Zara","url":"","price":null,"q":"vestido satinado asimetrico verde","fit":"Ajustado, suele venir pequeño","desc":"a sage green satin one-shoulder asymmetric midi dress","icon":"asym","img":"","episode":false},
-        {"id":"f3-traje-lila","name":"Traje de chaqueta","color":"Lila","hex":"#b8a2cf","shop":"H&M","url":"","price":null,"q":"traje chaqueta pantalon lila","fit":"Corte recto","desc":"a lilac tailored blazer with matching wide-leg trousers","icon":"suit","img":"","episode":false}
+        {
+          "id": "f3-plisado",
+          "name": "Vestido midi plisado",
+          "color": "Rosa empolvado",
+          "hex": "#d9a3a6",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "vestido midi plisado rosa",
+          "fit": "Corte regular",
+          "desc": "a dusty pink pleated midi dress with long sleeves",
+          "icon": "sleeves",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f3-salvia",
+          "name": "Vestido asimétrico satinado",
+          "color": "Verde salvia",
+          "hex": "#9fae8f",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "vestido satinado asimetrico verde",
+          "fit": "Ajustado, suele venir pequeño",
+          "desc": "a sage green satin one-shoulder asymmetric midi dress",
+          "icon": "asym",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f3-traje-lila",
+          "name": "Traje de chaqueta",
+          "color": "Lila",
+          "hex": "#b8a2cf",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "traje chaqueta pantalon lila",
+          "fit": "Corte recto",
+          "desc": "a lilac tailored blazer with matching wide-leg trousers",
+          "icon": "suit",
+          "img": "",
+          "episode": false
+        }
       ],
       "calzado": [
-        {"id":"f3-slingback","name":"Salones destalonados","color":"Nude","hex":"#d8b49c","shop":"Zara","url":"","price":null,"q":"zapatos destalonados nude","fit":"Horma estrecha","desc":"nude pointed-toe slingback pumps","icon":"heels","img":"","episode":true},
-        {"id":"f3-sandalia-media","name":"Sandalias de tacón medio","color":"Dorado","hex":"#c9a24a","shop":"Mango","url":"","price":null,"q":"sandalias tacon medio doradas","fit":"Talla normal","desc":"gold mid-heel strappy sandals","icon":"heels","img":"","episode":false},
-        {"id":"f3-mules","name":"Mules de tacón bajo","color":"Plata","hex":"#c7c9cf","shop":"H&M","url":"","price":null,"q":"mules plateados tacon","fit":"Talla normal","desc":"silver kitten-heel mules","icon":"heels","img":"","episode":false}
+        {
+          "id": "f3-slingback",
+          "name": "Salones destalonados",
+          "color": "Nude",
+          "hex": "#d8b49c",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "zapatos destalonados nude",
+          "fit": "Horma estrecha",
+          "desc": "nude pointed-toe slingback pumps",
+          "icon": "heels",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f3-sandalia-media",
+          "name": "Sandalias de tacón medio",
+          "color": "Dorado",
+          "hex": "#c9a24a",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "sandalias tacon medio doradas",
+          "fit": "Talla normal",
+          "desc": "gold mid-heel strappy sandals",
+          "icon": "heels",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f3-mules",
+          "name": "Mules de tacón bajo",
+          "color": "Plata",
+          "hex": "#c7c9cf",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "mules plateados tacon",
+          "fit": "Talla normal",
+          "desc": "silver kitten-heel mules",
+          "icon": "heels",
+          "img": "",
+          "episode": false
+        }
       ],
       "complemento": [
-        {"id":"f3-tocado","name":"Tocado de flores","color":"Rosa","hex":"#e0b2b8","shop":"Zara","url":"","price":null,"q":"tocado flores invitada","fit":"","desc":"a small dusty pink floral headpiece","icon":"flowers","img":"","episode":true},
-        {"id":"f3-clutch-perlas","name":"Clutch de perlas","color":"Marfil","hex":"#efe6d8","shop":"Mango","url":"","price":null,"q":"bolso perlas fiesta","fit":"","desc":"a small pearl-embellished clutch","icon":"clutch","img":"","episode":false},
-        {"id":"f3-pamela","name":"Pamela de rafia","color":"Natural","hex":"#d6be93","shop":"H&M","url":"","price":null,"q":"pamela rafia","fit":"","desc":"a wide-brim natural straw hat with a ribbon","icon":"strawhat","img":"","episode":false}
+        {
+          "id": "f3-tocado",
+          "name": "Tocado de flores",
+          "color": "Rosa",
+          "hex": "#e0b2b8",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "tocado flores invitada",
+          "fit": "",
+          "desc": "a small dusty pink floral headpiece",
+          "icon": "flowers",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f3-clutch-perlas",
+          "name": "Clutch de perlas",
+          "color": "Marfil",
+          "hex": "#efe6d8",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "bolso perlas fiesta",
+          "fit": "",
+          "desc": "a small pearl-embellished clutch",
+          "icon": "clutch",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f3-pamela",
+          "name": "Pamela de rafia",
+          "color": "Natural",
+          "hex": "#d6be93",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "pamela rafia",
+          "fit": "",
+          "desc": "a wide-brim natural straw hat with a ribbon",
+          "icon": "strawhat",
+          "img": "",
+          "episode": false
+        }
       ]
     },
     "4": {
       "prenda": [
-        {"id":"f4-traje-burdeos","name":"Traje blazer y pantalón","color":"Burdeos","hex":"#6b1f2e","shop":"Zara","url":"","price":null,"q":"traje blazer pantalon burdeos","fit":"Corte recto, talla normal","desc":"a burgundy tailored blazer with matching straight-leg trousers","icon":"suit","img":"","episode":true},
-        {"id":"f4-blazer-gris","name":"Blazer oversize y vaquero","color":"Gris","hex":"#8c8a8f","shop":"Mango","url":"","price":null,"q":"blazer oversize gris","fit":"Oversize, suele venir grande","desc":"an oversized grey blazer over a white t-shirt with straight-leg blue jeans","icon":"blazerjeans","img":"","episode":false},
-        {"id":"f4-punto","name":"Vestido de punto","color":"Negro","hex":"#1d1a1c","shop":"H&M","url":"","price":null,"q":"vestido punto negro midi","fit":"Ajustado y elástico","desc":"a black fitted long-sleeve knit midi dress","icon":"knit","img":"","episode":false}
+        {
+          "id": "f4-traje-burdeos",
+          "name": "Traje blazer y pantalón",
+          "color": "Burdeos",
+          "hex": "#6b1f2e",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "traje blazer pantalon burdeos",
+          "fit": "Corte recto, talla normal",
+          "desc": "a burgundy tailored blazer with matching straight-leg trousers",
+          "icon": "suit",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f4-blazer-gris",
+          "name": "Blazer oversize y vaquero",
+          "color": "Gris",
+          "hex": "#8c8a8f",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "blazer oversize gris",
+          "fit": "Oversize, suele venir grande",
+          "desc": "an oversized grey blazer over a white t-shirt with straight-leg blue jeans",
+          "icon": "blazerjeans",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f4-punto",
+          "name": "Vestido de punto",
+          "color": "Negro",
+          "hex": "#1d1a1c",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "vestido punto negro midi",
+          "fit": "Ajustado y elástico",
+          "desc": "a black fitted long-sleeve knit midi dress",
+          "icon": "knit",
+          "img": "",
+          "episode": false
+        }
       ],
       "calzado": [
-        {"id":"f4-mocasin","name":"Mocasines","color":"Negro","hex":"#1a1a1a","shop":"Mango","url":"","price":null,"q":"mocasines piel negros","fit":"Talla normal","desc":"black leather chunky loafers","icon":"flat","img":"","episode":true},
-        {"id":"f4-botin","name":"Botines de tacón","color":"Negro","hex":"#242024","shop":"Zara","url":"","price":null,"q":"botines tacon ancho negros","fit":"Suelen venir pequeños","desc":"black ankle boots with a block heel","icon":"ankle","img":"","episode":false},
-        {"id":"f4-bailarina","name":"Bailarinas de punta","color":"Burdeos","hex":"#6b1426","shop":"H&M","url":"","price":null,"q":"bailarinas punta burdeos","fit":"Talla normal","desc":"burgundy pointed ballet flats","icon":"flat","img":"","episode":false}
+        {
+          "id": "f4-mocasin",
+          "name": "Mocasines",
+          "color": "Negro",
+          "hex": "#1a1a1a",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "mocasines piel negros",
+          "fit": "Talla normal",
+          "desc": "black leather chunky loafers",
+          "icon": "flat",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f4-botin",
+          "name": "Botines de tacón",
+          "color": "Negro",
+          "hex": "#242024",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "botines tacon ancho negros",
+          "fit": "Suelen venir pequeños",
+          "desc": "black ankle boots with a block heel",
+          "icon": "ankle",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f4-bailarina",
+          "name": "Bailarinas de punta",
+          "color": "Burdeos",
+          "hex": "#6b1426",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "bailarinas punta burdeos",
+          "fit": "Talla normal",
+          "desc": "burgundy pointed ballet flats",
+          "icon": "flat",
+          "img": "",
+          "episode": false
+        }
       ],
       "complemento": [
-        {"id":"f4-shopper","name":"Bolso shopper","color":"Marrón","hex":"#7a4e2e","shop":"Mango","url":"","price":null,"q":"bolso shopper piel marron","fit":"","desc":"a large brown leather tote bag","icon":"tote","img":"","episode":true},
-        {"id":"f4-cinturon","name":"Cinturón hebilla dorada","color":"Negro","hex":"#1a1a1a","shop":"Zara","url":"","price":null,"q":"cinturon negro hebilla dorada","fit":"","desc":"a thin black leather belt with a gold buckle","icon":"belt","img":"","episode":false},
-        {"id":"f4-collar","name":"Collar de cadena","color":"Dorado","hex":"#c9a24a","shop":"H&M","url":"","price":null,"q":"collar cadena dorada gruesa","fit":"","desc":"a chunky gold chain necklace","icon":"necklace","img":"","episode":false}
+        {
+          "id": "f4-shopper",
+          "name": "Bolso shopper",
+          "color": "Marrón",
+          "hex": "#7a4e2e",
+          "shop": "Mango",
+          "url": "",
+          "price": null,
+          "q": "bolso shopper piel marron",
+          "fit": "",
+          "desc": "a large brown leather tote bag",
+          "icon": "tote",
+          "img": "",
+          "episode": true
+        },
+        {
+          "id": "f4-cinturon",
+          "name": "Cinturón hebilla dorada",
+          "color": "Negro",
+          "hex": "#1a1a1a",
+          "shop": "Zara",
+          "url": "",
+          "price": null,
+          "q": "cinturon negro hebilla dorada",
+          "fit": "",
+          "desc": "a thin black leather belt with a gold buckle",
+          "icon": "belt",
+          "img": "",
+          "episode": false
+        },
+        {
+          "id": "f4-collar",
+          "name": "Collar de cadena",
+          "color": "Dorado",
+          "hex": "#c9a24a",
+          "shop": "H&M",
+          "url": "",
+          "price": null,
+          "q": "collar cadena dorada gruesa",
+          "fit": "",
+          "desc": "a chunky gold chain necklace",
+          "icon": "necklace",
+          "img": "",
+          "episode": false
+        }
       ]
     }
   }
