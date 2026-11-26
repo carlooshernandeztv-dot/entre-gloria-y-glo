@@ -470,8 +470,8 @@ a{color:inherit;text-decoration:none}
    precios y enlaces son DE EJEMPLO: sustitúyelos por los reales.
    tone: 'warm' (cálido) | 'cool' (frío) | 'neutral' — para el "mejor match".
    ===================================================================== */
-const SPONSOR = '[MARCA PATROCINADORA]';
-const CART_URL = '';               // enlace "comprar el look completo"
+const DEFAULT_SPONSOR = '[MARCA PATROCINADORA]';
+const DEFAULT_CART_URL = '';               // enlace "comprar el look completo"
 const CATS = [
   {key:'labial',   label:'Labial'},
   {key:'sombras',  label:'Sombras'},
@@ -482,7 +482,7 @@ const CATS = [
    ofertas y stock. price:null = precio no confirmado ("ver en tienda").
    ref = nombre/número del tono a elegir en la tienda. */
 const SEPHORA='Sephora', CT='Charlotte Tilbury';
-const SHADES = {
+const DEFAULT_SHADES = {
   labial: [
     {id:'rojo-premiere', name:'Rojo premiere', finish:'Mate',   hex:'#b3122f', tone:'cool',    brand:'MAC', product:'Retro Matte Lipstick', ref:'Ruby Woo', price:25.45, shop:'Lookfantastic', url:'https://www.lookfantastic.es/p/mac-retro-matte-lipstick-ruby-woo/13154405/'},
     {id:'nude-rosado',   name:'Nude rosado',   finish:'Mate',   hex:'#c48478', tone:'neutral', brand:CT, product:'Matte Revolution', ref:'Pillow Talk', price:38.00, shop:CT, url:'https://www.charlottetilbury.com/es/product/matte-revolution-lipstick-pillow-talk-eid'},
@@ -512,7 +512,7 @@ const SHADES = {
     {id:'base-6', name:'Muy oscuro',  finish:'Luminosa', hex:'#7c5337', tone:'neutral', brand:'Armani Beauty', product:'Luminous Silk', ref:'Elige tu tono en tienda', price:62.00, shop:SEPHORA, url:'https://www.sephora.es/p/luminous-silk---base-798188.html'},
   ],
 };
-const EPISODES = [
+const DEFAULT_EPISODES = [
   {id:1, num:'01', minute:'12:40', title:['Look','premiere'], guest:'Con [INVITADO/A]', videoUrl:'', isNew:true,
    occasion:'Alfombra roja', grad:['#e0567a','#8a2648','#3a1424'],
    look:{labial:'rojo-premiere', sombras:'ahumado-topo', colorete:'rosa-suave', base:'base-3'}},
@@ -542,7 +542,7 @@ const SHOP_SEARCH = {
   'H&M':   q=>`https://www2.hm.com/es_es/search-results.html?q=${encodeURIComponent(q)}`,
 };
 const PIECES = [{key:'prenda',label:'Prenda',sized:'ropa'},{key:'calzado',label:'Calzado',sized:'calzado'},{key:'complemento',label:'Complemento',sized:null}];
-const FASHION = {
+const DEFAULT_FASHION = {
   1: {prenda:[
       {id:'f1-vestido-rojo', name:'Vestido largo satinado', color:'Rojo', hex:'#a3122a', shop:'Zara',  q:'vestido largo satinado rojo', fit:'Corte ajustado al cuerpo', desc:'a floor-length red satin slip gown with thin straps and a soft cowl neckline', episode:true},
       {id:'f1-midi-burdeos', name:'Vestido midi de raso', color:'Burdeos', hex:'#6b1426', shop:'Mango', q:'vestido midi satinado burdeos', fit:'Corte regular', desc:'a burgundy satin midi slip dress with thin straps'},
@@ -592,6 +592,14 @@ const FASHION = {
       {id:'f4-cinturon',     name:'Cinturón hebilla dorada', color:'Negro', hex:'#1a1a1a', shop:'Zara',  q:'cinturon negro hebilla dorada', desc:'a thin black leather belt with a gold buckle'},
       {id:'f4-collar',       name:'Collar de cadena', color:'Dorado', hex:'#c9a24a', shop:'H&M',   q:'collar cadena dorada gruesa', desc:'a chunky gold chain necklace'}]},
 };
+/* Catálogo editable: lo gestiona la página de administrador (admin.html) y se guarda en catalog.json.
+   Si catalog.json no está disponible, la app usa los datos por defecto de arriba. */
+const CATALOG = await fetch('catalog.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const SHADES   = CATALOG?.shades   || DEFAULT_SHADES;
+const EPISODES = CATALOG?.episodes || DEFAULT_EPISODES;
+const FASHION  = CATALOG?.fashion  || DEFAULT_FASHION;
+const SPONSOR  = CATALOG?.settings?.sponsor ?? DEFAULT_SPONSOR;
+const CART_URL = CATALOG?.settings?.cartUrl ?? DEFAULT_CART_URL;
 /* Fotos reales: si existe fotos/<id>.jpg se usa como miniatura y como referencia para la IA.
    Si no, se muestra el dibujo. 'custom-<pieza>' = prenda subida por la usuaria. */
 const fashionOpt=(ep,piece,id)=>{
@@ -601,7 +609,13 @@ const fashionOpt=(ep,piece,id)=>{
 };
 function thumbHTML(o){
   if(o.custom)return`<span class="thumb photo"><img src="${o.img}" alt=""></span>`;
-  return`<span class="thumb">${garmentSVG(o)}<img src="fotos/${o.id}.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('photo')" onerror="this.remove()"></span>`;
+  return`<span class="thumb">${garmentSVG(o)}<img src="${esc(photoPath(o))}" alt="" loading="lazy" onload="this.parentNode.classList.add('photo')" onerror="this.remove()"></span>`;
+}
+function photoPath(o){return o.img||`fotos/${o.id}.jpg`}
+function buyLink(o){
+  if(o.url&&/^https:\/\//.test(o.url))return{href:o.url,label:`Comprar en ${o.shop||'tienda'}`};
+  if(SHOP_SEARCH[o.shop]&&o.q)return{href:SHOP_SEARCH[o.shop](o.q),label:`Buscar en ${o.shop}`};
+  return null;
 }
 
 /* Miniaturas: dibujo de la forma de cada prenda, pintado con su color */
@@ -646,7 +660,7 @@ function garmentSVG(o){
     belt:`<rect x="4" y="28" width="56" height="8" rx="2" ${f}/><rect x="26" y="25" width="12" height="14" rx="2" fill="none" stroke="#c9a24a" stroke-width="2.4"/>`,
     necklace:Array.from({length:9},(_,i)=>{const a=Math.PI*(0.15+0.7*i/8);return`<circle cx="${32-24*Math.cos(a)}" cy="${12+28*Math.sin(a)}" r="3.6" fill="none" stroke="${c}" stroke-width="2.6"/>`}).join(''),
   };
-  return `<svg viewBox="0 0 64 64" aria-hidden="true">${shapes[GARMENT_ICON[o.id]]||P('M16 16h32v32H16z')}</svg>`;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${shapes[o.icon||GARMENT_ICON[o.id]]||P('M16 16h32v32H16z')}</svg>`;
 }
 
 /* ===================== utilidades ===================== */
@@ -1276,7 +1290,7 @@ $('#fa-garment-file').onchange=async e=>{
 };
 async function refImage(o){
   if(o.custom)return o.img;
-  try{const r=await fetch(`fotos/${o.id}.jpg`);if(!r.ok)return null;const b=await r.blob();if(!b.type.startsWith('image/'))return null;return await fileToDataURL(b,900)}
+  try{const r=await fetch(photoPath(o));if(!r.ok)return null;const b=await r.blob();if(!b.type.startsWith('image/'))return null;return await fileToDataURL(b,900)}
   catch(_){return null}
 }
 function renderSizes(){
@@ -1362,7 +1376,8 @@ function showFaResult(){
   const ep=state.ep.id;
   $('#fa-img').src=fa.result;$('#fa-dl').href=fa.result;
   $('#fa-summary').innerHTML=PIECES.map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]);
-    return`<div class="fa-sum-item">${thumbHTML(o)}<div><b>${esc(o.name)}</b><small>${esc(o.color)}${p.sized&&fa.sizes[p.key]?` · Talla ${esc(fa.sizes[p.key])}`:''}</small></div>${o.custom?'':`<a href="${SHOP_SEARCH[o.shop](o.q)}" target="_blank" rel="noopener">Buscar en ${esc(o.shop)}</a>`}</div>`}).join('');
+    const l=o.custom?null:buyLink(o);
+    return`<div class="fa-sum-item">${thumbHTML(o)}<div><b>${esc(o.name)}</b><small>${esc(o.color)}${p.sized&&fa.sizes[p.key]?` · Talla ${esc(fa.sizes[p.key])}`:''}${o.price!=null&&o.price!==''?` · ${eur(+o.price)}`:''}</small></div>${l?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`:''}</div>`}).join('');
   faState('result');
 }
 $('#fa-save').onclick=async()=>{

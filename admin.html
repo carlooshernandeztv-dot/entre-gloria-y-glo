@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Entre Gloria y Glo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Panel de gestión: columna central de hasta 980px, tarjetas por producto, barra de publicación fija */
+:root{
+  --bg:#0b0a0b;--surface:#171416;--surface-2:#211c1f;--field:#100d0f;--line:rgba(255,255,255,.1);
+  --text:#f6efec;--muted:#a39699;--pink:#ff6b8b;--pink-soft:rgba(255,107,139,.15);--cream:#f3ece8;--ok:#4ade80;--warn:#fbbf24;
+  --display:"Instrument Serif",Georgia,serif;--ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:14.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+.logo{font-family:var(--display);font-size:30px;line-height:1}
+.logo em{color:var(--pink)}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.btn{border-radius:999px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn-pink{background:var(--pink);color:#1a0b10}
+.btn-cream{background:var(--cream);color:#151012}
+.btn-line{border:1px solid rgba(255,255,255,.2)}
+.btn-danger{color:#ff8fa5;border:1px solid rgba(255,107,139,.35);padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:16px;overflow-x:auto}
+.tabs button{padding:10px 16px;border-radius:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tabs button.on{background:var(--surface-2);color:var(--text)}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:600}
+.chip.on{border-color:var(--pink);color:var(--text);background:var(--pink-soft)}
+.list{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-h h3{margin:0;font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f span{font-size:12px;color:var(--muted)}
+.f.wide{grid-column:1/-1}
+.f input,.f select,.f textarea{background:var(--field);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 11px;width:100%;min-width:0}
+.f textarea{min-height:64px;resize:vertical}
+.f input[type=color]{padding:3px;height:42px}
+.color-row{display:flex;gap:6px}
+.color-row input[type=color]{width:48px;flex:none}
+.url-row{display:flex;gap:6px}
+.url-row a{flex:none;display:grid;place-items:center;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--pink);font-weight:600;text-decoration:none;font-size:13px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px}
+.check input{accent-color:var(--pink);width:18px;height:18px}
+.hint{color:var(--muted);font-size:12.5px;margin:4px 0 0}
+.add{width:100%;border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:16px;color:var(--pink);font-weight:700;margin-top:12px}
+.photo{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.photo .ph{width:86px;height:106px;border-radius:12px;background:#efe8e4 center/cover no-repeat;flex:none;display:grid;place-items:center;color:#7a6b70;font-size:11px;text-align:center}
+.photo .ph-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(17,14,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:10}
+.bar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.status.dirty i{background:var(--warn)}
+.login{max-width:380px;margin:12vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.login p{margin:0;color:#d9cdd0;line-height:1.45}
+.login input{background:var(--field);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px;font-size:16px}
+.err{color:var(--pink);font-size:13.5px;margin:0}
+.notice{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);color:#f5d98a;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.45}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(16px);background:var(--cream);color:#151012;font-weight:600;padding:12px 18px;border-radius:18px;opacity:0;transition:.25s;z-index:30;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:#ffd0d9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <form class="login" id="login" autocomplete="off">
+    <div><div class="eyebrow">Panel de administrador</div><div class="logo">Entre Gloria <em>y Glo</em></div></div>
+    <p>Introduce el código de administrador para gestionar productos, enlaces de compra, fotos y episodios.</p>
+    <input id="code" type="password" placeholder="Código de administrador" aria-label="Código de administrador">
+    <p class="err" id="login-err" hidden></p>
+    <button class="btn btn-pink" type="submit" style="justify-content:center">Entrar</button>
+  </form>
+
+  <main id="app" hidden>
+    <div class="head">
+      <div><div class="eyebrow">Panel de administrador</div><div class="logo">Entre Gloria <em>y Glo</em></div></div>
+      <a class="btn btn-line" href="./" target="_blank" rel="noopener" style="text-decoration:none">Ver la app</a>
+    </div>
+    <div class="notice" id="gh-notice" hidden>Falta conectar GitHub (GITHUB_TOKEN y GITHUB_REPO en Vercel). Puedes editar, pero no publicar hasta configurarlo.</div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="makeup" class="on">Maquillaje</button>
+      <button data-tab="fashion">Moda</button>
+      <button data-tab="episodes">Episodios</button>
+      <button data-tab="settings">Ajustes</button>
+    </nav>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="status" id="status"><i></i><span>Todo publicado</span></div>
+    <button class="btn btn-pink" id="publish">Publicar cambios</button>
+  </div>
+</div>
+<input type="file" id="photo-file" accept="image/*" hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const CATS=[['labial','Labial'],['sombras','Sombras'],['colorete','Colorete'],['base','Base']];
+const PIECES=[['prenda','Prenda'],['calzado','Calzado'],['complemento','Complemento']];
+const FINISHES=['Mate','Satinado','Brillo','Metalizado','Luminoso','Luminosa'];
+const TONES=[['warm','Cálido'],['cool','Frío'],['neutral','Neutro']];
+const ICONS=[['gown','Vestido largo'],['slip','Vestido de tirantes'],['mini','Vestido corto'],['sleeves','Vestido con mangas'],['asym','Vestido asimétrico'],['knit','Vestido ajustado'],['jumpsuit','Mono'],['set','Conjunto top y falda'],['suit','Traje'],['blazerjeans','Blazer y vaquero'],
+  ['heels','Tacón / sandalia'],['cowboy','Bota alta'],['ankle','Botín'],['sneaker','Zapatilla'],['flat','Plano / mocasín'],
+  ['clutch','Clutch'],['bag','Bolso pequeño'],['tote','Bolso grande'],['fringe','Bolso con flecos'],['earrings','Pendientes'],['necklace','Collar'],['belt','Cinturón'],['hat','Sombrero'],['strawhat','Pamela'],['glasses','Gafas'],['flowers','Tocado']];
+
+let code='', catalog=null, dirty=false, tab='makeup', cat='labial', epSel=null, piece='prenda', photoTarget=null, githubOk=true;
+
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),m.length>60?6000:3000)}
+function setDirty(v=true){dirty=v;const s=$('#status');s.classList.toggle('dirty',dirty);s.querySelector('span').textContent=dirty?'Cambios sin publicar':'Todo publicado'}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+const slug=s=>String(s||'item').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'item';
+const newId=(p,name)=>`${p}${slug(name)}-${Math.random().toString(36).slice(2,6)}`;
+
+async function api(action,body){
+  const r=await fetch(`/api/admin?action=${action}`,{method:'POST',headers:{'Content-Type':'application/json','x-admin-code':code},body:JSON.stringify(body||{})});
+  let j={};try{j=await r.json()}catch(_){}
+  if(!r.ok)throw Object.assign(new Error(j.error?.message||`Error ${r.status}`),{code:j.error?.code,status:r.status});
+  return j;
+}
+
+/* ---------- acceso ---------- */
+$('#login').onsubmit=async e=>{
+  e.preventDefault();code=$('#code').value.trim();if(!code)return;
+  const err=$('#login-err');err.hidden=true;
+  try{const j=await api('check');githubOk=!!j.github;try{sessionStorage.setItem('egyg.admin',code)}catch(_){};await start()}
+  catch(ex){err.textContent=ex.status===401?'Código incorrecto.':ex.status===404?'El panel solo funciona en la versión publicada (Vercel).':ex.message;err.hidden=false}
+};
+async function start(){
+  const r=await fetch('catalog.json',{cache:'no-store'});
+  if(!r.ok){toast('No se encuentra catalog.json en la app publicada',true);return}
+  catalog=await r.json();epSel=catalog.episodes[0]?.id;
+  $('#login').hidden=true;$('#app').hidden=false;$('#bar').hidden=false;$('#gh-notice').hidden=githubOk;
+  render();
+}
+(async()=>{try{const c=sessionStorage.getItem('egyg.admin');if(c){code=c;const j=await api('check');githubOk=!!j.github;await start()}}catch(_){code=''}})();
+
+/* ---------- campos ---------- */
+function field(label,obj,key,{type='text',options=null,wide=false,placeholder='',onchange=null,hint=''}={}){
+  const w=document.createElement('label');w.className='f'+(wide?' wide':'');
+  const s=document.createElement('span');s.textContent=label;w.append(s);
+  let el;
+  if(options){el=document.createElement('select');options.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;el.append(o)});el.value=obj[key]??''}
+  else if(type==='textarea'){el=document.createElement('textarea');el.value=obj[key]??''}
+  else{el=document.createElement('input');el.type=type;if(type==='number'){el.step='0.01';el.min='0'}el.value=obj[key]??''}
+  if(placeholder)el.placeholder=placeholder;
+  el.addEventListener('input',()=>{let v=el.value;if(type==='number')v=v===''?null:+v;obj[key]=v;setDirty();onchange&&onchange(v)});
+  w.append(el);
+  if(hint){const h=document.createElement('p');h.className='hint';h.textContent=hint;w.append(h)}
+  return w;
+}
+function colorField(label,obj,key,onchange){
+  const w=document.createElement('label');w.className='f';
+  const s=document.createElement('span');s.textContent=label;
+  const row=document.createElement('div');row.className='color-row';
+  const c=document.createElement('input');c.type='color';c.value=/^#[0-9a-f]{6}$/i.test(obj[key])?obj[key]:'#cccccc';
+  const t=document.createElement('input');t.type='text';t.value=obj[key]||'';t.maxLength=7;
+  c.addEventListener('input',()=>{obj[key]=c.value;t.value=c.value;setDirty();onchange&&onchange()});
+  t.addEventListener('input',()=>{if(/^#[0-9a-f]{6}$/i.test(t.value)){obj[key]=t.value;c.value=t.value;setDirty();onchange&&onchange()}});
+  row.append(c,t);w.append(s,row);return w;
+}
+function urlField(label,obj,key,hint){
+  const w=field(label,obj,key,{type:'url',wide:true,placeholder:'https://…',hint});
+  const input=w.querySelector('input'),row=document.createElement('div');row.className='url-row';
+  const a=document.createElement('a');a.textContent='Probar';a.target='_blank';a.rel='noopener';
+  const upd=()=>{const ok=/^https:\/\//.test(input.value);a.href=ok?input.value:'#';a.style.opacity=ok?1:.4};
+  input.addEventListener('input',upd);upd();input.replaceWith(row);row.append(input,a);return w;
+}
+function card(title,hex,onDelete){
+  const c=document.createElement('div');c.className='card';
+  const h=document.createElement('div');h.className='card-h';
+  const sw=document.createElement('span');sw.className='sw';sw.style.background=hex||'#ccc';
+  const t=document.createElement('h3');t.textContent=title||'Sin nombre';
+  h.append(sw,t);
+  if(onDelete){const d=document.createElement('button');d.className='btn btn-danger';d.textContent='Eliminar';d.onclick=onDelete;h.append(d)}
+  const g=document.createElement('div');g.className='grid';
+  c.append(h,g);c._title=t;c._sw=sw;return{c,g};
+}
+function chips(items,cur,onpick){
+  const d=document.createElement('div');d.className='sub';
+  items.forEach(([v,t])=>{const b=document.createElement('button');b.className='chip'+(String(v)===String(cur)?' on':'');b.textContent=t;b.onclick=()=>onpick(v);d.append(b)});
+  return d;
+}
+function addBtn(text,fn){const b=document.createElement('button');b.className='add';b.textContent=text;b.onclick=fn;return b}
+
+/* ---------- vistas ---------- */
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()};
+function render(){const v=$('#view');v.innerHTML='';({makeup:renderMakeup,fashion:renderFashion,episodes:renderEpisodes,settings:renderSettings})[tab](v)}
+
+function renderMakeup(v){
+  v.append(chips(CATS,cat,k=>{cat=k;render()}));
+  const list=document.createElement('div');list.className='list';
+  catalog.shades[cat].forEach((s,i)=>{
+    const usedIn=catalog.episodes.filter(e=>e.look[cat]===s.id);
+    const {c,g}=card(s.name,s.hex,()=>{
+      if(usedIn.length){toast(`No se puede eliminar: es el tono del episodio ${usedIn.map(e=>e.num).join(', ')}. Cámbialo antes en Episodios.`,true);return}
+      if(catalog.shades[cat].length<=1){toast('Debe quedar al menos un tono',true);return}
+      catalog.shades[cat].splice(i,1);setDirty();render();
+    });
+    g.append(
+      field('Nombre del tono en la app',s,'name',{onchange:v=>c._title.textContent=v||'Sin nombre'}),
+      colorField('Color',s,'hex',()=>c._sw.style.background=s.hex),
+      field('Acabado',s,'finish',{options:FINISHES.map(f=>[f,f])}),
+      field('Subtono que favorece',s,'tone',{options:TONES}),
+      field('Marca',s,'brand'),
+      field('Producto',s,'product'),
+      field('Tono o referencia',s,'ref'),
+      field('Precio (€)',s,'price',{type:'number',placeholder:'Opcional'}),
+      field('Tienda',s,'shop',{placeholder:'Sephora, Druni…'}),
+      urlField('Enlace de compra',s,'url','Pega la dirección de la ficha del producto en la tienda.'),
+    );
+    if(usedIn.length){const p=document.createElement('p');p.className='hint';p.textContent=`Tono del episodio ${usedIn.map(e=>e.num).join(', ')}`;c.append(p)}
+    list.append(c);
+  });
+  v.append(list,addBtn('+ Añadir tono',()=>{catalog.shades[cat].push({id:newId('',`${cat}-nuevo`),name:'Nuevo tono',finish:'Satinado',hex:'#c98a8a',tone:'neutral',brand:'',product:'',ref:'',price:null,shop:'',url:''});setDirty();render();window.scrollTo(0,document.body.scrollHeight)}));
+}
+
+function renderFashion(v){
+  v.append(chips(catalog.episodes.map(e=>[e.id,`EP. ${e.num} · ${e.title.join(' ')}`]),epSel,id=>{epSel=id;render()}));
+  v.append(chips(PIECES,piece,k=>{piece=k;render()}));
+  const list=document.createElement('div');list.className='list';
+  const items=catalog.fashion[epSel][piece];
+  items.forEach((o,i)=>{
+    const {c,g}=card(o.name,o.hex,()=>{if(items.length<=1){toast('Debe quedar al menos una opción',true);return}items.splice(i,1);setDirty();render()});
+    const ph=document.createElement('div');ph.className='photo';
+    const box=document.createElement('div');box.className='ph';
+    const src=o._preview||o.img||`fotos/${o.id}.jpg`;
+    const probe=new Image();probe.onload=()=>{box.style.backgroundImage=`url("${src}")`;box.textContent=''};probe.src=src;box.textContent='Sin foto';
+    const acts=document.createElement('div');acts.className='ph-actions';
+    const up=document.createElement('button');up.className='btn btn-cream';up.textContent=o.img?'Cambiar foto':'Subir foto';
+    up.onclick=()=>{photoTarget=o;$('#photo-file').click()};
+    const note=document.createElement('p');note.className='hint';note.textContent='Foto de producto: prenda entera, fondo liso. La IA la copiará idéntica.';
+    acts.append(up,note);ph.append(box,acts);c.insertBefore(ph,g);
+    const ep=document.createElement('label');ep.className='check f wide';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!o.episode;
+    cb.onchange=()=>{items.forEach(x=>x.episode=false);o.episode=cb.checked;if(cb.checked){items.splice(i,1);items.unshift(o)}setDirty();render()};
+    ep.append(cb,document.createTextNode('Es la del episodio (aparece la primera y marcada)'));
+    g.append(
+      field('Nombre',o,'name',{onchange:v=>c._title.textContent=v||'Sin nombre'}),
+      field('Color (texto)',o,'color',{placeholder:'Rojo, Burdeos…'}),
+      colorField('Color',o,'hex',()=>c._sw.style.background=o.hex),
+      field('Tienda',o,'shop',{placeholder:'Zara, Mango…'}),
+      field('Precio (€)',o,'price',{type:'number',placeholder:'Opcional'}),
+      field('Dibujo si no hay foto',o,'icon',{options:[['','—'],...ICONS]}),
+      urlField('Enlace de compra',o,'url','Si lo dejas vacío, la app enlaza al buscador de la tienda (Zara, Mango o H&M).'),
+      field('Búsqueda en la tienda (si no hay enlace)',o,'q',{wide:true}),
+      ...(piece==='complemento'?[]:[field('Patronaje / cómo sienta la talla',o,'fit',{wide:true,placeholder:'Ej.: suele venir pequeño',hint:'La IA lo usa para recomendar la talla.'})]),
+      field('Descripción para la IA (mejor en inglés)',o,'desc',{type:'textarea',wide:true,hint:'Ej.: a floor-length red satin slip gown with thin straps. Se usa junto a la foto para reproducir la prenda.'}),
+      ep,
+    );
+    list.append(c);
+  });
+  v.append(list,addBtn(`+ Añadir ${PIECES.find(p=>p[0]===piece)[1].toLowerCase()}`,()=>{
+    items.push({id:newId(`f${epSel}-`,piece),name:'Nueva prenda',color:'',hex:'#cccccc',shop:'',url:'',price:null,q:'',fit:'',desc:'',icon:'',img:'',episode:false});
+    setDirty();render();window.scrollTo(0,document.body.scrollHeight)}));
+}
+
+$('#photo-file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';const o=photoTarget;if(!f||!o)return;
+  try{
+    const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+    const sc=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    const data=c.toDataURL('image/jpeg',.88);
+    if(!/^[a-z0-9-]+$/.test(o.id))o.id=newId(`f${epSel}-`,o.name);
+    toast('Subiendo foto…');
+    await api('photo',{path:`fotos/${o.id}.jpg`,data});
+    o.img=`fotos/${o.id}.jpg?v=${Date.now()}`;o._preview=data;setDirty();render();
+    toast('Foto subida. Pulsa «Publicar cambios» para que aparezca en la app.');
+  }catch(ex){toast(ex.message||'No se pudo subir la foto',true)}
+};
+
+function renderEpisodes(v){
+  const list=document.createElement('div');list.className='list';
+  catalog.episodes.forEach((ep,i)=>{
+    const {c,g}=card(`EP. ${ep.num} · ${ep.title.join(' ')}`,ep.grad?.[1],()=>{
+      if(catalog.episodes.length<=1){toast('Debe quedar al menos un episodio',true);return}
+      catalog.episodes.splice(i,1);delete catalog.fashion[ep.id];if(epSel===ep.id)epSel=catalog.episodes[0].id;setDirty();render()});
+    const t={a:ep.title[0]||'',b:ep.title[1]||''};
+    const upd=()=>{ep.title=[t.a,t.b];c._title.textContent=`EP. ${ep.num} · ${ep.title.join(' ')}`};
+    const g0={a:ep.grad?.[0]||'#e0567a',b:ep.grad?.[1]||'#8a2648',c:ep.grad?.[2]||'#3a1424'};
+    const updG=()=>{ep.grad=[g0.a,g0.b,g0.c];c._sw.style.background=g0.b};
+    const nw=document.createElement('label');nw.className='check f wide';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!ep.isNew;cb.onchange=()=>{ep.isNew=cb.checked;setDirty()};
+    nw.append(cb,document.createTextNode('Marcar como «Nuevo»'));
+    g.append(
+      field('Número',ep,'num',{onchange:upd}),
+      field('Título (primera palabra)',t,'a',{onchange:upd}),
+      field('Título (en cursiva)',t,'b',{onchange:upd}),
+      field('Invitado/a',ep,'guest'),
+      field('Ocasión',ep,'occasion'),
+      field('Minuto del look',ep,'minute',{placeholder:'12:40'}),
+      urlField('Enlace al momento del vídeo',ep,'videoUrl','Por ejemplo, el enlace de YouTube con el minuto (…&t=760).'),
+      colorField('Degradado: claro',g0,'a',updG),colorField('Degradado: medio',g0,'b',updG),colorField('Degradado: oscuro',g0,'c',updG),
+      ...CATS.map(([k,l])=>field(`${l} del episodio`,ep.look,k,{options:catalog.shades[k].map(s=>[s.id,`${s.name} · ${s.brand}`])})),
+      nw,
+    );
+    const p=document.createElement('p');p.className='hint';p.textContent='El primer episodio de la lista es el que aparece en portada.';
+    if(i===0)c.append(p);
+    list.append(c);
+  });
+  v.append(list,addBtn('+ Añadir episodio',()=>{
+    const id=Math.max(...catalog.episodes.map(e=>+e.id||0))+1,num=String(id).padStart(2,'0');
+    const look={};CATS.forEach(([k])=>look[k]=catalog.shades[k][0].id);
+    catalog.episodes.unshift({id,num,minute:'',title:['Look','nuevo'],guest:'Con [INVITADO/A]',videoUrl:'',isNew:true,occasion:'',grad:['#e0567a','#8a2648','#3a1424'],look});
+    const mk=(p,n)=>({id:`f${id}-${p}-${Math.random().toString(36).slice(2,6)}`,name:n,color:'',hex:'#cccccc',shop:'',url:'',price:null,q:'',fit:'',desc:'',icon:'',img:'',episode:true});
+    catalog.fashion[id]={prenda:[mk('prenda','Prenda del episodio')],calzado:[mk('calzado','Calzado del episodio')],complemento:[mk('complemento','Complemento del episodio')]};
+    setDirty();render();toast('Episodio añadido arriba. Completa sus datos y su outfit en Moda.');
+  }));
+}
+
+function renderSettings(v){
+  const {c,g}=card('Ajustes generales','#ff6b8b');
+  g.append(field('Marca patrocinadora',catalog.settings,'sponsor',{wide:true}),urlField('Enlace «comprar el look completo» (opcional)',catalog.settings,'cartUrl','Si lo dejas vacío, cada producto se compra con su propio enlace.'));
+  v.append(c);
+}
+
+/* ---------- publicar ---------- */
+function clean(cat){return JSON.parse(JSON.stringify(cat,(k,v)=>k==='_preview'?undefined:v))}
+$('#publish').onclick=async()=>{
+  if(!dirty){toast('No hay cambios que publicar');return}
+  const b=$('#publish');b.disabled=true;b.textContent='Publicando…';
+  try{await api('save',{catalog:clean(catalog)});setDirty(false);toast('Publicado. La app se actualizará en 1 minuto.')}
+  catch(ex){toast(ex.message||'No se pudo publicar',true)}
+  finally{b.disabled=false;b.textContent='Publicar cambios'}
+};
+</script>
+</body>
+</html>
