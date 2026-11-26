@@ -163,6 +163,7 @@ function field(label,obj,key,{type='text',options=null,wide=false,placeholder=''
   else if(type==='textarea'){el=document.createElement('textarea');el.value=obj[key]??''}
   else{el=document.createElement('input');el.type=type;if(type==='number'){el.step='0.01';el.min='0'}el.value=obj[key]??''}
   if(placeholder)el.placeholder=placeholder;
+  el.dataset.key=key;
   el.addEventListener('input',()=>{let v=el.value;if(type==='number')v=v===''?null:+v;obj[key]=v;setDirty();onchange&&onchange(v)});
   w.append(el);
   if(hint){const h=document.createElement('p');h.className='hint';h.textContent=hint;w.append(h)}
@@ -183,7 +184,22 @@ function urlField(label,obj,key,hint){
   const input=w.querySelector('input'),row=document.createElement('div');row.className='url-row';
   const a=document.createElement('a');a.textContent='Probar';a.target='_blank';a.rel='noopener';
   const upd=()=>{const ok=/^https:\/\//.test(input.value);a.href=ok?input.value:'#';a.style.opacity=ok?1:.4};
-  input.addEventListener('input',upd);upd();input.replaceWith(row);row.append(input,a);return w;
+  input.addEventListener('input',()=>{
+    upd();
+    // Rellena la tienda a partir del enlace (zara.com -> Zara, mango.com -> Mango…)
+    const s=key==='url'&&/^https:\/\//.test(input.value.trim())?shopFromUrl(input.value.trim()):'';
+    if(s&&'shop' in obj){obj.shop=s;const si=w.closest('.card')?.querySelector('[data-key="shop"]');if(si)si.value=s}
+  });
+  upd();input.replaceWith(row);row.append(input,a);return w;
+}
+const SHOP_NAMES={'zara.com':'Zara','mango.com':'Mango','hm.com':'H&M','parfois.com':'Parfois','massimodutti.com':'Massimo Dutti','bershka.com':'Bershka',
+  'pullandbear.com':'Pull&Bear','stradivarius.com':'Stradivarius','oysho.com':'Oysho','lefties.com':'Lefties','cos.com':'COS','stories.com':'& Other Stories',
+  'sephora.es':'Sephora','druni.es':'Druni','elcorteingles.es':'El Corte Inglés','lookfantastic.es':'Lookfantastic','zalando.es':'Zalando',
+  'charlottetilbury.com':'Charlotte Tilbury','primor.eu':'Primor','notino.es':'Notino','douglas.es':'Douglas','asos.com':'ASOS','uterque.com':'Uterqüe'};
+function shopFromUrl(u){
+  try{const h=new URL(u).hostname.toLowerCase();const k=Object.keys(SHOP_NAMES).find(d=>h===d||h.endsWith('.'+d));
+    if(k)return SHOP_NAMES[k];const b=h.replace(/^(www\d?|shop|tienda)\./,'').split('.')[0];return b.charAt(0).toUpperCase()+b.slice(1)}
+  catch(_){return''}
 }
 function card(title,hex,onDelete){
   const c=document.createElement('div');c.className='card';

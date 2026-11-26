@@ -615,8 +615,22 @@ function photoPath(o){return o.img||`fotos/${o.id}.jpg`}
 function buyLink(o){
   // Solo enlace directo al producto (el que se pone en el panel). Sin enlace, no hay botón.
   const u=String(o.url||'').trim();
-  if(/^https:\/\//.test(u))return{href:u,label:`Comprar en ${o.shop||'tienda'}`};
+  if(/^https:\/\//.test(u))return{href:u,label:`Comprar en ${shopFromUrl(u)||o.shop||'tienda'}`};
   return null;
+}
+/* Nombre de la tienda a partir del enlace (así nunca dice "Mango" en un enlace de Zara) */
+const SHOP_NAMES={'zara.com':'Zara','mango.com':'Mango','hm.com':'H&M','parfois.com':'Parfois','massimodutti.com':'Massimo Dutti','bershka.com':'Bershka',
+  'pullandbear.com':'Pull&Bear','stradivarius.com':'Stradivarius','oysho.com':'Oysho','lefties.com':'Lefties','cos.com':'COS','stories.com':'& Other Stories',
+  'sephora.es':'Sephora','druni.es':'Druni','elcorteingles.es':'El Corte Inglés','lookfantastic.es':'Lookfantastic','zalando.es':'Zalando',
+  'charlottetilbury.com':'Charlotte Tilbury','primor.eu':'Primor','notino.es':'Notino','douglas.es':'Douglas','asos.com':'ASOS','uterque.com':'Uterqüe'};
+function shopFromUrl(u){
+  try{
+    const h=new URL(u).hostname.toLowerCase();
+    const k=Object.keys(SHOP_NAMES).find(d=>h===d||h.endsWith('.'+d));
+    if(k)return SHOP_NAMES[k];
+    const base=h.replace(/^(www\d?|shop|tienda)\./,'').split('.')[0];
+    return base.charAt(0).toUpperCase()+base.slice(1);
+  }catch(_){return''}
 }
 
 /* Miniaturas: dibujo de la forma de cada prenda, pintado con su color */
@@ -1122,7 +1136,7 @@ function renderLook(){
   $('#l-meta').textContent=`Episodio ${ep.id} · ${CATS.length} productos`;
   let sum=0, missing=0;
   $('#l-items').innerHTML=CATS.map(c=>{const s=shade(c.key,v.sel[c.key]);if(s.price==null)missing++;else sum+=s.price;
-    return`<div class="item"><span class="sq" style="background:${s.hex}"></span><div class="txt"><small>${c.label} · ${esc(s.name)} · ${esc(s.finish)}</small><b>${esc(s.brand)} ${esc(s.product)}</b><small>Tono: ${esc(s.ref)} · ${s.price==null?'precio en tienda':'aprox. '+eur(s.price)}</small><small class="shop">Comprar en ${esc(s.shop)}</small></div>
+    return`<div class="item"><span class="sq" style="background:${s.hex}"></span><div class="txt"><small>${c.label} · ${esc(s.name)} · ${esc(s.finish)}</small><b>${esc(s.brand)} ${esc(s.product)}</b><small>Tono: ${esc(s.ref)} · ${s.price==null?'precio en tienda':'aprox. '+eur(s.price)}</small><small class="shop">Comprar en ${esc((s.url&&shopFromUrl(s.url))||s.shop||'tienda')}</small></div>
     <a class="buy" ${s.url?`href="${esc(s.url)}" target="_blank" rel="noopener"`:`data-nolink="1"`} aria-label="Comprar ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 8.5h15l-1.4 11.5H5.9z"/><path d="M8.5 11V7a3.5 3.5 0 017 0v4"/></svg></a></div>`}).join('');
   $('#l-sum').textContent=(missing?'desde ':'')+eur(sum);
   const t=$('#l-total');if(CART_URL)t.href=CART_URL;else t.removeAttribute('href');
