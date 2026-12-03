@@ -299,7 +299,12 @@
         "base": "base-3"
       },
       "momentOn": false,
-      "cover": "fotos/portada-1.jpg?v=1796293718664"
+      "cover": "fotos/portada-1.jpg?v=1796294134944",
+      "coverPos": {
+        "x": 61,
+        "y": 6,
+        "z": 1
+      }
     },
     {
       "id": 2,
