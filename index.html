@@ -79,7 +79,11 @@ a{color:inherit;text-decoration:none}
 .car-chip{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;color:var(--plum);background:var(--cream);padding:5px 11px;border-radius:999px}
 .car-new{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;color:var(--plum);background:var(--gold);padding:5px 11px;border-radius:999px}
 .car-info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
-.car-info h2{margin:0;font-family:var(--display);font-weight:400;font-size:38px;line-height:1}
+.car-slide{cursor:pointer}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.car-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--gold);padding:8px 0 8px 8px}
+.car-go svg{width:17px;height:17px}
+.car-info h2{margin:0;font-family:var(--display);font-weight:400;font-size:36px;line-height:1;min-width:0}
 .car-info h2 em{color:var(--gold)}
 .car-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .car-guest{font-size:14px;color:var(--on-plum-muted);min-width:0}
@@ -417,31 +421,17 @@ a{color:inherit;text-decoration:none}
 
 <!-- ============ MODA ============ -->
 <section class="screen" id="s-fashion">
-  <div class="top"><div><div class="eyebrow" id="fa-eyebrow">Moda</div><div class="logo">El <em>outfit</em></div></div></div>
+  <div class="top"><div><div class="eyebrow" id="fa-eyebrow">Moda</div><h1 class="logo" id="fa-title" style="margin:4px 0 0">Look</h1></div></div>
   <p class="fa-lead" id="fa-lead"></p>
 
   <div class="fa-card">
-    <div class="fa-step"><span>1</span>Tu foto de cuerpo entero</div>
-    <div class="fa-photo">
-      <div class="fa-photo-box" id="fa-photo-box">
-        <svg viewBox="0 0 120 200" class="fa-silhouette" aria-hidden="true"><circle cx="60" cy="26" r="16"/><path d="M38 52h44l10 62-10 4-4-40-2 116H66l-6-70-6 70H44L42 78l-4 40-10-4z"/></svg>
-        <img id="fa-photo" alt="Tu foto" hidden>
-      </div>
-      <div class="fa-photo-side">
-        <button class="ai-btn" id="fa-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="fa-upload-t">Subir foto</span></button>
-        <ul class="fa-tips"><li>De pie y de frente</li><li>Cuerpo entero, de la cabeza a los pies</li><li>Buena luz y fondo despejado</li><li>Mejor con ropa ajustada</li></ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="fa-card">
-    <div class="fa-step"><span>2</span>Elige tu outfit</div>
+    <div class="fa-step"><span>1</span>Elige tu combinación</div>
     <div id="fa-pieces"></div>
     <label class="fa-check"><input type="checkbox" id="fa-makeup" checked> Incluir el maquillaje del episodio</label>
   </div>
 
   <div class="fa-card">
-    <div class="fa-step"><span>3</span>Tu talla</div>
+    <div class="fa-step"><span>2</span>Tu talla</div>
     <div class="fa-form">
       <label>Altura (cm)<input type="number" id="fa-h" min="130" max="210" placeholder="165" inputmode="numeric"></label>
       <label>Peso (kg) <small>opcional</small><input type="number" id="fa-w" min="35" max="200" placeholder="—" inputmode="numeric"></label>
@@ -453,6 +443,20 @@ a{color:inherit;text-decoration:none}
     <button class="btn-outline fa-sizebtn" id="fa-size-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/></svg><span>Recomendar mi talla con IA</span></button>
     <div id="fa-sizes"></div>
     <p class="fa-privacy">Para la talla solo se envían tus medidas y preferencias, no tu foto.</p>
+  </div>
+
+  <div class="fa-card">
+    <div class="fa-step"><span>3</span>Pruébatelo con tu foto <small style="font-weight:400;color:var(--muted);font-size:13px">opcional</small></div>
+    <div class="fa-photo">
+      <div class="fa-photo-box" id="fa-photo-box">
+        <svg viewBox="0 0 120 200" class="fa-silhouette" aria-hidden="true"><circle cx="60" cy="26" r="16"/><path d="M38 52h44l10 62-10 4-4-40-2 116H66l-6-70-6 70H44L42 78l-4 40-10-4z"/></svg>
+        <img id="fa-photo" alt="Tu foto" hidden>
+      </div>
+      <div class="fa-photo-side">
+        <button class="ai-btn" id="fa-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="fa-upload-t">Subir foto de cuerpo entero</span></button>
+        <ul class="fa-tips"><li>De pie y de frente</li><li>Cuerpo entero, de la cabeza a los pies</li><li>Buena luz y fondo despejado</li></ul>
+      </div>
+    </div>
   </div>
 
   <div class="ai-card" id="fa-ai">
@@ -790,7 +794,8 @@ function renderHome(){
     return`<article class="car-slide" data-ep="${esc(ep.id)}">
       <div class="car-photo">${photo}<span class="car-chip">${chip}</span>${ep.isNew?'<span class="car-new">Nuevo</span>':''}</div>
       <div class="car-info">
-        <h2>${esc(ep.title?.[0]||'Look')} <em>${esc(ep.title?.[1]||'')}</em></h2>
+        <div class="car-head"><h2>${esc(ep.title?.[0]||'Look')} <em>${esc(ep.title?.[1]||'')}</em></h2>
+          <button class="car-go" data-look="${esc(ep.id)}" aria-label="Ver las prendas del ${esc((ep.title||[]).join(' '))}">Ver prendas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="car-foot"><span class="car-guest">${esc(ep.guest||'')}</span>${m
           ?`<a class="car-moment" href="${esc(m)}" target="_blank" rel="noopener"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>Ver momento</a>`
           :'<span class="car-soon">Episodio próximamente</span>'}</div>
@@ -819,6 +824,13 @@ function startCarousel(){
   },4500);
 }
 $('#h-dots').onclick=e=>{const b=e.target.closest('[data-dot]');if(b){carGo(+b.dataset.dot);startCarousel()}};
+/* Tocar un look (o «Ver prendas») abre la pantalla de Moda con las prendas de ese look */
+$('#h-track').onclick=e=>{
+  if(e.target.closest('a'))return; // «Ver momento» abre el vídeo
+  const s=e.target.closest('.car-slide');if(!s)return;
+  const i=EPISODES.findIndex(x=>String(x.id)===s.dataset.ep);if(i<0)return;
+  carIdx=i;setCarEpisode(i);go('fashion');
+};
 {
   const t=$('#h-track');let st;
   t.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));if(i!==carIdx){carIdx=i;setCarEpisode(i)}},120)},{passive:true});
@@ -1356,7 +1368,8 @@ function renderFashion(){
   if(fa.ep!==ep.id){fa.ep=ep.id;fa.picks={};PIECES.forEach(p=>fa.picks[p.key]=FASHION[ep.id][p.key][0].id);fa.ai={};fa.sizes={};fa.result=null}
   defaultSizes();
   $('#fa-eyebrow').textContent=`Moda · EP. ${ep.num}`;
-  $('#fa-lead').textContent=`Pruébate el outfit del ${ep.title.join(' ')} (${ep.occasion.toLowerCase()}) o una de las opciones parecidas.`;
+  $('#fa-title').innerHTML=`${esc(ep.title?.[0]||'Look')} <em>${esc(ep.title?.[1]||'')}</em>`;
+  $('#fa-lead').textContent=`${ep.occasion?ep.occasion+'. ':''}Elige entre las prendas de este look y crea tu mejor combinación.`;
   $('#fa-pieces').innerHTML=PIECES.map(p=>{
     const c=fa.custom[p.key], cOn=c&&fa.picks[p.key]===c.id;
     const add=c
