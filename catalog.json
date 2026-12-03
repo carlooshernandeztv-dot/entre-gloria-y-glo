@@ -297,7 +297,9 @@
         "sombras": "ahumado-topo",
         "colorete": "rosa-suave",
         "base": "base-3"
-      }
+      },
+      "momentOn": false,
+      "cover": "fotos/portada-1.jpg?v=1796293718664"
     },
     {
       "id": 2,
@@ -321,7 +323,8 @@
         "sombras": "champan",
         "colorete": "melocoton",
         "base": "base-3"
-      }
+      },
+      "momentOn": false
     },
     {
       "id": 3,
@@ -345,7 +348,8 @@
         "sombras": "rosa-dorado",
         "colorete": "rosa-pastel",
         "base": "base-2"
-      }
+      },
+      "momentOn": false
     },
     {
       "id": 4,
@@ -369,7 +373,8 @@
         "sombras": "ciruela",
         "colorete": "rosa-intenso",
         "base": "base-4"
-      }
+      },
+      "momentOn": false
     }
   ],
   "fashion": {
