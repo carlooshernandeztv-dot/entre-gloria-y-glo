@@ -246,6 +246,7 @@ a{color:inherit;text-decoration:none}
 .fa-theme i svg{height:30px;width:auto}
 .fa-theme.on{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
 .fa-soon{border-radius:26px;margin-bottom:18px}
+.t-themes{margin-bottom:14px}
 #s-fashion.fa-empty>:not(#fa-gender):not(#fa-soon):not(#fa-themes){display:none!important}
 .fa-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
 .fa-step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16.5px;margin-bottom:14px}
@@ -379,6 +380,7 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
   <div class="sheet">
+    <div class="fa-themes t-themes" id="t-themes" role="group" aria-label="Temática del maquillaje"></div>
     <div class="seg" id="t-cats"></div>
     <div class="swatches" id="t-swatches"></div>
     <div class="shade-info">
@@ -1115,7 +1117,30 @@ video.playsInline=true;video.muted=true;
 let src='none', stream=null, raf=0, liveLm=null, photoLm=null, photoImg=null, holdNatural=false, frameN=0, lastTs=0;
 
 function setStatus(kind,text){const s=$('#status');s.className='status '+kind;s.querySelector('span').textContent=text}
+/* Temáticas del maquillaje: los looks de mujer (son los que llevan maquillaje del episodio) */
+const makeupLooks=()=>EPISODES.filter(e=>epGender(e)==='mujer'&&e.look);
+function themeChip(ep,on){
+  const t=ep.title?.[1]||ep.title?.[0]||'Look',name=t.charAt(0).toUpperCase()+t.slice(1);
+  const pic=ep.cover?`<i style="background-image:url('${esc(ep.cover)}')"></i>`:`<i>${lookFigure(ep)}</i>`;
+  return`<button class="fa-theme ${on?'on':''}" data-theme="${esc(ep.id)}" aria-pressed="${on}">${pic}${esc(name)}</button>`;
+}
+function renderTryThemes(){
+  const L=makeupLooks();
+  $('#t-themes').hidden=L.length<2;
+  $('#t-themes').innerHTML=L.map(ep=>themeChip(ep,ep===state.ep)).join('');
+  $('#t-themes .on')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+$('#t-themes').onclick=e=>{
+  const b=e.target.closest('[data-theme]');if(!b)return;
+  const ep=makeupLooks().find(x=>String(x.id)===b.dataset.theme);if(!ep||ep===state.ep)return;
+  state.ep=ep;state.sel={...ep.look};state.view=null;
+  $('#t-look').textContent=ep.title.join(' ');
+  renderTryThemes();renderTryControls();renderStage();
+};
 function enterTry(){
+  // El maquillaje va con los looks de mujer: si estabas en uno de hombre, empieza por el primero de mujer
+  if(epGender(state.ep)!=='mujer'){const f=makeupLooks()[0];if(f){state.ep=f;state.sel={...f.look};state.view=null}}
+  renderTryThemes();
   $('#t-look').textContent=state.ep.title.join(' ');
   renderTryControls();
   $('#src-row').hidden = src!=='none';
