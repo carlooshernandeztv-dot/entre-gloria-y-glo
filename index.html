@@ -238,6 +238,15 @@ a{color:inherit;text-decoration:none}
 
 /* MODA */
 .fa-lead{color:var(--muted);margin:-6px 0 18px;line-height:1.45}
+/* Moda: temáticas de looks (fila deslizable) */
+.fa-themes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 18px;padding:0 20px 2px;scroll-padding:0 20px;scroll-snap-type:x proximity}
+.fa-themes::-webkit-scrollbar{display:none}
+.fa-theme{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:999px;border:1.5px solid var(--line,#E6D8CC);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;white-space:nowrap;min-height:44px}
+.fa-theme i{width:32px;height:32px;border-radius:50%;background:var(--surface-2) center 30%/cover no-repeat;flex:none;overflow:hidden;display:grid;place-items:end center}
+.fa-theme i svg{height:30px;width:auto}
+.fa-theme.on{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
+.fa-soon{border-radius:26px;margin-bottom:18px}
+#s-fashion.fa-empty>:not(#fa-gender):not(#fa-soon):not(#fa-themes){display:none!important}
 .fa-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}
 .fa-step{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16.5px;margin-bottom:14px}
 .fa-step span{width:26px;height:26px;border-radius:50%;background:var(--plum);color:var(--on-plum);display:grid;place-items:center;font-size:13px}
@@ -433,6 +442,13 @@ a{color:inherit;text-decoration:none}
 
 <!-- ============ MODA ============ -->
 <section class="screen" id="s-fashion">
+  <div class="gender" id="fa-gender" role="group" aria-label="Looks de mujer u hombre">
+    <button data-gender="mujer" aria-pressed="true" class="on">Mujer</button>
+    <button data-gender="hombre" aria-pressed="false">Hombre</button>
+  </div>
+  <div class="fa-themes" id="fa-themes" role="group" aria-label="Temática del look"></div>
+  <div id="fa-soon" class="car-empty fa-soon" hidden><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#D4A85A" stroke-width="5" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#F8EFE6" stroke-width="5" stroke-linejoin="round"/></svg>
+    <h2>Muy <em>pronto</em></h2><p>Estamos preparando los looks de hombre. Vuelve en el próximo episodio.</p></div>
   <div class="top"><div><div class="eyebrow" id="fa-eyebrow">Moda</div><h1 class="logo" id="fa-title" style="margin:4px 0 0">Look</h1></div></div>
   <p class="fa-lead" id="fa-lead"></p>
 
@@ -773,6 +789,7 @@ function show(id){
   if(id==='look') renderLook();
   if(id==='saved') renderSaved();
   if(id==='fashion') renderFashion();
+  if(id==='home') renderHome(); // por si se cambió de look o de género en Moda
   window.scrollTo(0,0);
 }
 function go(id){ if(historyStack[historyStack.length-1]!==id) historyStack.push(id); show(id) }
@@ -1380,7 +1397,37 @@ function loadProfile(){try{return JSON.parse(localStorage.getItem('egyg.profile'
 /* Sin tallas: solo prendas. El maquillaje del episodio solo se ofrece en los looks de mujer */
 function updateMakeupOption(ep){$('#fa-makeup').closest('label').hidden=epGender(ep)==='hombre'}
 
+/* Cabecera de Moda: Mujer / Hombre y temáticas de looks de ese género */
+function renderFashionNav(){
+  document.querySelectorAll('#fa-gender [data-gender]').forEach(b=>{const on=b.dataset.gender===GENDER;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const L=homeLooks();
+  $('#s-fashion').classList.toggle('fa-empty',!L.length);
+  $('#fa-soon').hidden=!!L.length;
+  $('#fa-soon p').textContent=`Estamos preparando los looks de ${GENDER}. Vuelve en el próximo episodio.`;
+  $('#fa-themes').innerHTML=L.map(ep=>{
+    const t=ep.title?.[1]||ep.title?.[0]||'Look',name=t.charAt(0).toUpperCase()+t.slice(1);
+    const pic=ep.cover?`<i style="background-image:url('${esc(ep.cover)}')"></i>`:`<i>${lookFigure(ep)}</i>`;
+    return`<button class="fa-theme ${ep===state.ep?'on':''}" data-theme="${esc(ep.id)}" aria-pressed="${ep===state.ep}">${pic}${esc(name)}</button>`}).join('');
+  $('#fa-themes .on')?.scrollIntoView({inline:'center',block:'nearest'});
+  return L.length>0;
+}
+$('#fa-gender').onclick=e=>{
+  const b=e.target.closest('[data-gender]');if(!b||b.dataset.gender===GENDER)return;
+  setGender(b.dataset.gender);carIdx=0;
+  const first=homeLooks()[0];
+  if(first){state.ep=first;state.sel={...first.look};state.view=null}
+  renderFashion();
+};
+$('#fa-themes').onclick=e=>{
+  const b=e.target.closest('[data-theme]');if(!b)return;
+  const ep=homeLooks().find(x=>String(x.id)===b.dataset.theme);if(!ep||ep===state.ep)return;
+  state.ep=ep;state.sel={...ep.look};state.view=null;
+  renderFashion();
+};
 function renderFashion(){
+  // Si el look actual no es del género elegido, se pasa al primero de ese género
+  if(epGender(state.ep)!==GENDER){const f=homeLooks()[0];if(f){state.ep=f;state.sel={...f.look};state.view=null}}
+  if(!renderFashionNav())return;
   const ep=state.ep;
   updateMakeupOption(ep);
   if(fa.ep!==ep.id){fa.ep=ep.id;fa.picks={};PIECES.forEach(p=>fa.picks[p.key]=FASHION[ep.id][p.key][0].id);fa.result=null}
