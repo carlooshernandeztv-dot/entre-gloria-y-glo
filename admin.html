@@ -76,7 +76,12 @@ button{cursor:pointer;border:0;background:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .toast.bad{background:#A3122A;color:#fff}
 .brand{display:flex;align-items:center;gap:10px}.brand svg{width:36px;height:24px}.wordmark{font-family:var(--display);font-size:24px;letter-spacing:.32em;color:#4E2232}
-.cover{display:flex;gap:14px;align-items:center;margin-bottom:12px}.cover .ph{width:150px;height:110px;border-radius:14px;background:var(--surface-2) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:8px}
+.cover{display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.frame{width:280px;max-width:100%;aspect-ratio:7/5;border-radius:16px;overflow:hidden;position:relative;background:var(--surface-2);flex:none;cursor:grab;touch-action:none;box-shadow:0 0 0 2px #4E2232}
+.frame.dragging{cursor:grabbing}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.frame.empty{display:grid;place-items:center;color:var(--muted);font-size:12.5px;text-align:center;padding:10px;cursor:default;box-shadow:none}
+.zoom{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.zoom input{width:160px;accent-color:#4E2232}
 .order{display:flex;gap:6px}.order button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:#4E2232;font-weight:700}.order button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
@@ -351,7 +356,7 @@ $('#photo-file').onchange=async e=>{
       const data=c.toDataURL('image/jpeg',.88),path=`fotos/portada-${String(o.ep.id).toLowerCase().replace(/[^a-z0-9-]/g,'-')}.jpg`;
       toast('Subiendo foto del look…');
       await api('photo',{path,data});
-      o.ep.cover=`${path}?v=${Date.now()}`;o.ep._preview=data;setDirty();render();
+      o.ep.cover=`${path}?v=${Date.now()}`;o.ep._preview=data;o.ep.coverPos={x:50,y:35,z:1};setDirty();render();
       toast('Foto subida. Pulsa «Publicar cambios» para verla en el carrusel.');
     }catch(ex){toast(ex.message||'No se pudo subir la foto',true)}
     return;
@@ -387,14 +392,40 @@ function renderEpisodes(v){
     ord.append(up,dn);c.querySelector('.card-h').insertBefore(ord,c.querySelector('.card-h .btn-danger'));
     // foto del look para el carrusel
     const cv=document.createElement('div');cv.className='cover';
-    const box=document.createElement('div');box.className='ph';
     const src=ep._preview||ep.cover;
-    if(src){box.style.backgroundImage=`url("${src}")`}else{box.textContent='Sin foto: se verá una ilustración'}
-    const acts=document.createElement('div');acts.className='ph-actions';acts.style.cssText='display:flex;flex-direction:column;gap:6px;align-items:flex-start';
+    const frame=document.createElement('div');frame.className='frame';
+    const acts=document.createElement('div');acts.className='ph-actions';acts.style.cssText='display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0';
     const upb=document.createElement('button');upb.className='btn btn-cream';upb.textContent=ep.cover?'Cambiar foto del look':'Subir foto del look';
     upb.onclick=()=>{photoTarget={_cover:true,ep};$('#photo-file').click()};
-    const note=document.createElement('p');note.className='hint';note.textContent='Foto horizontal o vertical del look completo. Es la imagen grande del carrusel.';
-    acts.append(upb,note);cv.append(box,acts);c.insertBefore(cv,g);
+    if(src){
+      // Encuadre: arrastrar para mover y zoom; se guarda en ep.coverPos {x,y,z}
+      const pos=ep.coverPos||(ep.coverPos={x:50,y:35,z:1});
+      const img=document.createElement('img');img.src=src;img.alt='Encuadre de la foto del look';img.draggable=false;
+      const apply=()=>{img.style.objectPosition=`${pos.x}% ${pos.y}%`;img.style.transformOrigin=`${pos.x}% ${pos.y}%`;img.style.transform=`scale(${pos.z})`};
+      apply();frame.append(img);
+      let drag=null;
+      frame.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:pos.x,py:pos.y};frame.setPointerCapture(e.pointerId);frame.classList.add('dragging')});
+      frame.addEventListener('pointermove',e=>{
+        if(!drag)return;const r=frame.getBoundingClientRect(),k=1.6/pos.z;
+        pos.x=Math.round(Math.min(100,Math.max(0,drag.px-(e.clientX-drag.x)/r.width*100*k)));
+        pos.y=Math.round(Math.min(100,Math.max(0,drag.py-(e.clientY-drag.y)/r.height*100*k)));
+        apply();setDirty();
+      });
+      const end=()=>{drag=null;frame.classList.remove('dragging')};
+      frame.addEventListener('pointerup',end);frame.addEventListener('pointercancel',end);
+      const zl=document.createElement('label');zl.className='zoom';zl.textContent='Zoom ';
+      const z=document.createElement('input');z.type='range';z.min='1';z.max='2.5';z.step='0.05';z.value=pos.z;z.setAttribute('aria-label','Zoom de la foto');
+      z.oninput=()=>{pos.z=+z.value;apply();setDirty()};zl.append(z);
+      const rs=document.createElement('button');rs.className='btn btn-line';rs.style.cssText='padding:7px 12px;font-size:13px';rs.textContent='Centrar';
+      rs.onclick=()=>{pos.x=50;pos.y=35;pos.z=1;z.value=1;apply();setDirty()};
+      const note=document.createElement('p');note.className='hint';note.textContent='Arrastra la foto para encuadrarla y usa el zoom. Así se verá en el carrusel de la app.';
+      acts.append(upb,zl,rs,note);
+    }else{
+      frame.classList.add('empty');frame.textContent='Sin foto: se verá una ilustración';
+      const note=document.createElement('p');note.className='hint';note.textContent='Sube una foto del look completo. Después podrás encuadrarla.';
+      acts.append(upb,note);
+    }
+    cv.append(frame,acts);c.insertBefore(cv,g);
     const t={a:ep.title[0]||'',b:ep.title[1]||''};
     const upd=()=>{ep.title=[t.a,t.b];c._title.textContent=`${i+1} · ${ep.title.join(' ')}`};
     const g0={a:ep.grad?.[0]||'#e0567a',b:ep.grad?.[1]||'#8a2648',c:ep.grad?.[2]||'#3a1424'};

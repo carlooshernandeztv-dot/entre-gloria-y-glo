@@ -73,8 +73,8 @@ a{color:inherit;text-decoration:none}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:26px}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;scroll-snap-align:start;background:var(--plum);color:var(--on-plum);display:flex;flex-direction:column}
-.car-photo{position:relative;height:min(64vw,280px);background:var(--surface-2);display:grid;place-items:end center;overflow:hidden}
-.car-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car-photo{position:relative;aspect-ratio:7/5;background:var(--surface-2);display:grid;place-items:end center;overflow:hidden}
+.car-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .car-photo svg{height:92%;width:auto}
 .car-chip{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;color:var(--plum);background:var(--cream);padding:5px 11px;border-radius:999px}
 .car-new{position:absolute;top:14px;right:14px;font-size:12px;font-weight:600;color:var(--plum);background:var(--gold);padding:5px 11px;border-radius:999px}
@@ -785,7 +785,8 @@ function renderHome(){
   $('#h-track').innerHTML=EPISODES.map(ep=>{
     const m=momentOn(ep);
     const chip=`Ep. ${esc(ep.num)}${m&&ep.minute?` · min ${esc(ep.minute)}`:''}`;
-    const photo=ep.cover?`<img src="${esc(ep.cover)}" alt="Foto del ${esc((ep.title||[]).join(' '))}" loading="lazy">`:lookFigure(ep);
+    const p=ep.coverPos||{},px=Math.min(100,Math.max(0,p.x==null?50:+p.x)),py=Math.min(100,Math.max(0,p.y==null?35:+p.y)),pz=Math.min(2.5,Math.max(1,+p.z||1));
+    const photo=ep.cover?`<img src="${esc(ep.cover)}" alt="Foto del ${esc((ep.title||[]).join(' '))}" loading="lazy" style="object-position:${px}% ${py}%;transform-origin:${px}% ${py}%;transform:scale(${pz})">`:lookFigure(ep);
     return`<article class="car-slide" data-ep="${esc(ep.id)}">
       <div class="car-photo">${photo}<span class="car-chip">${chip}</span>${ep.isNew?'<span class="car-new">Nuevo</span>':''}</div>
       <div class="car-info">
