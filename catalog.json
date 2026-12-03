@@ -299,10 +299,10 @@
         "base": "base-3"
       },
       "momentOn": false,
-      "cover": "fotos/portada-1.jpg?v=1796294134944",
+      "cover": "fotos/portada-1.jpg?v=1796294236791",
       "coverPos": {
-        "x": 61,
-        "y": 6,
+        "x": 55,
+        "y": 0,
         "z": 1
       }
     },
@@ -329,7 +329,13 @@
         "colorete": "melocoton",
         "base": "base-3"
       },
-      "momentOn": false
+      "momentOn": false,
+      "cover": "fotos/portada-2.jpg?v=1796294174928",
+      "coverPos": {
+        "x": 54,
+        "y": 6,
+        "z": 1
+      }
     },
     {
       "id": 3,
@@ -354,7 +360,13 @@
         "colorete": "rosa-pastel",
         "base": "base-2"
       },
-      "momentOn": false
+      "momentOn": false,
+      "cover": "fotos/portada-3.jpg?v=1796294248973",
+      "coverPos": {
+        "x": 66,
+        "y": 5,
+        "z": 1
+      }
     },
     {
       "id": 4,
@@ -379,7 +391,13 @@
         "colorete": "rosa-intenso",
         "base": "base-4"
       },
-      "momentOn": false
+      "momentOn": false,
+      "cover": "fotos/portada-4.jpg?v=1796294271118",
+      "coverPos": {
+        "x": 50,
+        "y": 35,
+        "z": 1
+      }
     }
   ],
   "fashion": {
