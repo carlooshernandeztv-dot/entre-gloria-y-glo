@@ -443,22 +443,7 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="fa-card">
-    <div class="fa-step"><span>2</span>Tu talla</div>
-    <div class="fa-form">
-      <label>Altura (cm)<input type="number" id="fa-h" min="130" max="210" placeholder="165" inputmode="numeric"></label>
-      <label>Peso (kg) <small>opcional</small><input type="number" id="fa-w" min="35" max="200" placeholder="—" inputmode="numeric"></label>
-      <label>Tu talla habitual<select id="fa-size"></select></label>
-      <label>Tu número de calzado<select id="fa-shoe"></select></label>
-    </div>
-    <div class="fa-fit-l">¿Cómo te gusta que te quede?</div>
-    <div class="seg fa-fit" id="fa-fit"><button data-fit="ajustado">Ajustado</button><button data-fit="regular" class="on">Regular</button><button data-fit="holgado">Holgado</button></div>
-    <button class="btn-outline fa-sizebtn" id="fa-size-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/></svg><span>Recomendar mi talla con IA</span></button>
-    <div id="fa-sizes"></div>
-    <p class="fa-privacy">Para la talla solo se envían tus medidas y preferencias, no tu foto.</p>
-  </div>
-
-  <div class="fa-card">
-    <div class="fa-step"><span>3</span>Pruébatelo con tu foto <small style="font-weight:400;color:var(--muted);font-size:13px">opcional</small></div>
+    <div class="fa-step"><span>2</span>Pruébatelo con tu foto <small style="font-weight:400;color:var(--muted);font-size:13px">opcional</small></div>
     <div class="fa-photo">
       <div class="fa-photo-box" id="fa-photo-box">
         <svg viewBox="0 0 120 200" class="fa-silhouette" aria-hidden="true"><circle cx="60" cy="26" r="16"/><path d="M38 52h44l10 62-10 4-4-40-2 116H66l-6-70-6 70H44L42 78l-4 40-10-4z"/></svg>
@@ -481,7 +466,7 @@ a{color:inherit;text-decoration:none}
     <div id="fa-ai-loading" hidden><div class="ai-shimmer" style="aspect-ratio:3/4"></div><p>Vistiéndote con el outfit… suele tardar entre 15 y 40 segundos.</p></div>
     <div id="fa-ai-result" hidden>
       <img id="fa-img" class="fa-result" alt="Tú con el outfit, creado con IA">
-      <p class="ai-note">Imagen creada con IA. El ajuste real depende de cada prenda: revisa la guía de tallas de la tienda.</p>
+      <p class="ai-note">Imagen creada con IA. Es orientativa: el resultado real puede variar.</p>
       <div id="fa-summary"></div>
       <div class="ai-row"><a class="btn-outline" id="fa-dl" download="mi-outfit-hangr.jpg">Descargar</a><button class="ai-btn" id="fa-save">Guardar en Mi vestidor</button></div>
       <button class="btn-outline" id="fa-again" style="width:100%;margin-top:10px">Probar otra combinación</button>
@@ -586,18 +571,6 @@ const DEFAULT_EPISODES = [
    'desc' se envía a la IA (en inglés, más preciso). 'fit' orienta la talla.
    'q' es la búsqueda en la tienda indicada en 'shop'.
    ===================================================================== */
-/* Tallas según el género del look */
-const SIZE_CHARTS = {
-  mujer:{
-    ropa: {sizes:['XS','S','M','L','XL'], chart:'XS=EU34 (pecho 80-84, cintura 62-66, cadera 88-92 cm); S=EU36 (84-88/66-70/92-96); M=EU38 (88-92/70-74/96-100); L=EU40 (92-98/74-80/100-106); XL=EU42 (98-104/80-86/106-112)'},
-    calzado: {sizes:['35','36','37','38','39','40','41'], chart:'Numeración europea'},
-    def:{size:'M',shoe:'38'}},
-  hombre:{
-    ropa: {sizes:['XS','S','M','L','XL','XXL'], chart:'XS=EU44 (pecho 86-90, cintura 72-76 cm); S=EU46 (90-94/76-80); M=EU48-50 (94-102/80-88); L=EU52 (102-108/88-94); XL=EU54 (108-114/94-100); XXL=EU56 (114-120/100-106)'},
-    calzado: {sizes:['39','40','41','42','43','44','45','46'], chart:'Numeración europea'},
-    def:{size:'M',shoe:'42'}},
-};
-let SIZE_CHART = SIZE_CHARTS.mujer;
 const SHOP_SEARCH = {
   'Zara':  q=>`https://www.zara.com/es/es/search?searchTerm=${encodeURIComponent(q)}`,
   'Mango': q=>`https://shop.mango.com/es/es/search?q=${encodeURIComponent(q)}`,
@@ -1404,41 +1377,13 @@ async function gemini(kind,body){
   throw new Error('Código de acceso incorrecto');
 }
 function loadProfile(){try{return JSON.parse(localStorage.getItem('egyg.profile')||'{}')}catch(e){return{}}}
-/* El perfil guarda la talla y el calzado de mujer y de hombre por separado */
-let sizeGender='mujer';
-function saveProfile(){try{const p=loadProfile();
-  p.h=$('#fa-h').value;p.w=$('#fa-w').value;p.fit=fa.fit;
-  if(sizeGender==='hombre')p.hombre={size:$('#fa-size').value,shoe:$('#fa-shoe').value};
-  else{p.size=$('#fa-size').value;p.shoe=$('#fa-shoe').value}
-  localStorage.setItem('egyg.profile',JSON.stringify(p))}catch(e){}}
-function applySizeGender(g){
-  sizeGender=g==='hombre'?'hombre':'mujer';SIZE_CHART=SIZE_CHARTS[sizeGender];
-  $('#fa-size').innerHTML=SIZE_CHART.ropa.sizes.map(s=>`<option>${s}</option>`).join('');
-  $('#fa-shoe').innerHTML=SIZE_CHART.calzado.sizes.map(s=>`<option>${s}</option>`).join('');
-  const p=loadProfile(),mine=sizeGender==='hombre'?(p.hombre||{}):p;
-  $('#fa-size').value=SIZE_CHART.ropa.sizes.includes(mine.size)?mine.size:SIZE_CHART.def.size;
-  $('#fa-shoe').value=SIZE_CHART.calzado.sizes.includes(mine.shoe)?mine.shoe:SIZE_CHART.def.shoe;
-  // El maquillaje del episodio solo se añade en los looks de mujer
-  $('#fa-makeup').closest('label').hidden=sizeGender==='hombre';
-}
-(function initFashionForm(){
-  applySizeGender(epGender(state.ep));
-  const p=loadProfile();
-  if(p.h)$('#fa-h').value=p.h;if(p.w)$('#fa-w').value=p.w;if(p.fit)fa.fit=p.fit;
-  document.querySelectorAll('#fa-fit button').forEach(b=>b.classList.toggle('on',b.dataset.fit===fa.fit));
-})();
-function defaultSizes(){PIECES.forEach(p=>{if(p.sized&&!fa.sizes[p.key])fa.sizes[p.key]=p.sized==='ropa'?$('#fa-size').value:$('#fa-shoe').value})}
-['fa-h','fa-w','fa-size','fa-shoe'].forEach(id=>$('#'+id).addEventListener('change',()=>{
-  saveProfile();PIECES.forEach(p=>{if(!fa.ai[p.key])delete fa.sizes[p.key]});defaultSizes();renderSizes();
-}));
-$('#fa-fit').onclick=e=>{const b=e.target.closest('[data-fit]');if(!b)return;fa.fit=b.dataset.fit;
-  document.querySelectorAll('#fa-fit button').forEach(x=>x.classList.toggle('on',x===b));saveProfile()};
+/* Sin tallas: solo prendas. El maquillaje del episodio solo se ofrece en los looks de mujer */
+function updateMakeupOption(ep){$('#fa-makeup').closest('label').hidden=epGender(ep)==='hombre'}
 
 function renderFashion(){
   const ep=state.ep;
-  if(epGender(ep)!==sizeGender){applySizeGender(epGender(ep));fa.ai={};fa.sizes={}}
-  if(fa.ep!==ep.id){fa.ep=ep.id;fa.picks={};PIECES.forEach(p=>fa.picks[p.key]=FASHION[ep.id][p.key][0].id);fa.ai={};fa.sizes={};fa.result=null}
-  defaultSizes();
+  updateMakeupOption(ep);
+  if(fa.ep!==ep.id){fa.ep=ep.id;fa.picks={};PIECES.forEach(p=>fa.picks[p.key]=FASHION[ep.id][p.key][0].id);fa.result=null}
   $('#fa-eyebrow').textContent=`Moda · EP. ${ep.num}`;
   $('#fa-title').innerHTML=`${esc(ep.title?.[0]||'Look')} <em>${esc(ep.title?.[1]||'')}</em>`;
   $('#fa-lead').textContent=`${ep.occasion?ep.occasion+'. ':''}Elige entre las prendas de este look y crea tu mejor combinación.`;
@@ -1451,7 +1396,6 @@ function renderFashion(){
     {const l=buyLink(o),pr=o.price!=null&&o.price!==''?eur(+o.price):'';
      return`<div class="fa-opt ${fa.picks[p.key]===o.id?'on':''}" role="button" tabindex="0" data-piece="${p.key}" data-opt="${o.id}">${o.episode?'<span class="tag2">Del episodio</span>':''}${thumbHTML(o)}<b>${esc(o.name)}</b><small>${esc(o.color||'')}</small>${pr?`<span class="fa-price">${pr}</span>`:''}${l?`<a class="fa-buy" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`:''}</div>`}).join('')}${add}</div></div>`}).join('');
   if(fa.photo){$('#fa-photo').src=fa.photo;$('#fa-photo').hidden=false;$('.fa-silhouette').setAttribute('hidden','');$('#fa-upload-t').textContent='Cambiar foto'}
-  renderSizes();
   if(fa.result)showFaResult();else faState('intro');
 }
 $('#fa-pieces').onkeydown=e=>{
@@ -1463,7 +1407,6 @@ $('#fa-pieces').onclick=e=>{
   if(ch){fa.uploadPiece=ch.dataset.change;$('#fa-garment-file').click();return}
   const b=e.target.closest('[data-opt]');if(!b)return;const k=b.dataset.piece;fa.picks[k]=b.dataset.opt;
   b.parentElement.querySelectorAll('.fa-opt').forEach(x=>x.classList.toggle('on',x===b));
-  delete fa.ai[k];delete fa.sizes[k];defaultSizes();renderSizes();
   if(fa.result){fa.result=null;faState('intro')}
 };
 $('#fa-garment-file').onchange=async e=>{
@@ -1472,7 +1415,7 @@ $('#fa-garment-file').onchange=async e=>{
   const label=PIECES.find(p=>p.key===k).label.toLowerCase();
   fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',
     desc:`the exact ${k==='prenda'?'garment':k==='calzado'?'shoes':'accessory'} shown in its reference photo`};
-  fa.picks[k]=fa.custom[k].id;delete fa.ai[k];delete fa.sizes[k];
+  fa.picks[k]=fa.custom[k].id;
   if(fa.result){fa.result=null;faState('intro')}
   renderFashion();toast(`Foto de ${label} añadida. La IA la usará tal cual.`);
 };
@@ -1481,37 +1424,6 @@ async function refImage(o){
   try{const r=await fetch(photoPath(o));if(!r.ok)return null;const b=await r.blob();if(!b.type.startsWith('image/'))return null;return await fileToDataURL(b,900)}
   catch(_){return null}
 }
-function renderSizes(){
-  const ep=state.ep.id;
-  $('#fa-sizes').innerHTML=PIECES.filter(p=>p.sized).map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]),ai=fa.ai[p.key];
-    return`<div class="fa-size-row"><div><b>${esc(o.name)}</b>${ai?'<span class="ia">Talla IA</span>':''}<p>${esc(ai?ai.reason:(o.fit||''))}</p></div>
-    <select data-size="${p.key}" aria-label="Talla de ${esc(o.name)}">${SIZE_CHART[p.sized].sizes.map(s=>`<option ${fa.sizes[p.key]===s?'selected':''}>${s}</option>`).join('')}</select></div>`}).join('');
-}
-$('#fa-sizes').onchange=e=>{const s=e.target.closest('[data-size]');if(s)fa.sizes[s.dataset.size]=s.value};
-
-$('#fa-size-ai').onclick=async()=>{
-  const h=+$('#fa-h').value;if(!h){toast('Indica tu altura para recomendarte la talla');$('#fa-h').focus();return}
-  const btn=$('#fa-size-ai'),lbl=btn.querySelector('span');btn.disabled=true;lbl.textContent='Calculando tu talla…';
-  const ep=state.ep.id;
-  const items=PIECES.filter(p=>p.sized).map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]);return{key:p.key,tipo:p.sized,prenda:o.name,tienda:o.shop,patronaje:o.fit||'normal',tallas:SIZE_CHART[p.sized].sizes}});
-  const man=sizeGender==='hombre',cli=man?'el cliente':'la clienta';
-  const prompt=`Eres asesor/a de tallas de moda de ${man?'hombre':'mujer'} para una tienda online española.
-Datos de ${cli}: altura ${h} cm${$('#fa-w').value?`, peso ${$('#fa-w').value} kg`:''}, talla habitual de ropa ${$('#fa-size').value}, número de calzado habitual ${$('#fa-shoe').value}, prefiere un ajuste ${fa.fit}.
-Guía de tallas de ropa de ${man?'hombre':'mujer'}: ${SIZE_CHART.ropa.chart}.
-Prendas: ${JSON.stringify(items)}.
-Para cada prenda recomienda UNA talla de su lista "tallas", teniendo en cuenta su patronaje y el ajuste que prefiere ${cli}. Añade un motivo breve (máximo 15 palabras), en español, neutro y amable, sin comentarios sobre el cuerpo.
-Responde SOLO con JSON: {"recommendations":[{"key":"...","size":"...","reason":"..."}]}`;
-  try{
-    const parts=await gemini('text',{contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2}});
-    const txt=parts.map(p=>p.text||'').join('');
-    const data=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
-    let n=0;
-    (data.recommendations||[]).forEach(r=>{const p=PIECES.find(x=>x.key===r.key);const size=String(r.size);
-      if(p&&p.sized&&SIZE_CHART[p.sized].sizes.includes(size)){fa.ai[p.key]={size,reason:String(r.reason||'').slice(0,140)};fa.sizes[p.key]=size;n++}});
-    renderSizes();toast(n?'Talla recomendada aplicada. Puedes cambiarla.':'La IA no devolvió una talla válida. Inténtalo de nuevo.');
-  }catch(e){toast(e.message||'No se pudo calcular la talla')}
-  finally{btn.disabled=false;lbl.textContent='Recomendar mi talla con IA'}
-};
 
 $('#fa-upload').onclick=()=>$('#fa-file').click();
 $('#fa-file').onchange=async e=>{
@@ -1531,7 +1443,7 @@ $('#fa-cancel').onclick=()=>faState('intro');
 $('#fa-again').onclick=()=>{fa.result=null;faState('intro');$('#fa-pieces').scrollIntoView({behavior:'smooth',block:'start'})};
 $('#fa-go').onclick=async()=>{
   faState('loading');
-  const ep=state.ep.id,o=k=>fashionOpt(ep,k,fa.picks[k]),sz=k=>fa.sizes[k]?` (size ${fa.sizes[k]}, ${fa.fit} fit)`:'';
+  const ep=state.ep.id,o=k=>fashionOpt(ep,k,fa.picks[k]),sz=()=>'';
   // Fotos de referencia de cada prenda (reales o subidas): la IA debe copiarlas idénticas
   const refs=[],line={};
   for(const p of PIECES){
@@ -1566,14 +1478,14 @@ function showFaResult(){
   $('#fa-img').src=fa.result;$('#fa-dl').href=fa.result;
   $('#fa-summary').innerHTML=PIECES.map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]);
     const l=o.custom?null:buyLink(o);
-    return`<div class="fa-sum-item">${thumbHTML(o)}<div><b>${esc(o.name)}</b><small>${esc(o.color)}${p.sized&&fa.sizes[p.key]?` · Talla ${esc(fa.sizes[p.key])}`:''}${o.price!=null&&o.price!==''?` · ${eur(+o.price)}`:''}</small></div>${l?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`:''}</div>`}).join('');
+    return`<div class="fa-sum-item">${thumbHTML(o)}<div><b>${esc(o.name)}</b><small>${esc(o.color)}${o.price!=null&&o.price!==''?` · ${eur(+o.price)}`:''}</small></div>${l?`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`:''}</div>`}).join('');
   faState('result');
 }
 $('#fa-save').onclick=async()=>{
   const looks=store.get();
   const customs={};
   for(const p of PIECES){const id=fa.picks[p.key];if(id&&id.startsWith('custom-')&&fa.custom[p.key])customs[p.key]=await shrink(fa.custom[p.key].img,400)}
-  looks.unshift({id:Date.now(),kind:'moda',ep:state.ep.id,picks:{...fa.picks},sizes:{...fa.sizes},customs,photo:fa.result,date:new Date().toISOString()});
+  looks.unshift({id:Date.now(),kind:'moda',ep:state.ep.id,picks:{...fa.picks},customs,photo:fa.result,date:new Date().toISOString()});
   toast(store.set(looks.slice(0,24))?'Outfit guardado en Mi vestidor':'No hay espacio para guardarlo; descárgalo');
 };
 
@@ -1589,7 +1501,7 @@ function renderSaved(){
 }
 $('#sv-list').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const l=store.get().find(x=>String(x.id)===b.dataset.open);if(!l)return;
   if(l.kind==='moda'){state.ep=EPISODES.find(e=>e.id===l.ep)||state.ep;state.sel={...state.ep.look};setGender(epGender(state.ep));renderHome();
-    fa.ep=l.ep;fa.picks={...l.picks};fa.sizes={...l.sizes};fa.ai={};fa.result=l.photo;
+    fa.ep=l.ep;fa.picks={...l.picks};fa.result=l.photo;
     Object.entries(l.customs||{}).forEach(([k,img])=>{fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',desc:'the exact item shown in its reference photo'}});
     go('fashion');}
   else{state.view=l;go('look')}};

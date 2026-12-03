@@ -303,7 +303,6 @@ function renderFashion(v){
       field('Precio (€)',o,'price',{type:'number',placeholder:'Opcional'}),
       field('Dibujo si no hay foto',o,'icon',{options:[['','—'],...ICONS]}),
       urlField('Enlace de compra',o,'url','Pega la dirección de la ficha del producto. Si lo dejas vacío, la prenda no tendrá botón de compra.'),
-      ...(piece==='complemento'?[]:[field('Patronaje / cómo sienta la talla',o,'fit',{wide:true,placeholder:'Ej.: suele venir pequeño',hint:'La IA lo usa para recomendar la talla.'})]),
       field('Descripción para la IA (mejor en inglés)',o,'desc',{type:'textarea',wide:true,hint:'Ej.: a floor-length red satin slip gown with thin straps. Se usa junto a la foto para reproducir la prenda.'}),
       ep,
     );
