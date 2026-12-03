@@ -129,9 +129,17 @@ const FINISHES=['Mate','Satinado','Brillo','Metalizado','Luminoso','Luminosa'];
 const TONES=[['warm','Cálido'],['cool','Frío'],['neutral','Neutro']];
 const ICONS=[['gown','Vestido largo'],['slip','Vestido de tirantes'],['mini','Vestido corto'],['sleeves','Vestido con mangas'],['asym','Vestido asimétrico'],['knit','Vestido ajustado'],['jumpsuit','Mono'],['set','Conjunto top y falda'],['suit','Traje'],['blazerjeans','Blazer y vaquero'],
   ['heels','Tacón / sandalia'],['cowboy','Bota alta'],['ankle','Botín'],['sneaker','Zapatilla'],['flat','Plano / mocasín'],
-  ['clutch','Clutch'],['bag','Bolso pequeño'],['tote','Bolso grande'],['fringe','Bolso con flecos'],['earrings','Pendientes'],['necklace','Collar'],['belt','Cinturón'],['hat','Sombrero'],['strawhat','Pamela'],['glasses','Gafas'],['flowers','Tocado']];
+  ['clutch','Clutch'],['bag','Bolso pequeño'],['tote','Bolso grande'],['fringe','Bolso con flecos'],['earrings','Pendientes'],['necklace','Collar'],['belt','Cinturón'],['hat','Sombrero'],['strawhat','Pamela'],['glasses','Gafas'],['flowers','Tocado'],
+  ['shirt','Hombre · Camisa'],['blazer','Hombre · Americana'],['trousers','Hombre · Pantalón'],['oxford','Hombre · Zapato oxford'],['tie','Hombre · Corbata'],['watch','Hombre · Reloj']];
+const GENDERS=[['mujer','Mujer'],['hombre','Hombre']];
+const gOf=e=>e?.gender==='hombre'?'hombre':'mujer';
 
-let code='', catalog=null, dirty=false, tab='makeup', cat='labial', epSel=null, piece='prenda', photoTarget=null, githubOk=true;
+let code='', catalog=null, dirty=false, tab='makeup', cat='labial', epSel=null, piece='prenda', photoTarget=null, githubOk=true, gSel='mujer';
+/* Chips Mujer / Hombre (compartidos por «Moda» y «Portada y episodios») */
+function genderChips(v){
+  v.append(chips(GENDERS.map(([k,l])=>{const n=catalog.episodes.filter(e=>gOf(e)===k).length;return[k,`${l} · ${n} ${n===1?'look':'looks'}`]}),gSel,k=>{
+    gSel=k;const first=catalog.episodes.find(e=>gOf(e)===k);if(first&&gOf(catalog.episodes.find(e=>e.id===epSel))!==k)epSel=first.id;render()}));
+}
 
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),m.length>60?6000:3000)}
 function setDirty(v=true){dirty=v;const s=$('#status');s.classList.toggle('dirty',dirty);s.querySelector('span').textContent=dirty?'Cambios sin publicar':'Todo publicado'}
@@ -259,7 +267,14 @@ function renderMakeup(v){
 }
 
 function renderFashion(v){
-  v.append(chips(catalog.episodes.map(e=>[e.id,`EP. ${e.num} · ${e.title.join(' ')}`]),epSel,id=>{epSel=id;render()}));
+  genderChips(v);
+  const eps=catalog.episodes.filter(e=>gOf(e)===gSel);
+  if(!eps.length){
+    const p=document.createElement('p');p.className='hint';
+    p.textContent=`Aún no hay looks de ${gSel}. Créalos en «Portada y episodios» con «+ Añadir look de ${gSel}».`;v.append(p);return;
+  }
+  if(!eps.some(e=>e.id===epSel))epSel=eps[0].id;
+  v.append(chips(eps.map(e=>[e.id,`EP. ${e.num} · ${e.title.join(' ')}`]),epSel,id=>{epSel=id;render()}));
   v.append(chips(PIECES,piece,k=>{piece=k;render()}));
   const eq=document.createElement('button');eq.className='btn btn-line';eq.style.marginBottom='14px';
   eq.textContent='Igualar el fondo de las fotos de este episodio';eq.onclick=()=>equalizeEpisode(eq);v.append(eq);
@@ -375,20 +390,25 @@ $('#photo-file').onchange=async e=>{
 
 function renderEpisodes(v){
   const intro=document.createElement('p');intro.className='hint';intro.style.margin='0 0 14px';
-  intro.textContent='Cada episodio es un look del carrusel de la portada, en este orden. Usa las flechas para cambiar el orden.';
+  intro.textContent='Cada episodio es un look del carrusel de la portada, en este orden. Elige Mujer u Hombre para ver los looks de cada uno. Usa las flechas para cambiar el orden.';
   v.append(intro);
+  genderChips(v);
   const list=document.createElement('div');list.className='list';
-  const eps=catalog.episodes;
+  const all=catalog.episodes;
+  const eps=all.filter(e=>gOf(e)===gSel);
+  // Intercambia dos looks del mismo género dentro de la lista completa
+  const swap=(a,b)=>{const ia=all.indexOf(a),ib=all.indexOf(b);[all[ia],all[ib]]=[all[ib],all[ia]];setDirty();render()};
+  if(!eps.length){const p=document.createElement('p');p.className='hint';p.textContent=`Aún no hay looks de ${gSel}. Mientras tanto, la app muestra «Muy pronto».`;list.append(p)}
   eps.forEach((ep,i)=>{
     const {c,g}=card(`${i+1} · ${ep.title.join(' ')}`,ep.grad?.[1],()=>{
-      if(eps.length<=1){toast('Debe quedar al menos un episodio',true);return}
-      eps.splice(i,1);delete catalog.fashion[ep.id];if(epSel===ep.id)epSel=eps[0].id;setDirty();render()});
-    // orden del carrusel
+      if(all.length<=1){toast('Debe quedar al menos un episodio',true);return}
+      all.splice(all.indexOf(ep),1);delete catalog.fashion[ep.id];if(epSel===ep.id)epSel=all[0].id;setDirty();render()});
+    // orden del carrusel (dentro de su género)
     const ord=document.createElement('div');ord.className='order';
     const up=document.createElement('button');up.textContent='↑';up.setAttribute('aria-label','Subir en el carrusel');up.disabled=i===0;
     const dn=document.createElement('button');dn.textContent='↓';dn.setAttribute('aria-label','Bajar en el carrusel');dn.disabled=i===eps.length-1;
-    up.onclick=()=>{[eps[i-1],eps[i]]=[eps[i],eps[i-1]];setDirty();render()};
-    dn.onclick=()=>{[eps[i+1],eps[i]]=[eps[i],eps[i+1]];setDirty();render()};
+    up.onclick=()=>swap(ep,eps[i-1]);
+    dn.onclick=()=>swap(ep,eps[i+1]);
     ord.append(up,dn);c.querySelector('.card-h').insertBefore(ord,c.querySelector('.card-h .btn-danger'));
     // foto del look para el carrusel
     const cv=document.createElement('div');cv.className='cover';
@@ -436,7 +456,9 @@ function renderEpisodes(v){
     const mo=mk('Mostrar «Ver momento» (activar cuando el episodio esté estrenado)',!!ep.momentOn,v=>{ep.momentOn=v;mh.textContent=v?'Visible en la app con el enlace de abajo.':'Oculto: en la app sale «Episodio próximamente».'});
     const mh=document.createElement('p');mh.className='hint f wide';mh.style.margin='-4px 0 0';
     mh.textContent=ep.momentOn?'Visible en la app con el enlace de abajo.':'Oculto: en la app sale «Episodio próximamente».';
+    const gw={g:gOf(ep)};
     g.append(
+      field('Género del look',gw,'g',{options:GENDERS,onchange:val=>{ep.gender=val;gSel=val;epSel=ep.id;setDirty();render();toast(`Look movido a ${val}.`)}}),
       field('Título (primera palabra)',t,'a',{onchange:upd}),
       field('Título (en cursiva)',t,'b',{onchange:upd}),
       field('Número de episodio',ep,'num'),
@@ -451,13 +473,15 @@ function renderEpisodes(v){
     );
     list.append(c);
   });
-  v.append(list,addBtn('+ Añadir look al carrusel (episodio nuevo)',()=>{
-    const id=Math.max(...catalog.episodes.map(e=>+e.id||0))+1,num=String(id).padStart(2,'0');
+  v.append(list,addBtn(`+ Añadir look de ${gSel} (episodio nuevo)`,()=>{
+    const id=Math.max(0,...catalog.episodes.map(e=>+e.id||0))+1,num=String(id).padStart(2,'0');
+    const man=gSel==='hombre';
     const look={};CATS.forEach(([k])=>look[k]=catalog.shades[k][0].id);
-    catalog.episodes.push({id,num,minute:'',title:['Look','nuevo'],guest:'Con [INVITADO/A]',videoUrl:'',momentOn:false,isNew:false,occasion:'',grad:['#e0567a','#8a2648','#3a1424'],look,cover:''});
-    const mk=(p,n)=>({id:`f${id}-${p}-${Math.random().toString(36).slice(2,6)}`,name:n,color:'',hex:'#cccccc',shop:'',url:'',price:null,q:'',fit:'',desc:'',icon:'',img:'',episode:true});
-    catalog.fashion[id]={prenda:[mk('prenda','Prenda del episodio')],calzado:[mk('calzado','Calzado del episodio')],complemento:[mk('complemento','Complemento del episodio')]};
-    setDirty();render();window.scrollTo(0,document.body.scrollHeight);toast('Look añadido al final del carrusel. Completa sus datos y su outfit en Moda.');
+    catalog.episodes.push({id,num,minute:'',title:['Look','nuevo'],guest:'Con [INVITADO/A]',videoUrl:'',momentOn:false,isNew:false,occasion:'',gender:gSel,
+      grad:man?['#5a6b80','#2f3e52','#1a2230']:['#e0567a','#8a2648','#3a1424'],look,cover:''});
+    const mk=(p,n,icon)=>({id:`f${id}-${p}-${Math.random().toString(36).slice(2,6)}`,name:n,color:'',hex:'#cccccc',shop:'',url:'',price:null,q:'',fit:'',desc:'',icon,img:'',episode:true});
+    catalog.fashion[id]={prenda:[mk('prenda','Prenda del episodio',man?'shirt':'')],calzado:[mk('calzado','Calzado del episodio',man?'oxford':'')],complemento:[mk('complemento','Complemento del episodio',man?'watch':'')]};
+    setDirty();render();window.scrollTo(0,document.body.scrollHeight);toast(`Look de ${gSel} añadido al final de su carrusel. Completa sus datos y su outfit en Moda.`);
   }));
 }
 

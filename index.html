@@ -68,6 +68,14 @@ a{color:inherit;text-decoration:none}
 .logo em{color:var(--plum)}
 
 /* PORTADA */
+.gender{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-2);border-radius:999px;padding:4px;margin:0 0 16px}
+.gender button{min-height:40px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;transition:background .2s,color .2s}
+.gender button.on{background:var(--plum);color:var(--on-plum)}
+.car-empty{flex:0 0 100%;background:var(--plum);color:var(--on-plum);padding:48px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:320px}
+.car-empty svg{width:72px;height:48px}
+.car-empty h2{margin:0;font-family:var(--display);font-weight:400;font-size:34px}
+.car-empty h2 em{color:var(--gold)}
+.car-empty p{margin:0;font-size:14.5px;color:var(--on-plum-muted);max-width:30ch}
 .greet{margin:0 0 14px;font-family:var(--display);font-size:24px;line-height:1.15}
 .carousel{border-radius:26px;overflow:hidden}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:26px}
@@ -326,6 +334,10 @@ a{color:inherit;text-decoration:none}
     <div class="brand"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#A9782C" stroke-width="6" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#4E2232" stroke-width="6" stroke-linejoin="round"/></svg><span class="wordmark">HANGR</span></div>
     <button class="icon-btn" data-go="saved" aria-label="Mi vestidor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </div>
+  <div class="gender" id="h-gender" role="group" aria-label="Looks de mujer u hombre">
+    <button data-gender="mujer" aria-pressed="true" class="on">Mujer</button>
+    <button data-gender="hombre" aria-pressed="false">Hombre</button>
+  </div>
   <p class="greet">¿Qué te pruebas <em>hoy</em>?</p>
   <section class="carousel" aria-roledescription="carrusel" aria-label="Looks de los episodios">
     <div class="car-track" id="h-track"></div>
@@ -574,10 +586,18 @@ const DEFAULT_EPISODES = [
    'desc' se envía a la IA (en inglés, más preciso). 'fit' orienta la talla.
    'q' es la búsqueda en la tienda indicada en 'shop'.
    ===================================================================== */
-const SIZE_CHART = {
-  ropa: {sizes:['XS','S','M','L','XL'], chart:'XS=EU34 (pecho 80-84, cintura 62-66, cadera 88-92 cm); S=EU36 (84-88/66-70/92-96); M=EU38 (88-92/70-74/96-100); L=EU40 (92-98/74-80/100-106); XL=EU42 (98-104/80-86/106-112)'},
-  calzado: {sizes:['35','36','37','38','39','40','41'], chart:'Numeración europea'},
+/* Tallas según el género del look */
+const SIZE_CHARTS = {
+  mujer:{
+    ropa: {sizes:['XS','S','M','L','XL'], chart:'XS=EU34 (pecho 80-84, cintura 62-66, cadera 88-92 cm); S=EU36 (84-88/66-70/92-96); M=EU38 (88-92/70-74/96-100); L=EU40 (92-98/74-80/100-106); XL=EU42 (98-104/80-86/106-112)'},
+    calzado: {sizes:['35','36','37','38','39','40','41'], chart:'Numeración europea'},
+    def:{size:'M',shoe:'38'}},
+  hombre:{
+    ropa: {sizes:['XS','S','M','L','XL','XXL'], chart:'XS=EU44 (pecho 86-90, cintura 72-76 cm); S=EU46 (90-94/76-80); M=EU48-50 (94-102/80-88); L=EU52 (102-108/88-94); XL=EU54 (108-114/94-100); XXL=EU56 (114-120/100-106)'},
+    calzado: {sizes:['39','40','41','42','43','44','45','46'], chart:'Numeración europea'},
+    def:{size:'M',shoe:'42'}},
 };
+let SIZE_CHART = SIZE_CHARTS.mujer;
 const SHOP_SEARCH = {
   'Zara':  q=>`https://www.zara.com/es/es/search?searchTerm=${encodeURIComponent(q)}`,
   'Mango': q=>`https://shop.mango.com/es/es/search?q=${encodeURIComponent(q)}`,
@@ -715,6 +735,13 @@ function garmentSVG(o){
     glasses:`<ellipse cx="20" cy="34" rx="10" ry="8" ${f}/><ellipse cx="44" cy="34" rx="10" ry="8" ${f}/><path d="M30 32q2-3 4 0" fill="none" ${s} stroke-width="2"/>`,
     flowers:[[24,30],[32,24],[40,30],[28,38],[37,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" ${f}/>`).join('')+`<circle cx="32" cy="32" r="3" fill="#f3ece8"/>`,
     belt:`<rect x="4" y="28" width="56" height="8" rx="2" ${f}/><rect x="26" y="25" width="12" height="14" rx="2" fill="none" stroke="#c9a24a" stroke-width="2.4"/>`,
+    // Prendas de hombre
+    shirt:P('M24 8l8 5 8-5 11 8-5 9-5-4v35H23V21l-5 4-5-9z')+`<path d="M24 8l8 9 8-9M32 17v40" fill="none" stroke="rgba(40,20,28,.45)" stroke-width="1.2"/>`+[24,31,38,45].map(y=>`<circle cx="34" cy="${y}" r="1" fill="rgba(40,20,28,.5)"/>`).join(''),
+    blazer:P('M19 9l9-3 4 16 4-16 9 3 5 49H14z')+`<path d="M28 6l4 24 4-24M32 30v28" fill="none" stroke="rgba(40,20,28,.5)" stroke-width="1.3"/><circle cx="32" cy="40" r="1.4" fill="rgba(40,20,28,.6)"/>`,
+    trousers:P('M21 6h22l3 52h-10l-4-36-4 36H18z')+`<path d="M21 11h22" stroke="rgba(40,20,28,.45)" stroke-width="1.2"/>`,
+    oxford:P('M5 46q0-9 10-10l11-1 6-7 13 2q13 4 15 11v5H5z')+`<path d="M28 32l6 5M31 30l6 5" stroke="rgba(40,20,28,.55)" stroke-width="1.3"/><rect x="4" y="48" width="56" height="4" rx="2" fill="rgba(40,20,28,.5)"/>`,
+    tie:P('M28 6h8l-2 6 5 36-7 10-7-10 5-36z')+`<path d="M30 12h4" stroke="rgba(40,20,28,.45)" stroke-width="1.2"/>`,
+    watch:`<rect x="26" y="4" width="12" height="56" rx="4" ${f}/><circle cx="32" cy="32" r="12" fill="#f3ece8" stroke="#c9a24a" stroke-width="3"/><path d="M32 25v7l5 3" stroke="#2a2427" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
     necklace:Array.from({length:9},(_,i)=>{const a=Math.PI*(0.15+0.7*i/8);return`<circle cx="${32-24*Math.cos(a)}" cy="${12+28*Math.sin(a)}" r="3.6" fill="none" stroke="${c}" stroke-width="2.6"/>`}).join(''),
   };
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${shapes[o.icon||GARMENT_ICON[o.id]]||P('M16 16h32v32H16z')}</svg>`;
@@ -739,10 +766,21 @@ const store = {
   set(v){try{localStorage.setItem('egyg.looks',JSON.stringify(v));return true}catch(e){return false}}
 };
 
+/* ===================== género (Mujer / Hombre) ===================== */
+const epGender=ep=>ep?.gender==='hombre'?'hombre':'mujer';
+let GENDER=(()=>{try{return localStorage.getItem('egyg.gender')==='hombre'?'hombre':'mujer'}catch(_){return'mujer'}})();
+const homeLooks=()=>EPISODES.filter(e=>epGender(e)===GENDER);
+function setGender(g){
+  GENDER=g==='hombre'?'hombre':'mujer';
+  try{localStorage.setItem('egyg.gender',GENDER)}catch(_){}
+  document.querySelectorAll('#h-gender [data-gender]').forEach(b=>{const on=b.dataset.gender===GENDER;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+const FIRST_EP = homeLooks()[0] || EPISODES[0];
+
 /* ===================== estado ===================== */
 const state = {
-  ep: EPISODES[0],
-  sel: {...EPISODES[0].look},
+  ep: FIRST_EP,
+  sel: {...FIRST_EP.look},
   cat: 'labial',
   intensity: 1,
   skin: null,          // {rgb, lab, subtone}
@@ -782,11 +820,21 @@ function momentOn(ep){
 }
 function lookFigure(ep){
   const dress=ep.grad?.[1]||'#4E2232';
+  if(epGender(ep)==='hombre')return`<svg viewBox="0 0 128 192" aria-hidden="true"><circle cx="64" cy="28" r="14" fill="#E8C9B0"/><path d="M59 44v-4h10v4" fill="#E8C9B0"/><path d="M40 50l16-6 8 10 8-10 16 6 4 70H36z" fill="${esc(dress)}"/><path d="M58 46l6 30 6-30" fill="#F8EFE6"/><path d="M62 52h4l2 22-4 6-4-6z" fill="#D4A85A"/><path d="M44 120h40l-4 72H70l-6-56-6 56H48z" fill="${esc(dress)}" opacity=".85"/></svg>`;
   return`<svg viewBox="0 0 128 192" aria-hidden="true"><circle cx="64" cy="30" r="15" fill="#E8C9B0"/><path d="M60 47v-4h8v4" fill="#E8C9B0"/><path d="M52 47h24l12 145H40z" fill="${esc(dress)}"/></svg>`;
 }
 let carIdx=0,carTimer=null,carPaused=false;
 function renderHome(){
-  $('#h-track').innerHTML=EPISODES.map(ep=>{
+  setGender(GENDER);
+  const L=homeLooks();
+  if(!L.length){
+    clearInterval(carTimer);
+    $('#h-track').innerHTML=`<div class="car-empty"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#D4A85A" stroke-width="5" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#F8EFE6" stroke-width="5" stroke-linejoin="round"/></svg>
+      <h2>Muy <em>pronto</em></h2><p>Estamos preparando los looks de ${GENDER==='hombre'?'hombre':'mujer'}. Vuelve en el próximo episodio.</p></div>`;
+    $('#h-dots').innerHTML='';
+    return;
+  }
+  $('#h-track').innerHTML=L.map(ep=>{
     const m=momentOn(ep);
     const chip=`Ep. ${esc(ep.num)}${m&&ep.minute?` · min ${esc(ep.minute)}`:''}`;
     const p=ep.coverPos||{},px=Math.min(100,Math.max(0,p.x==null?50:+p.x)),py=Math.min(100,Math.max(0,p.y==null?35:+p.y)),pz=Math.min(2.5,Math.max(1,+p.z||1));
@@ -800,24 +848,24 @@ function renderHome(){
           ?`<a class="car-moment" href="${esc(m)}" target="_blank" rel="noopener"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>Ver momento</a>`
           :'<span class="car-soon">Episodio próximamente</span>'}</div>
       </div></article>`}).join('');
-  $('#h-dots').innerHTML=EPISODES.map((ep,i)=>`<button data-dot="${i}" aria-label="Ver ${esc((ep.title||[]).join(' '))}"><i></i></button>`).join('');
-  const i=Math.max(0,EPISODES.indexOf(state.ep));
+  $('#h-dots').innerHTML=L.map((ep,i)=>`<button data-dot="${i}" aria-label="Ver ${esc((ep.title||[]).join(' '))}"><i></i></button>`).join('');
+  const i=Math.max(0,L.indexOf(state.ep));
   carGo(i,false);startCarousel();
 }
 function carGo(i,smooth=true){
-  const t=$('#h-track');if(!t||!EPISODES.length)return;
-  carIdx=(i+EPISODES.length)%EPISODES.length;
+  const t=$('#h-track'),L=homeLooks();if(!t||!L.length)return;
+  carIdx=(i+L.length)%L.length;
   t.scrollTo({left:carIdx*t.clientWidth,behavior:smooth?'smooth':'auto'});
   setCarEpisode(carIdx);
 }
 function setCarEpisode(i){
   document.querySelectorAll('#h-dots button').forEach((b,k)=>b.classList.toggle('on',k===i));
-  const ep=EPISODES[i];
+  const ep=homeLooks()[i];
   if(ep&&state.ep!==ep){state.ep=ep;state.sel={...ep.look};state.view=null}
 }
 function startCarousel(){
   clearInterval(carTimer);
-  if(EPISODES.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(homeLooks().length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   carTimer=setInterval(()=>{
     if(carPaused||document.hidden||!$('#s-home').classList.contains('active'))return;
     carGo(carIdx+1);
@@ -828,8 +876,16 @@ $('#h-dots').onclick=e=>{const b=e.target.closest('[data-dot]');if(b){carGo(+b.d
 $('#h-track').onclick=e=>{
   if(e.target.closest('a'))return; // «Ver momento» abre el vídeo
   const s=e.target.closest('.car-slide');if(!s)return;
-  const i=EPISODES.findIndex(x=>String(x.id)===s.dataset.ep);if(i<0)return;
+  const i=homeLooks().findIndex(x=>String(x.id)===s.dataset.ep);if(i<0)return;
   carIdx=i;setCarEpisode(i);go('fashion');
+};
+/* Selector Mujer / Hombre: cambia los looks del carrusel */
+$('#h-gender').onclick=e=>{
+  const b=e.target.closest('[data-gender]');if(!b||b.dataset.gender===GENDER)return;
+  setGender(b.dataset.gender);carIdx=0;
+  const first=homeLooks()[0];
+  if(first){state.ep=first;state.sel={...first.look};state.view=null}
+  renderHome();
 };
 {
   const t=$('#h-track');let st;
@@ -1348,11 +1404,26 @@ async function gemini(kind,body){
   throw new Error('Código de acceso incorrecto');
 }
 function loadProfile(){try{return JSON.parse(localStorage.getItem('egyg.profile')||'{}')}catch(e){return{}}}
-function saveProfile(){try{localStorage.setItem('egyg.profile',JSON.stringify({h:$('#fa-h').value,w:$('#fa-w').value,size:$('#fa-size').value,shoe:$('#fa-shoe').value,fit:fa.fit}))}catch(e){}}
-(function initFashionForm(){
+/* El perfil guarda la talla y el calzado de mujer y de hombre por separado */
+let sizeGender='mujer';
+function saveProfile(){try{const p=loadProfile();
+  p.h=$('#fa-h').value;p.w=$('#fa-w').value;p.fit=fa.fit;
+  if(sizeGender==='hombre')p.hombre={size:$('#fa-size').value,shoe:$('#fa-shoe').value};
+  else{p.size=$('#fa-size').value;p.shoe=$('#fa-shoe').value}
+  localStorage.setItem('egyg.profile',JSON.stringify(p))}catch(e){}}
+function applySizeGender(g){
+  sizeGender=g==='hombre'?'hombre':'mujer';SIZE_CHART=SIZE_CHARTS[sizeGender];
   $('#fa-size').innerHTML=SIZE_CHART.ropa.sizes.map(s=>`<option>${s}</option>`).join('');
   $('#fa-shoe').innerHTML=SIZE_CHART.calzado.sizes.map(s=>`<option>${s}</option>`).join('');
-  const p=loadProfile();$('#fa-size').value=p.size||'M';$('#fa-shoe').value=p.shoe||'38';
+  const p=loadProfile(),mine=sizeGender==='hombre'?(p.hombre||{}):p;
+  $('#fa-size').value=SIZE_CHART.ropa.sizes.includes(mine.size)?mine.size:SIZE_CHART.def.size;
+  $('#fa-shoe').value=SIZE_CHART.calzado.sizes.includes(mine.shoe)?mine.shoe:SIZE_CHART.def.shoe;
+  // El maquillaje del episodio solo se añade en los looks de mujer
+  $('#fa-makeup').closest('label').hidden=sizeGender==='hombre';
+}
+(function initFashionForm(){
+  applySizeGender(epGender(state.ep));
+  const p=loadProfile();
   if(p.h)$('#fa-h').value=p.h;if(p.w)$('#fa-w').value=p.w;if(p.fit)fa.fit=p.fit;
   document.querySelectorAll('#fa-fit button').forEach(b=>b.classList.toggle('on',b.dataset.fit===fa.fit));
 })();
@@ -1365,6 +1436,7 @@ $('#fa-fit').onclick=e=>{const b=e.target.closest('[data-fit]');if(!b)return;fa.
 
 function renderFashion(){
   const ep=state.ep;
+  if(epGender(ep)!==sizeGender){applySizeGender(epGender(ep));fa.ai={};fa.sizes={}}
   if(fa.ep!==ep.id){fa.ep=ep.id;fa.picks={};PIECES.forEach(p=>fa.picks[p.key]=FASHION[ep.id][p.key][0].id);fa.ai={};fa.sizes={};fa.result=null}
   defaultSizes();
   $('#fa-eyebrow').textContent=`Moda · EP. ${ep.num}`;
@@ -1422,11 +1494,12 @@ $('#fa-size-ai').onclick=async()=>{
   const btn=$('#fa-size-ai'),lbl=btn.querySelector('span');btn.disabled=true;lbl.textContent='Calculando tu talla…';
   const ep=state.ep.id;
   const items=PIECES.filter(p=>p.sized).map(p=>{const o=fashionOpt(ep,p.key,fa.picks[p.key]);return{key:p.key,tipo:p.sized,prenda:o.name,tienda:o.shop,patronaje:o.fit||'normal',tallas:SIZE_CHART[p.sized].sizes}});
-  const prompt=`Eres asesora de tallas de moda de mujer para una tienda online española.
-Datos de la clienta: altura ${h} cm${$('#fa-w').value?`, peso ${$('#fa-w').value} kg`:''}, talla habitual de ropa ${$('#fa-size').value}, número de calzado habitual ${$('#fa-shoe').value}, prefiere un ajuste ${fa.fit}.
-Guía de tallas de ropa: ${SIZE_CHART.ropa.chart}.
+  const man=sizeGender==='hombre',cli=man?'el cliente':'la clienta';
+  const prompt=`Eres asesor/a de tallas de moda de ${man?'hombre':'mujer'} para una tienda online española.
+Datos de ${cli}: altura ${h} cm${$('#fa-w').value?`, peso ${$('#fa-w').value} kg`:''}, talla habitual de ropa ${$('#fa-size').value}, número de calzado habitual ${$('#fa-shoe').value}, prefiere un ajuste ${fa.fit}.
+Guía de tallas de ropa de ${man?'hombre':'mujer'}: ${SIZE_CHART.ropa.chart}.
 Prendas: ${JSON.stringify(items)}.
-Para cada prenda recomienda UNA talla de su lista "tallas", teniendo en cuenta su patronaje y el ajuste que prefiere la clienta. Añade un motivo breve (máximo 15 palabras), en español, neutro y amable, sin comentarios sobre el cuerpo.
+Para cada prenda recomienda UNA talla de su lista "tallas", teniendo en cuenta su patronaje y el ajuste que prefiere ${cli}. Añade un motivo breve (máximo 15 palabras), en español, neutro y amable, sin comentarios sobre el cuerpo.
 Responde SOLO con JSON: {"recommendations":[{"key":"...","size":"...","reason":"..."}]}`;
   try{
     const parts=await gemini('text',{contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2}});
@@ -1468,7 +1541,7 @@ $('#fa-go').onclick=async()=>{
     else line[p.key]=`- ${what}: ${opt.desc}${p.key==='complemento'?'':sz(p.key)}.`;
   }
   let makeup='';
-  if($('#fa-makeup').checked){const s=k=>shade(k,state.ep.look[k]);
+  if($('#fa-makeup').checked&&epGender(state.ep)!=='hombre'&&state.ep.look){const s=k=>shade(k,state.ep.look[k]);
     makeup=`\n- Makeup, natural and subtle: ${s('labial').hex} ${FINISH_EN[s('labial').finish]||''} lipstick, ${s('sombras').hex} eyeshadow and soft ${s('colorete').hex} blush.`}
   const prompt=`You are a fashion virtual try-on photographer for a fashion and beauty video podcast.
 Image 1 is a full-body photo of a real person.${refs.length?` Images 2 to ${refs.length+1} are product reference photos of the clothing items; ignore any model, mannequin or background in them, take only the item.`:''}
@@ -1515,7 +1588,7 @@ function renderSaved(){
     return`<button class="saved" data-open="${l.id}">${l.photo?`<span class="ai-badge">${moda?'Outfit IA':'Foto IA'}</span>`:''}<img src="${l.photo||l.thumb}" alt=""><b>${moda?'Outfit · ':''}${esc(ep.title.join(' '))}</b><span class="dots">${dots}</span><small>${new Date(l.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`;
 }
 $('#sv-list').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const l=store.get().find(x=>String(x.id)===b.dataset.open);if(!l)return;
-  if(l.kind==='moda'){state.ep=EPISODES.find(e=>e.id===l.ep)||state.ep;state.sel={...state.ep.look};renderHome();
+  if(l.kind==='moda'){state.ep=EPISODES.find(e=>e.id===l.ep)||state.ep;state.sel={...state.ep.look};setGender(epGender(state.ep));renderHome();
     fa.ep=l.ep;fa.picks={...l.picks};fa.sizes={...l.sizes};fa.ai={};fa.result=l.photo;
     Object.entries(l.customs||{}).forEach(([k,img])=>{fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',desc:'the exact item shown in its reference photo'}});
     go('fashion');}
