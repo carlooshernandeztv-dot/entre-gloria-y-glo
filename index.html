@@ -247,6 +247,34 @@ a{color:inherit;text-decoration:none}
 .fa-theme.on{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
 .fa-soon{border-radius:26px;margin-bottom:18px}
 .t-themes{margin-bottom:14px}
+/* Probador con IA */
+.stage-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(46,20,32,.55);backdrop-filter:blur(3px);color:var(--on-plum);text-align:center}
+.stage-loading .ai-shimmer{width:56%;aspect-ratio:4/5;border-radius:20px}
+.stage-loading p{margin:0;font-size:15px;font-weight:500}
+.stage-loading small{font-size:12.5px;color:var(--on-plum-muted);font-weight:400}
+.match-card{background:var(--surface);border:1px solid var(--line,#E6D8CC);border-radius:18px;padding:12px 14px;margin:0 0 14px;display:flex;gap:12px;align-items:center}
+.match-card .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--plum);color:var(--gold);display:grid;place-items:center}
+.match-card .ic svg{width:18px;height:18px}
+.match-card .tx{flex:1;min-width:0}
+.match-card b{display:block;font-size:14.5px}
+.match-card p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.35}
+.match-card button{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--plum);color:var(--on-plum);font-weight:600;font-size:13.5px}
+.why{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.btn-ai{width:100%;margin-top:14px;min-height:52px;border-radius:999px;background:var(--gold);color:var(--plum);font-weight:700;font-size:15.5px;display:flex;gap:10px;align-items:center;justify-content:center}
+.btn-ai svg{width:20px;height:20px}
+.btn-ai:disabled{opacity:.6}
+.actions.two{grid-template-columns:1fr;margin-top:10px}
+.actions.two:has(#btn-dl:not([hidden])){grid-template-columns:1fr 1.6fr}
+/* Bienvenida */
+.onb{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto}
+.onb-in{max-width:480px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.onb .logo{margin:6px 0 0}
+.onb-lead{margin:0;color:var(--muted);line-height:1.45}
+.onb-ok{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--text)}
+.onb-ok input{margin-top:3px;width:20px;height:20px;accent-color:var(--plum);flex:none}
+.onb-go{width:100%;min-height:52px}
+.onb-go:disabled{opacity:.45}
+.onb-skip{align-self:center;color:var(--muted);font-size:14px;text-decoration:underline;padding:10px}
 /* Mi vestidor: Mis fotos */
 .mf-card{background:var(--surface);border-radius:22px;padding:16px;margin-bottom:22px;border:1px solid var(--line,#E6D8CC)}
 .mf-card h2,.mf-sub{margin:0;font-family:var(--display);font-weight:400;font-size:24px;color:var(--text)}
@@ -352,6 +380,19 @@ a{color:inherit;text-decoration:none}
   <p class="sp-claim">Encuentra tu look<br><em>en un click</em></p>
 </div>
 
+<!-- ============ BIENVENIDA: tus fotos ============ -->
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onb-h">
+  <div class="onb-in">
+    <div class="brand"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#A9782C" stroke-width="6" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#4E2232" stroke-width="6" stroke-linejoin="round"/></svg><span class="wordmark">HANGR</span></div>
+    <h1 class="logo" id="onb-h">Antes de <em>empezar</em></h1>
+    <p class="onb-lead">Sube una foto de tu cara y otra de cuerpo entero. Con ellas la IA te pondrá cada maquillaje y cada outfit, y te dirá qué tonos te favorecen más.</p>
+    <div class="mf-grid" id="onb-mf"></div>
+    <label class="onb-ok"><input type="checkbox" id="onb-ok"> <span>Acepto que mis fotos se envíen a Google (Gemini) para crear mis looks con IA. Se guardan solo en este móvil y puedo borrarlas cuando quiera en Mi vestidor.</span></label>
+    <button class="btn-solid onb-go" id="onb-go" disabled>Empezar</button>
+    <button class="onb-skip" id="onb-skip">Ahora no</button>
+  </div>
+</div>
+
 <!-- ============ PORTADA ============ -->
 <section class="screen active" id="s-home">
   <div class="top">
@@ -379,6 +420,7 @@ a{color:inherit;text-decoration:none}
     <canvas id="stage" aria-label="Vista del probador"></canvas>
     <div class="corners"><b></b><b></b><b></b><b></b></div>
     <div class="flash" id="flash"></div>
+    <div class="stage-loading" id="stage-loading" hidden><div class="ai-shimmer"></div><p>Gemini está maquillándote…<br><small>Suele tardar entre 10 y 30 segundos</small></p></div>
     <div class="stage-top">
       <button class="icon-btn" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="status" id="status"><i></i><span>Modo demo</span></div>
@@ -394,17 +436,18 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="sheet">
     <div class="fa-themes t-themes" id="t-themes" role="group" aria-label="Temática del maquillaje"></div>
+    <div class="match-card" id="t-match" hidden></div>
     <div class="seg" id="t-cats"></div>
     <div class="swatches" id="t-swatches"></div>
     <div class="shade-info">
       <div><h3 id="t-name"></h3><p id="t-sub"></p></div>
       <div class="badges" id="t-badges"></div>
     </div>
-    <label class="intensity" for="t-int">Intensidad <input type="range" id="t-int" min="0.2" max="1.4" step="0.05" value="1"></label>
-    <div class="actions">
-      <button class="btn-outline" id="btn-compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg>Comparar</button>
-      <button class="shutter" id="btn-shot" aria-label="Hacer foto y comparar"><span></span></button>
-      <button class="btn-solid" id="btn-save">Guardar</button>
+    <p class="why" id="t-why" hidden></p>
+    <button class="btn-ai" id="btn-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><span>Ver mi maquillaje con IA</span></button>
+    <div class="actions two">
+      <a class="btn-outline" id="btn-dl" download="mi-maquillaje-hangr.jpg" hidden>Descargar</a>
+      <button class="btn-solid" id="btn-save">Guardar y ver productos</button>
     </div>
   </div>
 </section>
@@ -925,7 +968,7 @@ $('#h-gender').onclick=e=>{
 /* Arranque: animación del logo y paso a la portada */
 {
   const sp=$('#splash');
-  const hide=()=>{if(!sp||sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),600)};
+  const hide=()=>{if(!sp||sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),600);maybeOnboard()};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(hide,reduce?900:3000);
   sp?.addEventListener('click',hide);
@@ -1079,6 +1122,9 @@ const TONE_TXT={
   neutral:['Tu subtono es neutro','Te favorecen casi todos los tonos; los nude rosados y los rosas suaves son tu apuesta segura.'],
 };
 function bestFor(cat){
+  // Primero, lo que ha elegido la IA al analizar tu foto
+  const ai=state.ai?.best?.[cat];
+  if(ai&&SHADES[cat].some(s=>s.id===ai))return ai;
   if(!state.skin) return null;
   const list=SHADES[cat];
   if(cat==='base'){
@@ -1179,7 +1225,7 @@ function enterTry(){
   renderTryControls();
   $('#src-row').hidden = src!=='none';
   if(src==='none'){setStatus('','Ilustración · sube tu foto');$('#hint').hidden=false}
-  renderStage();
+  renderStage();updateAiUi();renderMatch();
   // Si ya guardaste tu foto de cara, se carga sola
   if(src==='none')myPhotos.get('face').then(d=>{if(d&&src==='none')usePhoto(d,{save:false})});
 }
@@ -1188,12 +1234,15 @@ function renderStage(){
   const ctx=stage.getContext('2d');
   if(src==='none'){sizeStage(720,960);drawIllustrated(ctx,720,960,state.sel,state.intensity)}
   else if(src==='photo'&&photoImg){
+    updateAiUi();
+    // Si ya hay versión con IA de estos tonos, se muestra (mantén pulsado para ver tu foto)
+    const ai=!holdNatural&&aiCache.get(selKey(state.sel));
+    if(ai){sizeStage(ai.img.naturalWidth,ai.img.naturalHeight);ctx.drawImage(ai.img,0,0);return}
     const w=photoImg.naturalWidth,h=photoImg.naturalHeight;
     if(!photoLm){sizeStage(w,h);ctx.drawImage(photoImg,0,0,w,h);return}
-    // Encuadre automático a la cara
+    // Tu foto tal cual (sin maquillaje pintado), encuadrada a la cara
     const full=document.createElement('canvas');full.width=w;full.height=h;
     const f=full.getContext('2d',{willReadFrequently:true});f.drawImage(photoImg,0,0,w,h);
-    if(!holdNatural) drawMakeup(f,photoLm,w,h,state.sel,state.intensity);
     const aspect=(stage.clientWidth||375)/(stage.clientHeight||500);
     let x0=1,y0=1,x1=0,y1=0;photoLm.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)});
     let ch=Math.min(h,(y1-y0)*h*2.1), cw=ch*aspect;
@@ -1253,6 +1302,9 @@ async function usePhoto(file,{save=true}={}){
   const data=c.toDataURL('image/jpeg',.92);
   photoImg=new Image();photoImg.src=data;await photoImg.decode();if(!isUrl)URL.revokeObjectURL(url);
   if(save)myPhotos.set('face',data).then(ok=>toast(ok?'Foto guardada en tu móvil. La próxima vez se cargará sola.':'No se pudo guardar la foto en este navegador.'));
+  const stored=isUrl?file:data;
+  if(hashStr(stored)!==faceKey){faceKey=hashStr(stored);aiCache.clear();state.ai=null}
+  analyzeFace(stored); // tu mejor match con IA (se guarda y no se repite)
   src='photo';photoLm=null;$('#src-row').hidden=true;$('#hint').hidden=true;
   if(!document.querySelector('#s-try.active')){historyStack=['home','try'];show('try')}
   renderStage();setStatus('wait','Analizando tu rostro…');
@@ -1261,10 +1313,9 @@ async function usePhoto(file,{save=true}={}){
     photoLm=landmarker.detect(photoImg).faceLandmarks?.[0]||null;
   }catch(e){setStatus('','IA no disponible');toast('No se pudo cargar la IA. Revisa tu conexión.');return}
   if(!photoLm){setStatus('wait','No encontramos una cara');toast('Prueba con una foto de frente y con buena luz.');renderStage();return}
-  setStatus('ok','IA activa · rostro detectado');
   state.skin=sampleSkin(photoImg,photoLm,c.width,c.height);
   state.snap={canvas:c,lm:photoLm,w:c.width,h:c.height};
-  renderTryControls();renderStage();
+  renderTryControls();renderStage();renderMatch();
 }
 function snapshot(){
   if(src==='camera'&&liveLm&&video.readyState>=2){
@@ -1286,17 +1337,106 @@ function renderTryControls(){
   $('#t-name').textContent=cur.name;
   $('#t-sub').textContent=`${cur.finish} · ${cur.brand}`;
   $('#t-badges').innerHTML=(cur.id===epId?'<span class="badge">Del episodio</span>':'')+(cur.id===best?'<span class="badge match">Mejor match</span>':'');
+  const why=cur.id===best&&state.ai?.why?.[state.cat];
+  $('#t-why').hidden=!why;if(why)$('#t-why').textContent='✦ '+why;
 }
 $('#t-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){state.cat=b.dataset.cat;renderTryControls()}};
 $('#t-swatches').onclick=e=>{const b=e.target.closest('[data-sh]');if(b){state.sel[state.cat]=b.dataset.sh;renderTryControls();renderStage()}};
-$('#t-int').oninput=e=>{state.intensity=+e.target.value;renderStage()};
 $('#btn-upload').onclick=$('#btn-photo').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)usePhoto(f)};
 stage.addEventListener('pointerdown',()=>{holdNatural=true;renderStage()});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>{if(holdNatural){holdNatural=false;renderStage()}}));
-$('#btn-compare').onclick=()=>{if(snapshot())go('compare')};
-$('#btn-shot').onclick=()=>{if(snapshot())setTimeout(()=>go('compare'),250)};
-$('#btn-save').onclick=()=>{if(snapshot()){state.view=saveLook();go('look')}};
+$('#btn-save').onclick=async()=>{const ai=aiCache.get(selKey(state.sel));state.view=await saveLook(ai?.data);go('look')};
+$('#btn-ai').onclick=()=>generateTry();
+
+/* ===================== MAQUILLAJE CON IA (Gemini) =====================
+   Tu foto se ve tal cual. Al pulsar «Ver mi maquillaje con IA», Gemini crea
+   la versión realista con los tonos elegidos. Cada versión se guarda en memoria
+   para no repetir la petición si vuelves a esos mismos tonos. */
+const aiCache=new Map();let faceKey='',aiBusy=false;
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i+=31){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'-'+s.length};
+const selKey=sel=>faceKey+':'+CATS.map(c=>sel[c.key]).join('|');
+const aiOK=()=>{try{return localStorage.getItem('egyg.aiok')==='1'}catch(_){return false}};
+function setAiOK(){try{localStorage.setItem('egyg.aiok','1')}catch(_){}}
+function aiConsent(){
+  if(aiOK())return true;
+  const ok=confirm('Tu foto se enviará a Google (Gemini) para crear tu maquillaje con IA. Solo se usa para crear la imagen. ¿Continuar?');
+  if(ok)setAiOK();return ok;
+}
+function updateAiUi(){
+  const btn=$('#btn-ai'),lbl=btn.querySelector('span'),ai=aiCache.get(selKey(state.sel));
+  if(aiBusy){lbl.textContent='Creando tu maquillaje…';return}
+  if(src!=='photo'){lbl.textContent='Sube tu foto para empezar';$('#btn-dl').hidden=true;return}
+  lbl.textContent=ai?'Crear otra versión':'Ver mi maquillaje con IA';
+  $('#btn-dl').hidden=!ai;if(ai)$('#btn-dl').href=ai.data;
+  if(photoLm)setStatus(ai?'ok':'',ai?'Versión IA · mantén pulsado':'Tu foto · elige tus tonos');
+}
+async function generateTry(){
+  if(src!=='photo'){$('#file').click();return}
+  if(!state.snap){toast('Necesitamos una foto de frente en la que se vea bien tu cara.');return}
+  if(aiBusy||!aiConsent())return;
+  const sel={...state.sel},key=selKey(sel),force=aiCache.has(key);
+  aiBusy=true;$('#stage-loading').hidden=false;$('#btn-ai').disabled=true;updateAiUi();
+  try{
+    const parts=await gemini('image',{contents:[{role:'user',parts:[
+        {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,false)}},
+        {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,true)}},
+        {text:aiPrompt(sel)+(force?' Create a fresh new take.':'')}]}],
+      generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'4:5',imageSize:'1K'}}});
+    const p=parts.find(p=>p.inlineData||p.inline_data);
+    if(!p)throw new Error('Gemini no devolvió ninguna imagen. Prueba con otra foto, de frente y con buena luz.');
+    const d=p.inlineData||p.inline_data;
+    const data=await shrink(`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`,1100);
+    const img=new Image();img.src=data;await img.decode();
+    aiCache.set(key,{data,img});
+  }catch(e){toast(e.message||'No se pudo crear la imagen')}
+  finally{aiBusy=false;$('#stage-loading').hidden=true;$('#btn-ai').disabled=false;renderStage()}
+}
+
+/* ===================== TU MEJOR MATCH (IA) =====================
+   Gemini analiza tu foto (subtono, tono de piel) y elige del catálogo el tono
+   que más te favorece en cada categoría. Se guarda en el móvil con tu foto. */
+async function analyzeFace(data){
+  const k=hashStr(data);
+  const cached=await myPhotos.get('analysis');
+  if(cached&&cached.face===k){if(k===faceKey||!faceKey){state.ai=cached;renderTryControls();renderMatch()}return}
+  if(!aiOK()){renderMatch();return}
+  state.aiBusy=true;renderMatch();
+  try{
+    const small=await shrink(data,768);
+    const catalog=CATS.map(c=>({categoria:c.key,tonos:SHADES[c.key].map(s=>({id:s.id,nombre:s.name,hex:s.hex,acabado:s.finish,subtono:s.tone}))}));
+    const prompt=`Eres maquillador/a profesional. Analiza la persona de la foto: profundidad del tono de piel, subtono (cálido, frío o neutro), color de ojos y de labios.
+De este catálogo elige, para cada categoría, el tono que MÁS le favorece. Para "base", el más parecido a su piel real.
+Catálogo: ${JSON.stringify(catalog)}
+Responde SOLO con JSON: {"subtono":"warm|cool|neutral","resumen":"máximo 22 palabras, en español, cercano y positivo, sin comentarios sobre el físico","mejor":{"labial":"id","sombras":"id","colorete":"id","base":"id"},"motivo":{"labial":"máx. 12 palabras","sombras":"máx. 12 palabras","colorete":"máx. 12 palabras","base":"máx. 12 palabras"}}`;
+    const parts=await gemini('text',{contents:[{role:'user',parts:[{inline_data:{mime_type:'image/jpeg',data:small.split(',')[1]}},{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2}});
+    const txt=parts.map(p=>p.text||'').join(''),j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+    const best={},why={};
+    CATS.forEach(c=>{const id=j.mejor?.[c.key];if(SHADES[c.key].some(s=>s.id===id)){best[c.key]=id;why[c.key]=String(j.motivo?.[c.key]||'').slice(0,90)}});
+    if(!Object.keys(best).length)throw new Error('sin resultado');
+    const res={face:k,subtone:['warm','cool','neutral'].includes(j.subtono)?j.subtono:null,summary:String(j.resumen||'').slice(0,180),best,why};
+    myPhotos.set('analysis',res);
+    if(k===faceKey||!faceKey)state.ai=res;
+  }catch(e){if(!/código/i.test(e.message||''))console.warn('Análisis IA:',e)}
+  finally{state.aiBusy=false;renderTryControls();renderMatch()}
+}
+function renderMatch(){
+  const box=$('#t-match');
+  if(src!=='photo'){box.hidden=true;return}
+  box.hidden=false;
+  const ic='<span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>';
+  if(state.aiBusy){box.innerHTML=`${ic}<div class="tx"><b>Buscando tu mejor match…</b><p>La IA está analizando tu piel y tus rasgos.</p></div>`;return}
+  const sub=state.ai?.subtone||state.skin?.subtone;
+  const title=state.ai?'Tu mejor match':(sub?TONE_TXT[sub][0]:'Tu mejor match');
+  const text=state.ai?.summary||(sub?TONE_TXT[sub][1]:'Sube una foto de frente y con buena luz para descubrir tus tonos.');
+  box.innerHTML=`${ic}<div class="tx"><b>${esc(title)}</b><p>${esc(text)}</p></div>${(state.ai||state.skin)?'<button data-apply>Aplicar</button>':''}`;
+}
+$('#t-match').onclick=e=>{
+  if(!e.target.closest('[data-apply]'))return;
+  CATS.forEach(c=>{const b=bestFor(c.key);if(b)state.sel[c.key]=b});
+  renderTryControls();renderStage();
+  toast('Tu mejor match aplicado. Pulsa «Ver mi maquillaje con IA» para verlo en ti.');
+};
 
 /* ===================== COMPARADOR ===================== */
 function renderCompare(){
@@ -1320,13 +1460,15 @@ function renderCompare(){
 $('#c-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){state.cat=b.dataset.cat;renderCompare()}};
 $('#c-grid').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;state.sel[state.cat]=b.dataset.pick;
   document.querySelectorAll('.cmp').forEach(c=>{const p=c.querySelector('[data-pick]');const on=p.dataset.pick===state.sel[state.cat];c.classList.toggle('on',on);p.textContent=on?'Elegido':'Elegir'})};
-$('#btn-c-save').onclick=()=>{state.view=saveLook();go('look')};
+$('#btn-c-save').onclick=async()=>{state.view=await saveLook();go('look')};
 
 /* ===================== TU LOOK ===================== */
-function thumbOf(sel){const c=document.createElement('canvas');c.width=240;c.height=300;renderVariant(c,sel,state.intensity);return c.toDataURL('image/jpeg',.82)}
-function saveLook(){
+// Miniatura: tu foto tal cual (sin maquillaje pintado); la ilustración solo si no hay foto
+function thumbOf(sel){const c=document.createElement('canvas');c.width=240;c.height=300;renderVariant(c,sel,state.intensity,{makeup:!state.snap});return c.toDataURL('image/jpeg',.82)}
+async function saveLook(aiPhoto){
   const looks=store.get();
-  const entry={id:Date.now(),ep:state.ep.id,sel:{...state.sel},thumb:thumbOf(state.sel),date:new Date().toISOString()};
+  const photo=aiPhoto?await shrink(aiPhoto,800):null;
+  const entry={id:Date.now(),ep:state.ep.id,sel:{...state.sel},thumb:photo?await shrink(photo,300):thumbOf(state.sel),photo,date:new Date().toISOString()};
   looks.unshift(entry);
   if(store.set(looks.slice(0,24)))toast('Look guardado en Mi vestidor');
   return entry;
@@ -1614,18 +1756,20 @@ const MF=[{k:'face',label:'Tu cara',hint:'De frente y con buena luz',svg:'<svg v
 let mfTarget=null;
 async function renderMyPhotos(){
   const [face,body]=await Promise.all([myPhotos.get('face'),myPhotos.get('body')]),have={face,body};
-  $('#mf').innerHTML=MF.map(m=>{const d=have[m.k];
+  $('#onb-go').disabled=!(face&&body&&$('#onb-ok').checked);
+  $('#mf').innerHTML=$('#onb-mf').innerHTML=MF.map(m=>{const d=have[m.k];
     return`<div class="mf-slot"><div class="mf-pic">${d?`<img src="${d}" alt="${m.label}">`:m.svg}</div>
       <b>${m.label}</b>${d?'':`<small class="mf-note" style="margin:0">${m.hint}</small>`}
       <div class="mf-acts"><button data-mf-up="${m.k}">${d?'Cambiar':'Subir foto'}</button>${d?`<button class="del" data-mf-del="${m.k}" aria-label="Borrar foto: ${m.label}">Borrar</button>`:''}</div></div>`}).join('');
 }
-$('#mf').onclick=async e=>{
+function forgetFace(){photoImg=null;photoLm=null;state.snap=null;state.ai=null;faceKey='';aiCache.clear();if(src==='photo')src='none'}
+$('#mf').onclick=$('#onb-mf').onclick=async e=>{
   const up=e.target.closest('[data-mf-up]'),del=e.target.closest('[data-mf-del]');
   if(up){mfTarget=up.dataset.mfUp;$('#mf-file').click();return}
   if(del){const k=del.dataset.mfDel;
     if(!confirm('¿Borrar esta foto de tu móvil?'))return;
     await myPhotos.del(k);
-    if(k==='face'){photoImg=null;photoLm=null;state.snap=null;if(src==='photo')src='none'}
+    if(k==='face'){forgetFace();myPhotos.del('analysis')}
     else{fa.photo=null;fa.result=null;showFaPhoto()}
     renderMyPhotos();toast('Foto borrada de tu móvil.')}
 };
@@ -1633,10 +1777,28 @@ $('#mf-file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';const k=mfTarget;if(!f||!k)return;
   let d;try{d=await fileToDataURL(f,k==='face'?1400:1280)}catch(_){toast('No hemos podido abrir esa imagen.');return}
   const ok=await myPhotos.set(k,d);
-  if(k==='face'){photoImg=null;photoLm=null;state.snap=null;if(src==='photo')src='none'} // se vuelve a analizar al abrir el probador
+  if(k==='face'){forgetFace();if(aiOK())analyzeFace(d)} // el probador la vuelve a cargar al abrirlo
   else{fa.photo=d;fa.result=null;showFaPhoto()}
   renderMyPhotos();toast(ok?'Foto guardada en tu móvil.':'No se pudo guardar la foto en este navegador.');
 };
+
+/* ===================== BIENVENIDA: tus fotos ===================== */
+async function maybeOnboard(){
+  let st='';try{st=localStorage.getItem('egyg.onb')||''}catch(_){}
+  if(st==='done'||st==='skip')return;
+  const [f,b]=await Promise.all([myPhotos.get('face'),myPhotos.get('body')]);
+  if(f&&b&&aiOK())return;
+  $('#onb-ok').checked=aiOK();
+  $('#onb').hidden=false;renderMyPhotos();
+}
+$('#onb-ok').onchange=()=>renderMyPhotos();
+$('#onb-go').onclick=async()=>{
+  setAiOK();try{localStorage.setItem('egyg.onb','done')}catch(_){}
+  $('#onb').hidden=true;
+  const f=await myPhotos.get('face');if(f)analyzeFace(f);
+  toast('¡Listo! Ya puedes probarte cualquier look con tus fotos.');
+};
+$('#onb-skip').onclick=()=>{try{localStorage.setItem('egyg.onb','skip')}catch(_){}$('#onb').hidden=true};
 
 /* ===================== MIS LOOKS ===================== */
 function renderSaved(){
