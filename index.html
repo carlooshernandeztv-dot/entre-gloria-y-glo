@@ -249,9 +249,29 @@ a{color:inherit;text-decoration:none}
 .t-themes{margin-bottom:14px}
 /* Probador con IA */
 .stage-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(46,20,32,.55);backdrop-filter:blur(3px);color:var(--on-plum);text-align:center}
-.stage-loading .ai-shimmer{width:56%;aspect-ratio:4/5;border-radius:20px}
-.stage-loading p{margin:0;font-size:15px;font-weight:500}
-.stage-loading small{font-size:12.5px;color:var(--on-plum-muted);font-weight:400}
+/* Holograma de carga (cara y cuerpo) */
+.stage-loading{background:radial-gradient(circle at 50% 45%,rgba(78,34,50,.55),rgba(30,12,20,.88))}
+.holo-box{border-radius:22px;background:radial-gradient(circle at 50% 40%,#5a2a3c,#24101a);padding:28px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:hidden;position:relative}
+.holo-box::before,.stage-loading::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(212,168,90,.06) 0 1px,transparent 1px 4px)}
+.holo{width:min(52%,220px);position:relative}
+.holo.body{width:min(38%,150px)}
+.holo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 6px rgba(212,168,90,.75)) drop-shadow(0 0 18px rgba(212,168,90,.35))}
+.holo .out{fill:rgba(212,168,90,.06);stroke:#E9C98A;stroke-width:1.4;stroke-dasharray:1000;stroke-dashoffset:1000;animation:holoDraw 2.2s ease-out forwards,holoFlick 3.2s 2.2s infinite}
+.holo .ft{fill:none;stroke:#F8EFE6;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.9;stroke-dasharray:400;stroke-dashoffset:400;animation:holoDraw 1.8s .5s ease-out forwards}
+.holo .mesh{fill:none;stroke:#D4A85A;stroke-width:.6;opacity:.45;stroke-dasharray:3 4;animation:holoDash 1.6s linear infinite}
+.holo .pt{fill:#FFF6E6;opacity:.2;animation:holoPt 1.8s ease-in-out infinite}
+.holo .pt:nth-of-type(3n){animation-delay:.45s}.holo .pt:nth-of-type(3n+1){animation-delay:.9s}
+.holo .scan{animation:holoScan 2.4s ease-in-out infinite alternate}
+.holo .tick{stroke:#D4A85A;stroke-width:.8;stroke-dasharray:2 3;opacity:.7}
+.holo-msg{margin:0;font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--on-plum);text-align:center;min-height:1.4em;transition:opacity .3s}
+.holo-msg.fade{opacity:0}
+@keyframes holoDraw{to{stroke-dashoffset:0}}
+@keyframes holoFlick{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:.9}}
+@keyframes holoDash{to{stroke-dashoffset:-14}}
+@keyframes holoPt{50%{opacity:1}}
+@keyframes holoScan{from{transform:translateY(0)}to{transform:translateY(var(--scan-h))}}
+@media (prefers-reduced-motion:reduce){.holo *{animation:none!important;stroke-dashoffset:0!important}.holo .pt{opacity:.8}}
 .match-card{background:var(--surface);border:1px solid var(--line,#E6D8CC);border-radius:18px;padding:12px 14px;margin:0 0 14px;display:flex;gap:12px;align-items:center}
 .match-card .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--plum);color:var(--gold);display:grid;place-items:center}
 .match-card .ic svg{width:18px;height:18px}
@@ -385,9 +405,9 @@ a{color:inherit;text-decoration:none}
   <div class="onb-in">
     <div class="brand"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#A9782C" stroke-width="6" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#4E2232" stroke-width="6" stroke-linejoin="round"/></svg><span class="wordmark">HANGR</span></div>
     <h1 class="logo" id="onb-h">Antes de <em>empezar</em></h1>
-    <p class="onb-lead">Sube una foto de tu cara y otra de cuerpo entero. Con ellas la IA te pondrá cada maquillaje y cada outfit, y te dirá qué tonos te favorecen más.</p>
+    <p class="onb-lead">Sube una foto de tu cara y otra de cuerpo entero. Con ellas te pondremos cada maquillaje y cada outfit, y te diremos qué tonos te favorecen más.</p>
     <div class="mf-grid" id="onb-mf"></div>
-    <label class="onb-ok"><input type="checkbox" id="onb-ok"> <span>Acepto que mis fotos se envíen a Google (Gemini) para crear mis looks con IA. Se guardan solo en este móvil y puedo borrarlas cuando quiera en Mi vestidor.</span></label>
+    <label class="onb-ok"><input type="checkbox" id="onb-ok"> <span>Acepto que mis fotos se procesen en los servidores de Google para crear mis looks. Se guardan solo en este móvil y puedo borrarlas cuando quiera en Mi vestidor.</span></label>
     <button class="btn-solid onb-go" id="onb-go" disabled>Empezar</button>
     <button class="onb-skip" id="onb-skip">Ahora no</button>
   </div>
@@ -420,7 +440,7 @@ a{color:inherit;text-decoration:none}
     <canvas id="stage" aria-label="Vista del probador"></canvas>
     <div class="corners"><b></b><b></b><b></b><b></b></div>
     <div class="flash" id="flash"></div>
-    <div class="stage-loading" id="stage-loading" hidden><div class="ai-shimmer"></div><p>Gemini está maquillándote…<br><small>Suele tardar entre 10 y 30 segundos</small></p></div>
+    <div class="stage-loading" id="stage-loading" hidden><div class="holo" data-holo="face"></div><p class="holo-msg" data-holo-msg="face">Analizando tu rostro…</p></div>
     <div class="stage-top">
       <button class="icon-btn" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="status" id="status"><i></i><span>Modo demo</span></div>
@@ -444,7 +464,7 @@ a{color:inherit;text-decoration:none}
       <div class="badges" id="t-badges"></div>
     </div>
     <p class="why" id="t-why" hidden></p>
-    <button class="btn-ai" id="btn-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><span>Ver mi maquillaje con IA</span></button>
+    <button class="btn-ai" id="btn-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg><span>Ver mi maquillaje</span></button>
     <div class="actions two">
       <a class="btn-outline" id="btn-dl" download="mi-maquillaje-hangr.jpg" hidden>Descargar</a>
       <button class="btn-solid" id="btn-save">Guardar y ver productos</button>
@@ -474,22 +494,21 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="ai-card" id="ai-card">
     <div id="ai-intro">
-      <b>Crea tu foto del look con IA</b>
-      <p>Gemini convierte tu selfie en una foto realista con este maquillaje, lista para guardar y compartir.</p>
+      <b>Crea tu foto del look</b>
+      <p>Convertimos tu foto en una imagen realista con este maquillaje, lista para guardar y compartir.</p>
       <button class="ai-btn" id="ai-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>Crear mi foto del look</button>
     </div>
     <div id="ai-consent" hidden>
       <b>Antes de crear tu foto</b>
-      <p>Tu selfie se enviará a Google (Gemini) para generar la imagen. Solo se usa para crear esta foto.</p>
+      <p>Tu foto se procesará en los servidores de Google para crear la imagen. Solo se usa para esto.</p>
       <div class="ai-row"><button class="btn-outline" id="ai-cancel">Cancelar</button><button class="ai-btn" id="ai-go">Aceptar y crear</button></div>
     </div>
     <div id="ai-loading" hidden>
-      <div class="ai-shimmer"></div>
-      <p>Creando tu foto del look… suele tardar entre 10 y 30 segundos.</p>
+      <div class="holo-box"><div class="holo" data-holo="face"></div><p class="holo-msg" data-holo-msg="face">Analizando tu rostro…</p></div>
     </div>
     <div id="ai-result" hidden>
-      <img id="ai-img" alt="Tu foto del look creada con IA">
-      <p class="ai-note">Imagen creada con IA. El color real de cada producto es el de su muestra.</p>
+      <img id="ai-img" alt="Tu foto del look">
+      <p class="ai-note">Imagen orientativa. El color real de cada producto es el de su muestra.</p>
       <div class="ai-row"><a class="btn-outline" id="ai-dl" download="mi-look-hangr.jpg">Descargar</a><button class="ai-btn" id="ai-again">Crear otra</button></div>
     </div>
   </div>
@@ -531,16 +550,16 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div class="ai-card" id="fa-ai">
-    <div id="fa-ai-intro"><button class="cta" id="fa-try" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>Probarme el outfit con IA</button></div>
+    <div id="fa-ai-intro"><button class="cta" id="fa-try" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>Probarme el outfit</button></div>
     <div id="fa-ai-consent" hidden>
       <b>Antes de crear tu imagen</b>
-      <p>Tu foto de cuerpo entero se enviará a Google (Gemini) para vestirte con este outfit. Solo se usa para crear esta imagen.</p>
+      <p>Tu foto de cuerpo entero se procesará en los servidores de Google para vestirte con este outfit. Solo se usa para esto.</p>
       <div class="ai-row"><button class="btn-outline" id="fa-cancel">Cancelar</button><button class="ai-btn" id="fa-go">Aceptar y crear</button></div>
     </div>
-    <div id="fa-ai-loading" hidden><div class="ai-shimmer" style="aspect-ratio:3/4"></div><p>Vistiéndote con el outfit… suele tardar entre 15 y 40 segundos.</p></div>
+    <div id="fa-ai-loading" hidden><div class="holo-box"><div class="holo body" data-holo="body"></div><p class="holo-msg" data-holo-msg="body">Tomando tus medidas…</p></div></div>
     <div id="fa-ai-result" hidden>
-      <img id="fa-img" class="fa-result" alt="Tú con el outfit, creado con IA">
-      <p class="ai-note">Imagen creada con IA. Es orientativa: el resultado real puede variar.</p>
+      <img id="fa-img" class="fa-result" alt="Tú con el outfit">
+      <p class="ai-note">Imagen orientativa: el resultado real puede variar.</p>
       <div id="fa-summary"></div>
       <div class="ai-row"><a class="btn-outline" id="fa-dl" download="mi-outfit-hangr.jpg">Descargar</a><button class="ai-btn" id="fa-save">Guardar en Mi vestidor</button></div>
       <button class="btn-outline" id="fa-again" style="width:100%;margin-top:10px">Probar otra combinación</button>
@@ -575,7 +594,7 @@ a{color:inherit;text-decoration:none}
 <div class="code-modal" id="code-modal" hidden>
   <form class="code-box" id="code-form" autocomplete="off">
     <div class="brand"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M53 17a8 8 0 1 1 12 6c-3 2-5 4-5 8v3" fill="none" stroke="#A9782C" stroke-width="6" stroke-linecap="round"/><path d="M60 34C44 38 22 50 11 59c-4 4-2 7 3 7h92c5 0 7-3 3-7C98 50 76 38 60 34Z" fill="none" stroke="#4E2232" stroke-width="6" stroke-linejoin="round"/></svg><span class="wordmark">HANGR</span></div>
-    <p>Introduce el código de acceso para usar las funciones con IA.</p>
+    <p>Introduce el código de acceso para probarte los looks.</p>
     <input id="code-in" type="password" placeholder="Código de acceso" aria-label="Código de acceso">
     <p class="code-err" id="code-err" hidden>Ese código no es correcto. Inténtalo de nuevo.</p>
     <div class="ai-row"><button type="button" class="btn-outline" id="code-cancel">Cancelar</button><button type="submit" class="ai-btn">Entrar</button></div>
@@ -826,7 +845,8 @@ const myPhotos=(()=>{
   return{
     async get(k){try{return(await tx('readonly',s=>s.get(k)))||mem[k]||null}catch(_){return mem[k]||null}},
     async set(k,v){mem[k]=v;try{await tx('readwrite',s=>s.put(v,k));return true}catch(_){return false}},
-    async del(k){delete mem[k];try{await tx('readwrite',s=>s.delete(k))}catch(_){}}
+    async del(k){delete mem[k];try{await tx('readwrite',s=>s.delete(k))}catch(_){}},
+    async keys(){try{return[...new Set([...((await tx('readonly',s=>s.getAllKeys()))||[]).map(String),...Object.keys(mem)])]}catch(_){return Object.keys(mem)}}
   };
 })();
 const store = {
@@ -1216,6 +1236,7 @@ $('#t-themes').onclick=e=>{
   state.ep=ep;state.sel={...ep.look};state.view=null;
   $('#t-look').textContent=ep.title.join(' ');
   renderTryThemes();renderTryControls();renderStage();
+  prewarm(ep); // el look de esta temática se va preparando solo
 };
 function enterTry(){
   // El maquillaje va con los looks de mujer: si estabas en uno de hombre, empieza por el primero de mujer
@@ -1227,7 +1248,8 @@ function enterTry(){
   if(src==='none'){setStatus('','Ilustración · sube tu foto');$('#hint').hidden=false}
   renderStage();updateAiUi();renderMatch();
   // Si ya guardaste tu foto de cara, se carga sola
-  if(src==='none')myPhotos.get('face').then(d=>{if(d&&src==='none')usePhoto(d,{save:false})});
+  if(src==='none'&&!faceLoading)myPhotos.get('face').then(d=>{if(d&&src==='none'&&!faceLoading)usePhoto(d,{save:false})});
+  else prewarm(state.ep);
 }
 function sizeStage(w,h){if(stage.width!==w||stage.height!==h){stage.width=w;stage.height=h}}
 function renderStage(){
@@ -1261,9 +1283,9 @@ async function startCamera(){
   }catch(e){src='none';enterTry();toast('No hemos podido abrir la cámara. Prueba a subir una selfie.');return}
   video.srcObject=stream;await video.play().catch(()=>{});
   src='camera';$('#src-row').hidden=true;$('#hint').hidden=true;
-  setStatus('wait','Cargando IA…');
+  setStatus('wait','Cargando…');
   loop();
-  try{await getLandmarker();await setMode('VIDEO')}catch(e){setStatus('','IA no disponible');toast('No se pudo cargar la IA. Revisa tu conexión.')}
+  try{await getLandmarker();await setMode('VIDEO')}catch(e){setStatus('','Sin conexión');toast('No hemos podido analizar la foto. Revisa tu conexión.')}
 }
 function stopCamera(){cancelAnimationFrame(raf);raf=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(src==='camera')src='none'}
 function loop(){
@@ -1278,7 +1300,7 @@ function loop(){
         try{lm=landmarker.detectForVideo(video,ts).faceLandmarks?.[0]||null}catch(e){}
         if(lm&&liveLm){lm=lm.map((p,i)=>({x:liveLm[i].x*.35+p.x*.65,y:liveLm[i].y*.35+p.y*.65,z:p.z}))}
         liveLm=lm;
-        setStatus(lm?'ok':'wait',lm?'IA activa · rostro detectado':'Buscando tu rostro…');
+        setStatus(lm?'ok':'wait',lm?'Rostro detectado':'Buscando tu rostro…');
       }
       const ctx=stage.getContext('2d');
       ctx.save();ctx.translate(w,0);ctx.scale(-1,1);ctx.drawImage(video,0,0,w,h);ctx.restore();
@@ -1290,11 +1312,12 @@ function loop(){
   raf=requestAnimationFrame(tick);
 }
 /* Carga tu foto de cara (un archivo nuevo o la que ya tenías guardada) */
-async function usePhoto(file,{save=true}={}){
+async function usePhoto(file,{save=true,nav=true}={}){
   stopCamera();
+  const say=m=>{if(nav)toast(m)}; // en segundo plano no se muestran avisos
   const isUrl=typeof file==='string';
   const url=isUrl?file:URL.createObjectURL(file);const img=new Image();img.src=url;
-  try{await img.decode()}catch(e){toast('No hemos podido abrir esa imagen.');if(isUrl&&!save)myPhotos.del('face');return}
+  try{await img.decode()}catch(e){say('No hemos podido abrir esa imagen.');if(isUrl&&!save)myPhotos.del('face');return}
   // Reducimos fotos muy grandes para ir rápido
   const max=1400,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
   const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
@@ -1303,19 +1326,20 @@ async function usePhoto(file,{save=true}={}){
   photoImg=new Image();photoImg.src=data;await photoImg.decode();if(!isUrl)URL.revokeObjectURL(url);
   if(save)myPhotos.set('face',data).then(ok=>toast(ok?'Foto guardada en tu móvil. La próxima vez se cargará sola.':'No se pudo guardar la foto en este navegador.'));
   const stored=isUrl?file:data;
-  if(hashStr(stored)!==faceKey){faceKey=hashStr(stored);aiCache.clear();state.ai=null}
+  if(hashStr(stored)!==faceKey){faceKey=hashStr(stored);aiCache.clear();state.ai=null;loadGens(faceKey)}
   analyzeFace(stored); // tu mejor match con IA (se guarda y no se repite)
   src='photo';photoLm=null;$('#src-row').hidden=true;$('#hint').hidden=true;
-  if(!document.querySelector('#s-try.active')){historyStack=['home','try'];show('try')}
+  if(nav&&!document.querySelector('#s-try.active')){historyStack=['home','try'];show('try')}
   renderStage();setStatus('wait','Analizando tu rostro…');
   try{
     await getLandmarker();await setMode('IMAGE');
     photoLm=landmarker.detect(photoImg).faceLandmarks?.[0]||null;
-  }catch(e){setStatus('','IA no disponible');toast('No se pudo cargar la IA. Revisa tu conexión.');return}
-  if(!photoLm){setStatus('wait','No encontramos una cara');toast('Prueba con una foto de frente y con buena luz.');renderStage();return}
+  }catch(e){setStatus('','Sin conexión');say('No hemos podido analizar la foto. Revisa tu conexión.');return}
+  if(!photoLm){setStatus('wait','No encontramos una cara');say('Prueba con una foto de frente y con buena luz.');renderStage();return}
   state.skin=sampleSkin(photoImg,photoLm,c.width,c.height);
   state.snap={canvas:c,lm:photoLm,w:c.width,h:c.height};
   renderTryControls();renderStage();renderMatch();
+  prewarm(); // look del episodio y mejor match, listos en segundo plano
 }
 function snapshot(){
   if(src==='camera'&&liveLm&&video.readyState>=2){
@@ -1325,7 +1349,7 @@ function snapshot(){
     const f=$('#flash');f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('go')));
     return true;
   }
-  if(src==='camera'&&!liveLm){toast('Colócate de frente para que la IA vea tu cara');return false}
+  if(src==='camera'&&!liveLm){toast('Colócate de frente para que se vea bien tu cara');return false}
   return true; // foto o demo: ya tenemos imagen
 }
 
@@ -1350,47 +1374,101 @@ $('#btn-save').onclick=async()=>{const ai=aiCache.get(selKey(state.sel));state.v
 $('#btn-ai').onclick=()=>generateTry();
 
 /* ===================== MAQUILLAJE CON IA (Gemini) =====================
-   Tu foto se ve tal cual. Al pulsar «Ver mi maquillaje con IA», Gemini crea
-   la versión realista con los tonos elegidos. Cada versión se guarda en memoria
-   para no repetir la petición si vuelves a esos mismos tonos. */
-const aiCache=new Map();let faceKey='',aiBusy=false;
+   Tu foto se ve tal cual. Al pulsar «Ver mi maquillaje», Gemini crea la versión
+   realista con los tonos elegidos.
+   - Cada imagen creada se guarda en el móvil (IndexedDB): si vuelves a esos tonos,
+     aunque cierres la app, aparece al instante.
+   - Nada más entrar se crean en segundo plano el look del episodio y tu mejor match,
+     para que ya estén listos cuando abras el probador. */
+const aiCache=new Map(),aiJobs=new Map();let faceKey='',bgChain=Promise.resolve();
+const GEN='gen:',GEN_MAX=24;
 const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i+=31){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+'-'+s.length};
 const selKey=sel=>faceKey+':'+CATS.map(c=>sel[c.key]).join('|');
 const aiOK=()=>{try{return localStorage.getItem('egyg.aiok')==='1'}catch(_){return false}};
 function setAiOK(){try{localStorage.setItem('egyg.aiok','1')}catch(_){}}
 function aiConsent(){
   if(aiOK())return true;
-  const ok=confirm('Tu foto se enviará a Google (Gemini) para crear tu maquillaje con IA. Solo se usa para crear la imagen. ¿Continuar?');
+  const ok=confirm('Tu foto se procesará en los servidores de Google para crear tu maquillaje. Solo se usa para esto. ¿Continuar?');
   if(ok)setAiOK();return ok;
 }
 function updateAiUi(){
-  const btn=$('#btn-ai'),lbl=btn.querySelector('span'),ai=aiCache.get(selKey(state.sel));
-  if(aiBusy){lbl.textContent='Creando tu maquillaje…';return}
+  const btn=$('#btn-ai'),lbl=btn.querySelector('span'),key=selKey(state.sel),ai=aiCache.get(key);
+  const busy=src==='photo'&&aiJobs.has(key);
+  $('#stage-loading').hidden=!busy;btn.disabled=busy;
+  if(busy){lbl.textContent='Creando tu maquillaje…';$('#btn-dl').hidden=true;return}
   if(src!=='photo'){lbl.textContent='Sube tu foto para empezar';$('#btn-dl').hidden=true;return}
-  lbl.textContent=ai?'Crear otra versión':'Ver mi maquillaje con IA';
+  lbl.textContent=ai?'Crear otra versión':'Ver mi maquillaje';
   $('#btn-dl').hidden=!ai;if(ai)$('#btn-dl').href=ai.data;
-  if(photoLm)setStatus(ai?'ok':'',ai?'Versión IA · mantén pulsado':'Tu foto · elige tus tonos');
+  if(photoLm)setStatus(ai?'ok':'',ai?'Mantén pulsado para ver el antes':'Tu foto · elige tus tonos');
+}
+/* Pide la imagen a Gemini con unos tonos concretos */
+async function makeImage(sel,fresh){
+  const parts=await gemini('image',{contents:[{role:'user',parts:[
+      {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,false)}},
+      {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,true)}},
+      {text:aiPrompt(sel)+(fresh?' Create a fresh new take.':'')}]}],
+    generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'4:5',imageSize:'1K'}}});
+  const p=parts.find(p=>p.inlineData||p.inline_data);
+  if(!p)throw new Error('No hemos podido crear la imagen. Prueba con otra foto, de frente y con buena luz.');
+  const d=p.inlineData||p.inline_data;
+  const data=await shrink(`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`,1100);
+  const img=new Image();img.src=data;await img.decode();
+  return{data,img};
+}
+/* Crea (o espera, si ya se está creando) la imagen de unos tonos. Las de segundo plano
+   van de una en una; la que pides tú pasa delante. Al terminar se guarda en el móvil. */
+function runJob(sel,{fresh=false,bg=false}={}){
+  sel={...sel};const key=selKey(sel),face=faceKey;
+  if(aiJobs.has(key))return aiJobs.get(key);
+  const job=(bg?bgChain:Promise.resolve()).then(()=>{
+      if(face!==faceKey)throw new Error('Has cambiado de foto');
+      if(bg&&aiCache.has(key))return aiCache.get(key);
+      return makeImage(sel,fresh);
+    })
+    .then(r=>{if(face===faceKey){aiCache.set(key,r);myPhotos.set(GEN+key,{data:r.data,t:Date.now()})}return r})
+    .finally(()=>{aiJobs.delete(key);renderStage();updateAiUi()});
+  if(bg)bgChain=job.catch(()=>{});
+  aiJobs.set(key,job);updateAiUi();
+  return job;
 }
 async function generateTry(){
   if(src!=='photo'){$('#file').click();return}
   if(!state.snap){toast('Necesitamos una foto de frente en la que se vea bien tu cara.');return}
-  if(aiBusy||!aiConsent())return;
-  const sel={...state.sel},key=selKey(sel),force=aiCache.has(key);
-  aiBusy=true;$('#stage-loading').hidden=false;$('#btn-ai').disabled=true;updateAiUi();
-  try{
-    const parts=await gemini('image',{contents:[{role:'user',parts:[
-        {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,false)}},
-        {inline_data:{mime_type:'image/jpeg',data:cropB64(sel,true)}},
-        {text:aiPrompt(sel)+(force?' Create a fresh new take.':'')}]}],
-      generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'4:5',imageSize:'1K'}}});
-    const p=parts.find(p=>p.inlineData||p.inline_data);
-    if(!p)throw new Error('Gemini no devolvió ninguna imagen. Prueba con otra foto, de frente y con buena luz.');
-    const d=p.inlineData||p.inline_data;
-    const data=await shrink(`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`,1100);
-    const img=new Image();img.src=data;await img.decode();
-    aiCache.set(key,{data,img});
-  }catch(e){toast(e.message||'No se pudo crear la imagen')}
-  finally{aiBusy=false;$('#stage-loading').hidden=true;$('#btn-ai').disabled=false;renderStage()}
+  if(!aiConsent())return;
+  const key=selKey(state.sel);
+  try{await runJob(state.sel,{fresh:aiCache.has(key)})}
+  catch(e){toast(e.message||'No se pudo crear la imagen')}
+}
+/* Carga las imágenes ya creadas para esta cara (y borra las de fotos antiguas) */
+async function loadGens(face){
+  const keys=(await myPhotos.keys()).filter(k=>k.startsWith(GEN)),mine=[];
+  keys.forEach(k=>k.startsWith(GEN+face+':')?mine.push(k):myPhotos.del(k));
+  const recs=(await Promise.all(mine.map(async k=>[k,await myPhotos.get(k)]))).filter(r=>r[1]?.data).sort((a,b)=>b[1].t-a[1].t);
+  recs.slice(GEN_MAX).forEach(([k])=>myPhotos.del(k));
+  await Promise.all(recs.slice(0,GEN_MAX).map(async([k,r])=>{
+    const key=k.slice(GEN.length);if(face!==faceKey||aiCache.has(key))return;
+    const img=new Image();img.src=r.data;try{await img.decode();if(face===faceKey)aiCache.set(key,{data:r.data,img})}catch(_){}
+  }));
+  if(face===faceKey){renderStage();updateAiUi()}
+}
+function forgetGens(){myPhotos.keys().then(ks=>ks.filter(k=>k.startsWith(GEN)).forEach(k=>myPhotos.del(k)))}
+/* Deja preparados en segundo plano el look del episodio y tu mejor match */
+// Sin indicar look: el último episodio (no el que esté pasando en el carrusel de la portada)
+function prewarm(ep=makeupLooks()[0]){
+  if(!aiOK()||!state.snap||!faceKey)return;
+  const list=[];
+  if(ep)list.push({...ep.look});
+  const best=state.ai?.best;
+  if(best&&CATS.every(c=>best[c.key]))list.push(Object.fromEntries(CATS.map(c=>[c.key,best[c.key]])));
+  list.forEach(sel=>{const k=selKey(sel);
+    if(!aiCache.has(k)&&!aiJobs.has(k))runJob(sel,{bg:true}).catch(e=>console.warn('Preparando look:',e.message))});
+}
+/* Al entrar en la app: si ya tienes tu foto de cara, se prepara sin abrir el probador */
+let faceLoading=null;
+function bootFace(){
+  if(src!=='none'||faceLoading||!aiOK())return;
+  faceLoading=myPhotos.get('face').then(d=>d&&src==='none'?usePhoto(d,{save:false,nav:false}):null)
+    .catch(()=>{}).finally(()=>{faceLoading=null});
 }
 
 /* ===================== TU MEJOR MATCH (IA) =====================
@@ -1399,7 +1477,7 @@ async function generateTry(){
 async function analyzeFace(data){
   const k=hashStr(data);
   const cached=await myPhotos.get('analysis');
-  if(cached&&cached.face===k){if(k===faceKey||!faceKey){state.ai=cached;renderTryControls();renderMatch()}return}
+  if(cached&&cached.face===k){if(k===faceKey||!faceKey){state.ai=cached;renderTryControls();renderMatch();prewarm()}return}
   if(!aiOK()){renderMatch();return}
   state.aiBusy=true;renderMatch();
   try{
@@ -1418,14 +1496,14 @@ Responde SOLO con JSON: {"subtono":"warm|cool|neutral","resumen":"máximo 22 pal
     myPhotos.set('analysis',res);
     if(k===faceKey||!faceKey)state.ai=res;
   }catch(e){if(!/código/i.test(e.message||''))console.warn('Análisis IA:',e)}
-  finally{state.aiBusy=false;renderTryControls();renderMatch()}
+  finally{state.aiBusy=false;renderTryControls();renderMatch();prewarm()}
 }
 function renderMatch(){
   const box=$('#t-match');
   if(src!=='photo'){box.hidden=true;return}
   box.hidden=false;
   const ic='<span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>';
-  if(state.aiBusy){box.innerHTML=`${ic}<div class="tx"><b>Buscando tu mejor match…</b><p>La IA está analizando tu piel y tus rasgos.</p></div>`;return}
+  if(state.aiBusy){box.innerHTML=`${ic}<div class="tx"><b>Buscando tu mejor match…</b><p>Estamos analizando tu piel y tus rasgos.</p></div>`;return}
   const sub=state.ai?.subtone||state.skin?.subtone;
   const title=state.ai?'Tu mejor match':(sub?TONE_TXT[sub][0]:'Tu mejor match');
   const text=state.ai?.summary||(sub?TONE_TXT[sub][1]:'Sube una foto de frente y con buena luz para descubrir tus tonos.');
@@ -1435,7 +1513,7 @@ $('#t-match').onclick=e=>{
   if(!e.target.closest('[data-apply]'))return;
   CATS.forEach(c=>{const b=bestFor(c.key);if(b)state.sel[c.key]=b});
   renderTryControls();renderStage();
-  toast('Tu mejor match aplicado. Pulsa «Ver mi maquillaje con IA» para verlo en ti.');
+  toast('Tu mejor match aplicado. Pulsa «Ver mi maquillaje» para verlo en ti.');
 };
 
 /* ===================== COMPARADOR ===================== */
@@ -1443,7 +1521,7 @@ function renderCompare(){
   const cat=CATS.find(c=>c.key===state.cat);
   $('#c-crumb').textContent=`Comparador · ${cat.label}`;
   if(state.skin){const[t,p]=TONE_TXT[state.skin.subtone];$('#c-tone-t').innerHTML=`<span class="swatch-skin" style="background:rgb(${state.skin.rgb.map(Math.round).join(',')})"></span>${t}`;$('#c-tone-p').textContent=p}
-  else{$('#c-tone-t').textContent='Descubre tu subtono';$('#c-tone-p').textContent='Sube una foto de tu cara y la IA te dirá qué tonos te favorecen más.'}
+  else{$('#c-tone-t').textContent='Descubre tu subtono';$('#c-tone-p').textContent='Sube una foto de tu cara y te diremos qué tonos te favorecen más.'}
   $('#c-cats').innerHTML=CATS.map(c=>`<button data-cat="${c.key}" class="${c.key===state.cat?'on':''}">${c.label}</button>`).join('');
   const best=bestFor(state.cat), epId=state.ep.look[state.cat];
   const list=[...SHADES[state.cat]].sort((a,b)=>(b.id===best)-(a.id===best)||(b.id===epId)-(a.id===epId));
@@ -1537,7 +1615,7 @@ async function createAiPhoto(){
   let parts;
   try{parts=await gemini('image',body)}catch(e){aiState('intro');toast(e.message);return}
   const imgPart=parts.find(p=>p.inlineData||p.inline_data);
-  if(!imgPart){aiState('intro');toast('Gemini no devolvió ninguna imagen. Prueba con otra foto, de frente y con buena luz.');return}
+  if(!imgPart){aiState('intro');toast('No hemos podido crear la imagen. Prueba con otra foto, de frente y con buena luz.');return}
   const d=imgPart.inlineData||imgPart.inline_data;
   const photo=await shrink(`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`);
   v.photo=photo;
@@ -1581,18 +1659,18 @@ async function gemini(kind,body){
     const err=json&&json.error||{};
     if(res.status===401&&err.code==='bad_code'){
       const had=!!getCode();try{localStorage.removeItem('egyg.code')}catch(_){}
-      const v=await askCode(had);if(!v)throw new Error('Necesitas el código de acceso para usar la IA');
+      const v=await askCode(had);if(!v)throw new Error('Necesitas el código de acceso para continuar');
       continue;
     }
     if(res.status===429){
       throw new Error(/limit: 0|free tier/i.test(err.message||'')
-        ?'Tu cuenta de Gemini (plan gratuito) no permite esta función. Activa la facturación en Google AI Studio.'
+        ?'Ahora mismo no podemos crear la imagen. Inténtalo más tarde.'
         :'Demasiadas peticiones seguidas. Espera un minuto y vuelve a intentarlo.');
     }
     if(!res.ok){
-      if(err.code==='no_key')throw new Error('Falta configurar la clave de Gemini en el servidor');
+      if(err.code==='no_key')throw new Error('El servicio no está disponible ahora mismo. Inténtalo más tarde.');
       const m=String(err.message||res.status).split(/[.\n]/)[0].slice(0,140);
-      throw new Error(`Gemini no ha podido hacerlo: ${m}`);
+      throw new Error(`No hemos podido crear la imagen: ${m}`);
     }
     return json?.candidates?.[0]?.content?.parts||[];
   }
@@ -1669,7 +1747,7 @@ $('#fa-garment-file').onchange=async e=>{
     desc:`the exact ${k==='prenda'?'garment':k==='calzado'?'shoes':'accessory'} shown in its reference photo`};
   fa.picks[k]=fa.custom[k].id;
   if(fa.result){fa.result=null;faState('intro')}
-  renderFashion();toast(`Foto de ${label} añadida. La IA la usará tal cual.`);
+  renderFashion();toast(`Foto de ${label} añadida. La usaremos tal cual.`);
 };
 async function refImage(o){
   if(o.custom)return o.img;
@@ -1728,7 +1806,7 @@ Strict rules: keep exactly the same person, face, identity, skin tone, hair, bod
       ...refs.map(r=>({inline_data:{mime_type:'image/jpeg',data:r.split(',')[1]}})),{text:prompt}]}],
       generationConfig:{responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'3:4',imageSize:'1K'}}});
     const ip=parts.find(p=>p.inlineData||p.inline_data);
-    if(!ip)throw new Error('Gemini no devolvió ninguna imagen. Prueba con otra foto de cuerpo entero y con buena luz.');
+    if(!ip)throw new Error('No hemos podido crear la imagen. Prueba con otra foto de cuerpo entero y con buena luz.');
     const d=ip.inlineData||ip.inline_data;
     fa.result=await shrink(`data:${d.mimeType||d.mime_type||'image/png'};base64,${d.data}`,1000);
     showFaResult();
@@ -1762,7 +1840,7 @@ async function renderMyPhotos(){
       <b>${m.label}</b>${d?'':`<small class="mf-note" style="margin:0">${m.hint}</small>`}
       <div class="mf-acts"><button data-mf-up="${m.k}">${d?'Cambiar':'Subir foto'}</button>${d?`<button class="del" data-mf-del="${m.k}" aria-label="Borrar foto: ${m.label}">Borrar</button>`:''}</div></div>`}).join('');
 }
-function forgetFace(){photoImg=null;photoLm=null;state.snap=null;state.ai=null;faceKey='';aiCache.clear();if(src==='photo')src='none'}
+function forgetFace(){photoImg=null;photoLm=null;state.snap=null;state.ai=null;faceKey='';aiCache.clear();forgetGens();if(src==='photo')src='none'}
 $('#mf').onclick=$('#onb-mf').onclick=async e=>{
   const up=e.target.closest('[data-mf-up]'),del=e.target.closest('[data-mf-del]');
   if(up){mfTarget=up.dataset.mfUp;$('#mf-file').click();return}
@@ -1777,7 +1855,7 @@ $('#mf-file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';const k=mfTarget;if(!f||!k)return;
   let d;try{d=await fileToDataURL(f,k==='face'?1400:1280)}catch(_){toast('No hemos podido abrir esa imagen.');return}
   const ok=await myPhotos.set(k,d);
-  if(k==='face'){forgetFace();if(aiOK())analyzeFace(d)} // el probador la vuelve a cargar al abrirlo
+  if(k==='face'){forgetFace();bootFace()} // se prepara de nuevo con la foto nueva
   else{fa.photo=d;fa.result=null;showFaPhoto()}
   renderMyPhotos();toast(ok?'Foto guardada en tu móvil.':'No se pudo guardar la foto en este navegador.');
 };
@@ -1785,9 +1863,9 @@ $('#mf-file').onchange=async e=>{
 /* ===================== BIENVENIDA: tus fotos ===================== */
 async function maybeOnboard(){
   let st='';try{st=localStorage.getItem('egyg.onb')||''}catch(_){}
-  if(st==='done'||st==='skip')return;
+  if(st==='done'||st==='skip'){bootFace();return}
   const [f,b]=await Promise.all([myPhotos.get('face'),myPhotos.get('body')]);
-  if(f&&b&&aiOK())return;
+  if(f&&b&&aiOK()){bootFace();return}
   $('#onb-ok').checked=aiOK();
   $('#onb').hidden=false;renderMyPhotos();
 }
@@ -1795,7 +1873,7 @@ $('#onb-ok').onchange=()=>renderMyPhotos();
 $('#onb-go').onclick=async()=>{
   setAiOK();try{localStorage.setItem('egyg.onb','done')}catch(_){}
   $('#onb').hidden=true;
-  const f=await myPhotos.get('face');if(f)analyzeFace(f);
+  bootFace(); // analiza tu cara y prepara el look del episodio y tu mejor match
   toast('¡Listo! Ya puedes probarte cualquier look con tus fotos.');
 };
 $('#onb-skip').onclick=()=>{try{localStorage.setItem('egyg.onb','skip')}catch(_){}$('#onb').hidden=true};
@@ -1809,7 +1887,7 @@ function renderSaved(){
     const moda=l.kind==='moda';
     const dots=moda?PIECES.map(p=>{const id=l.picks[p.key],ci=l.customs&&l.customs[p.key];
       return thumbHTML(id&&id.startsWith('custom-')&&ci?{custom:true,img:ci}:FASHION[l.ep][p.key].find(o=>o.id===id)||FASHION[l.ep][p.key][0])}).join(''):CATS.map(c=>`<i style="background:${shade(c.key,l.sel[c.key]).hex}"></i>`).join('');
-    return`<button class="saved" data-open="${l.id}">${l.photo?`<span class="ai-badge">${moda?'Outfit IA':'Foto IA'}</span>`:''}<img src="${l.photo||l.thumb}" alt=""><b>${moda?'Outfit · ':''}${esc(ep.title.join(' '))}</b><span class="dots">${dots}</span><small>${new Date(l.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`;
+    return`<button class="saved" data-open="${l.id}">${l.photo?`<span class="ai-badge">${moda?'Outfit':'Tu foto'}</span>`:''}<img src="${l.photo||l.thumb}" alt=""><b>${moda?'Outfit · ':''}${esc(ep.title.join(' '))}</b><span class="dots">${dots}</span><small>${new Date(l.date).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`;
 }
 $('#sv-list').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const l=store.get().find(x=>String(x.id)===b.dataset.open);if(!l)return;
   if(l.kind==='moda'){state.ep=EPISODES.find(e=>e.id===l.ep)||state.ep;state.sel={...state.ep.look};setGender(epGender(state.ep));renderHome();
@@ -1817,6 +1895,46 @@ $('#sv-list').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;c
     Object.entries(l.customs||{}).forEach(([k,img])=>{fa.custom[k]={id:'custom-'+k,custom:true,name:'Tu prenda',color:'Foto subida',hex:'#d8d0cc',img,fit:'',desc:'the exact item shown in its reference photo'}});
     go('fashion');}
   else{state.view=l;go('look')}};
+
+/* ===================== HOLOGRAMA DE CARGA =====================
+   Cara (maquillaje) y cuerpo entero (outfit) en malla dorada con un
+   escáner que la recorre, y mensajes que cambian mientras se crea la imagen. */
+function holoSVG(kind,i){
+  const g=`hg${i}`,grad=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A4" stop-opacity="0"/><stop offset=".5" stop-color="#F3D9A4" stop-opacity=".9"/><stop offset="1" stop-color="#F3D9A4" stop-opacity="0"/></linearGradient></defs>`;
+  const pts=a=>a.map(([x,y])=>`<circle class="pt" cx="${x}" cy="${y}" r="2.2"/>`).join('');
+  if(kind==='body'){
+    return`<svg viewBox="0 0 120 210" aria-hidden="true">${grad}
+      <circle class="out" cx="60" cy="24" r="15"/>
+      <path class="out" d="M38 50h44l10 62-10 4-4-40-2 116H66l-6-70-6 70H44L42 76l-4 40-10-4z"/>
+      <path class="mesh" d="M38 50 60 76 82 50M42 76h36M44 100h32M45 124h30M60 76v52M50 140l-4 50M70 140l4 50M54 160h-8M66 160h8"/>
+      ${[50,100,124,166].map(y=>`<path class="tick" d="M6 ${y}h18M96 ${y}h18"/>`).join('')}
+      ${pts([[60,24],[38,50],[82,50],[60,76],[42,76],[78,76],[45,100],[75,100],[46,124],[74,124],[30,114],[90,114],[52,166],[68,166],[48,190],[72,190]])}
+      <rect class="scan" x="4" y="0" width="112" height="10" fill="url(#${g})" style="--scan-h:196px"/></svg>`;
+  }
+  return`<svg viewBox="0 0 200 240" aria-hidden="true">${grad}
+    <path class="out" d="M100 18C60 18 40 54 42 100c2 50 28 100 58 116 30-16 56-66 58-116 2-46-18-82-58-82Z"/>
+    <path class="mesh" d="M50 70Q100 60 150 70M44 100Q100 90 156 100M46 130Q100 122 154 130M56 160Q100 154 144 160M72 190Q100 186 128 190M100 18V216M72 26Q60 120 84 208M128 26Q140 120 116 208M42 100 64 104M156 100 136 104M100 140 80 165M100 140 120 165"/>
+    <path class="ft" d="M62 90Q78 82 94 88M106 88Q122 82 138 90M64 104Q78 94 92 104Q78 112 64 104ZM108 104Q122 94 136 104Q122 112 108 104ZM100 108 94 140Q100 146 106 140M80 165Q90 158 100 162Q110 158 120 165Q100 178 80 165Z"/>
+    ${pts([[100,18],[72,26],[128,26],[50,70],[150,70],[44,100],[156,100],[64,104],[92,104],[108,104],[136,104],[100,140],[80,165],[120,165],[100,172],[46,130],[154,130],[56,160],[144,160],[100,216]])}
+    <rect class="scan" x="22" y="10" width="156" height="12" fill="url(#${g})" style="--scan-h:204px"/></svg>`;
+}
+document.querySelectorAll('[data-holo]').forEach((el,i)=>el.innerHTML=holoSVG(el.dataset.holo,i));
+const HOLO_MSGS={
+  face:['Analizando tu rostro…','Detectando tu tono de piel…','Aplicando la base…','Difuminando las sombras…','Dando color a las mejillas…','Perfilando los labios…','Últimos retoques…'],
+  body:['Tomando tus medidas…','Analizando tu silueta…','Ajustando las prendas…','Cuidando cada detalle…','Colocando el calzado…','Últimos retoques…'],
+};
+// Cuando aparece un holograma, sus mensajes empiezan desde el primero
+const holoStep=new WeakMap();
+setInterval(()=>{
+  document.querySelectorAll('[data-holo-msg]').forEach(p=>{
+    const shown=p.offsetParent!==null;
+    if(!shown){holoStep.delete(p);const l=HOLO_MSGS[p.dataset.holoMsg];if(p.textContent!==l[0])p.textContent=l[0];return}
+    const l=HOLO_MSGS[p.dataset.holoMsg],n=(holoStep.get(p)||0)+1;
+    if(n>l.length-1)return; // se queda en «Últimos retoques…»
+    holoStep.set(p,n);
+    p.classList.add('fade');setTimeout(()=>{p.textContent=l[Math.min(n,l.length-1)];p.classList.remove('fade')},300);
+  });
+},2600);
 
 renderHome();
 </script>
